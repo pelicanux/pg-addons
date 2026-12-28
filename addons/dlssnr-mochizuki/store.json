@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "en": "Neural Rendering for AMD GPUs through OptiScaler, ReShade, Vulkan or DX9.",
+    "pt-BR": "Renderização neural para GPUs AMD via OptiScaler, ReShade, Vulkan ou DX9."
+  },
+  "description": {
+    "pt-BR": [
+      "Prepare a renderização neural DLSSNR-AMD e configure sua instalação por jogo.",
+      "A integração gerencia o backend, os modelos e as rotas compatíveis de instalação."
+    ],
+    "en": [
+      "Prepare DLSSNR-AMD neural rendering and set up its installation for each game.",
+      "The integration manages the backend, the models and the compatible installation routes."
+    ]
+  },
+  "requirements": {
+    "pt-BR": [
+      "GPU AMD e backend compatíveis.",
+      "Confira a API gráfica, a arquitetura e os requisitos da versão escolhida."
+    ],
+    "en": [
+      "A compatible AMD GPU and backend.",
+      "Check the graphics API, the architecture and the requirements of the version you choose."
+    ]
+  },
+  "icon": "glyph:hub-neural",
+  "screenshots": [],
+  "links": [
+    {
+      "label": {
+        "pt-BR": "Projeto original",
+        "en": "Original project"
+      },
+      "url": "https://gitlab.com/mochizuki0323/DLSSNR-AMD"
+    },
+    {
+      "label": {
+        "pt-BR": "Código da integração PeliGames",
+        "en": "PeliGames integration source"
+      },
+      "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/dlssnr-mochizuki"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.10",
+      "notes": {
+        "pt-BR": [
+          "Gerenciar mostra a versão instalada, a mais recente e quando isso foi verificado.",
+          "Reparar baixa o backend de novo e mantém os modelos e os jogos.",
+          "O botão mostra a porcentagem e a velocidade do download inteiro. Passe o mouse sobre ele para cancelar.",
+          "Uma falha fica explicada na página, com a opção de tentar de novo."
+        ],
+        "en": [
+          "Manage shows the installed version, the newest one and when that was checked.",
+          "Repair downloads the backend again and keeps the models and the games.",
+          "The button shows the percentage and the speed of the whole download. Point at it to cancel.",
+          "A failure is explained on the page, with the option to try again."
+        ]
+      }
+    }
+  ]
+}

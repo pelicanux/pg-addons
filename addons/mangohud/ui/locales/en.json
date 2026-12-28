@@ -1,0 +1,20 @@
+{
+  "monitoring_and_fps": "Monitoring and FPS",
+  "show_monitoring_mangohud": "Show monitoring (MangoHUD)",
+  "fps_temperature_and_hardware_usage": "FPS, temperature and hardware usage",
+  "mangohud_preset": "MangoHUD preset",
+  "appearance_for_this_game_only_does_not_change_the_global_profile_or_fps_limits": "Appearance for this game only. Does not change the global profile or FPS limits.",
+  "use_global_profile": "Use global profile",
+  "limit_total_fps": "Limit total FPS",
+  "limit_fps": "Limit FPS",
+  "unlimited": "Unlimited",
+  "default": "Default",
+  "the_limit_applies_only_to_this_game_even_with_the_hud_hidden_leave_blank_to_use_the_glob": "The limit applies only to this game, even with the HUD hidden. Leave blank to use the global limit.",
+  "limit_fps_when_unfocused": "Limit FPS when unfocused",
+  "uses_mangohud_while_the_overlay_is_loaded_even_with_both_panels_hidden": "Uses MangoHUD while the overlay is loaded, even with both panels hidden.",
+  "background_fps": "Background FPS",
+  "automatic": "Automatic",
+  "custom_fps": "Custom FPS",
+  "automatic_uses_mangohud_s_lowest_positive_limit_or_30_fps_if_none_restores_the_configure": "Automatic uses MangoHUD’s lowest positive limit (or 30 FPS if none). Restores the configured limit when returning. Each process has its own temporary profile. Experimental: requires compatible focus detection and Vulkan. Saves automatically; relaunch the game to apply.",
+  "with_frame_generation_mangohud_measures_and_limits_total": "With frame generation, MangoHUD measures and limits total FPS, including generated frames."
+}

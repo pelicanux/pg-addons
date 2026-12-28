@@ -179,7 +179,7 @@
   {
     "key": "Inputs.EnableDlssInputs",
     "label": "dlss_inputs",
-    "group": "main",
+    "group": "compatibility",
     "section": "compatibility_settings",
     "values": [
       "auto",
@@ -190,7 +190,7 @@
   {
     "key": "Spoofing.Dxgi",
     "label": "gpu_spoofing",
-    "group": "main",
+    "group": "compatibility",
     "section": "compatibility_settings",
     "values": [
       "auto",

@@ -1,0 +1,338 @@
+{
+  "$comment": "Ajustes manuais aplicados por run.sh --emit sobre os módulos gerados: o que a análise estática das extensões não deduz. merge mescla campos; append acrescenta itens que faltarem nas listas. Todo ajuste precisa de reason.",
+  "dragonballsparkingzero": {
+    "reason": "A extensão Vortex instala mods do SZModLoader (pastas com .uplugin) inteiros em SparkingZERO/Mods; o template genérico não descreve essa rota.",
+    "merge": {
+      "family": {
+        "plugin_mods": "Mods"
+      }
+    },
+    "append": {
+      "notes": [
+        "Como na extensão Vortex: mods do SZModLoader (pastas com .uplugin) vão inteiros para SparkingZERO/Mods."
+      ],
+      "downloads": [
+        {
+          "name": "SZModLoader",
+          "source": "nexus",
+          "mod_id": 348,
+          "prefix": "SZModLoader",
+          "present": [
+            "SparkingZERO/Mods/SZModLib/SZModLib.uplugin"
+          ]
+        }
+      ]
+    }
+  },
+  "ninjagaiden2black": {
+    "reason": "A extensão Vortex usa o NG2B Mod Loader como d3d9.dll ao lado do executável, com mods em mods/; o template genérico não descreve esse carregador.",
+    "merge": {
+      "family": {
+        "d3d9_loader": true
+      }
+    },
+    "append": {
+      "notes": [
+        "Como na extensão Vortex: Mod Loader (d3d9.dll) em NINJAGAIDEN2BLACK/Binaries/Win64, com seus mods na pasta mods/ ao lado."
+      ],
+      "downloads": [
+        {
+          "name": "NG2B Mod Loader",
+          "source": "nexus",
+          "mod_id": 18,
+          "prefix": "d3d9",
+          "present": [
+            "NINJAGAIDEN2BLACK/Binaries/Win64/d3d9.dll"
+          ]
+        }
+      ]
+    }
+  },
+  "atomicheart": {
+    "reason": "A extensão instala os arquivos de ajuste GameTune em AtomicHeart/Content/GameTune; o template genérico não descreve essa pasta.",
+    "append": {
+      "destinations": [
+        "AtomicHeart/Content/GameTune"
+      ],
+      "routes": [
+        {
+          "kind": "prefix",
+          "source": "GameTune/",
+          "target": "AtomicHeart/Content/GameTune/",
+          "search": true
+        },
+        {
+          "kind": "file",
+          "source": "WeaponsAttributes.json",
+          "target": "AtomicHeart/Content/GameTune/WeaponsAttributes.json",
+          "search": true
+        },
+        {
+          "kind": "file",
+          "source": "CharactersAttributes.json",
+          "target": "AtomicHeart/Content/GameTune/CharactersAttributes.json",
+          "search": true
+        },
+        {
+          "kind": "file",
+          "source": "WeaponUpgrades.json",
+          "target": "AtomicHeart/Content/GameTune/WeaponUpgrades.json",
+          "search": true
+        },
+        {
+          "kind": "file",
+          "source": "Recipes.json",
+          "target": "AtomicHeart/Content/GameTune/Recipes.json",
+          "search": true
+        },
+        {
+          "kind": "file",
+          "source": "LootBoxes.csv",
+          "target": "AtomicHeart/Content/GameTune/LootBoxes.csv",
+          "search": true
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: arquivos GameTune (armas, personagens, receitas) vão para AtomicHeart/Content/GameTune. Pacotes com mais de uma versão dos mesmos arquivos pedem uma escolha."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Tweak/GameTune/Recipes.json",
+        "target": "AtomicHeart/Content/GameTune/Recipes.json"
+      },
+      {
+        "source": "LootBoxes.csv",
+        "target": "AtomicHeart/Content/GameTune/LootBoxes.csv"
+      }
+    ]
+  },
+  "deadasdisco": {
+    "reason": "A extensão instala bancos de som FMOD (.bank) em Pagoda/Content/FMOD/Banks/Desktop; o template genérico não descreve essa pasta.",
+    "append": {
+      "destinations": [
+        "Pagoda/Content/FMOD/Banks/Desktop"
+      ],
+      "routes": [
+        {
+          "kind": "extension",
+          "extension": ".bank",
+          "target": "Pagoda/Content/FMOD/Banks/Desktop/"
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: bancos de som FMOD (.bank) vão para Pagoda/Content/FMOD/Banks/Desktop. Pacotes que também trazem os bancos originais numa pasta de cópia precisam de escolha manual."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Song/Master.bank",
+        "target": "Pagoda/Content/FMOD/Banks/Desktop/Master.bank"
+      }
+    ]
+  },
+  "gearsofwareday": {
+    "reason": "A extensão mantém juntos os paks e o modsettings.json, numa pasta própria em ~mods.",
+    "append": {
+      "routes": [
+        {
+          "kind": "manifest",
+          "marker": "modsettings.json",
+          "target": "FairlightConcept/Content/Paks/~mods/",
+          "first": true
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: mods com modsettings.json ficam inteiros numa pasta própria em ~mods."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Skins/modsettings.json",
+        "target": "FairlightConcept/Content/Paks/~mods/Skins/modsettings.json"
+      },
+      {
+        "source": "Skins/Skins_P.pak",
+        "target": "FairlightConcept/Content/Paks/~mods/Skins/Skins_P.pak"
+      }
+    ]
+  },
+  "norse": {
+    "reason": "Os pacotes dos frameworks de Norse trazem o manifesto NorsePacks, que a extensão põe ao lado de ue4ss/Mods.",
+    "append": {
+      "routes": [
+        {
+          "kind": "prefix",
+          "source": "NorsePacks/",
+          "target": "Norse/Binaries/Win64/ue4ss/NorsePacks/",
+          "search": true
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: manifestos NorsePacks vão para ue4ss/NorsePacks. Regras .ini soltas do NorsePatcher e páginas do NMMF ainda exigem escolha manual da pasta."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Pack/NorsePacks/_Pack.ini",
+        "target": "Norse/Binaries/Win64/ue4ss/NorsePacks/_Pack.ini"
+      }
+    ]
+  },
+  "escapefromduckov": {
+    "reason": "A extensão instala os mods oficiais do jogo (pasta com info.ini) em Duckov_Data/Mods; o template genérico só conhece BepInEx e MelonLoader.",
+    "append": {
+      "destinations": [
+        "Duckov_Data/Mods"
+      ],
+      "routes": [
+        {
+          "kind": "manifest",
+          "marker": "info.ini",
+          "target": "Duckov_Data/Mods/",
+          "first": true
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: mods oficiais do jogo (pasta com info.ini) vão inteiros para Duckov_Data/Mods."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Official/info.ini",
+        "target": "Duckov_Data/Mods/Official/info.ini"
+      },
+      {
+        "source": "Official/Official.dll",
+        "target": "Duckov_Data/Mods/Official/Official.dll"
+      }
+    ]
+  },
+  "starsandisland": {
+    "reason": "A extensão instala os mods oficiais do jogo (pasta com mod.json) na pasta Mods do usuário; o template genérico só conhece BepInEx.",
+    "append": {
+      "destinations": [
+        "@low/SeedLab/StarsandIsland/Mods"
+      ],
+      "routes": [
+        {
+          "kind": "manifest",
+          "marker": "mod.json",
+          "target": "@low/SeedLab/StarsandIsland/Mods/",
+          "first": true
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: mods oficiais do jogo (pasta com mod.json) vão inteiros para a pasta Mods do usuário (AppData/LocalLow/SeedLab/StarsandIsland)."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Official/mod.json",
+        "target": "@low/SeedLab/StarsandIsland/Mods/Official/mod.json"
+      },
+      {
+        "source": "Official/Assets/a.png",
+        "target": "@low/SeedLab/StarsandIsland/Mods/Official/Assets/a.png"
+      }
+    ]
+  },
+  "pcbuildingsimulator": {
+    "reason": "A extensão instala peças personalizadas (.xml) em BepInEx/plugins/assets e saves (.binary) na pasta Saves do jogo.",
+    "merge": {
+      "loose_fallback": {
+        "target": "BepInEx/plugins/assets/",
+        "unless": [
+          ".dll"
+        ],
+        "extensions": [
+          ".xml"
+        ],
+        "flat": true
+      }
+    },
+    "append": {
+      "destinations": [
+        "Saves"
+      ],
+      "routes": [
+        {
+          "kind": "extension",
+          "extension": ".binary",
+          "target": "Saves/"
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: pacotes só com peças personalizadas (.xml) vão para BepInEx/plugins/assets, e saves (.binary) para Saves."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Save/slot1.binary",
+        "target": "Saves/slot1.binary"
+      }
+    ]
+  },
+  "pcbuildingsimulator2": {
+    "reason": "A extensão instala saves (.binary) na pasta Saves do jogo.",
+    "append": {
+      "destinations": [
+        "Saves"
+      ],
+      "routes": [
+        {
+          "kind": "extension",
+          "extension": ".binary",
+          "target": "Saves/"
+        }
+      ],
+      "notes": [
+        "Como na extensão Vortex: saves (.binary) vão para a pasta Saves do jogo."
+      ]
+    },
+    "route_cases": [
+      {
+        "source": "Save/slot1.binary",
+        "target": "Saves/slot1.binary"
+      }
+    ]
+  },
+  "storyofseasonsgrandbazaar": {
+    "reason": "A extensão instala pacotes só de texturas (.png) na pasta do plugin Texture Replacer.",
+    "merge": {
+      "loose_fallback": {
+        "target": "BepInEx/plugins/TextureReplacer/",
+        "unless": [
+          ".dll"
+        ],
+        "extensions": [
+          ".png"
+        ]
+      }
+    },
+    "append": {
+      "notes": [
+        "Como na extensão Vortex: pacotes só de texturas (.png) vão para BepInEx/plugins/TextureReplacer, lidos pelo plugin Texture Replacer."
+      ]
+    }
+  },
+  "castlevaniabelmontscurse": {
+    "reason": "A extensão instala pacotes só de texturas (.png) na pasta do plugin Texture Replacer.",
+    "merge": {
+      "loose_fallback": {
+        "target": "BepInEx/plugins/TextureReplacer/",
+        "unless": [
+          ".dll"
+        ],
+        "extensions": [
+          ".png"
+        ]
+      }
+    },
+    "append": {
+      "notes": [
+        "Como na extensão Vortex: pacotes só de texturas (.png) vão para BepInEx/plugins/TextureReplacer, lidos pelo plugin Texture Replacer."
+      ]
+    }
+  }
+}

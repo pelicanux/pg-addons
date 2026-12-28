@@ -1,0 +1,2886 @@
+{
+  "schema": 1,
+  "description": "Synthetic package-routing fixtures and source provenance; not a runtime compatibility certification.",
+  "public_extension_manifest": "https://api.nexusmods.com/v3/vortex/extensions",
+  "public_extension_manifest_sha256": "d860a29715c1214103c69d1f98a6ea703f1baeae7d34a02a467286d2a4215078",
+  "source_revisions": {
+    "Nexus-Mods/Vortex": "2a983ac42472c08a1d97eae3db5f32f82d57697b",
+    "ChemGuy1611/ChemBoy1-Vortex-Games": "40bd2367874989f66fa353a91ba4239f06a94b58",
+    "Nexus-Mods/game-palworld": "16850505152c67b0a4322a4c1ae4cdb5fd69d9e5",
+    "Nexus-Mods/game-oblivionremastered": "489f6b9683b4fa928ee412072430ae0ae2f1706a",
+    "Nexus-Mods/game-masseffectlegendaryedition": "84bbd3ea1695acd6c8013103c7cad82c88cbff3c",
+    "Nexus-Mods/game-hogwartslegacy": "10088b781d494f5190914f460291d979bb12a995",
+    "Nexus-Mods/game-cyberpunk2077": "a934850337c649002c9b3120cad26000b593157b",
+    "Nexus-Mods/game-valheim": "b5a9b7c6197d8db4f6fba2b8f78edc2c74480338",
+    "Nexus-Mods/game-starfield": "9791ccc3d0659501bca1b277cbed3536dde9e9ff"
+  },
+  "modules": [
+    {
+      "domain": "cyberpunk2077",
+      "name": "Cyberpunk 2077",
+      "module_version": "1.1.4",
+      "nexus_game_id": 3333,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-cyberpunk2077/blob/a934850337c649002c9b3120cad26000b593157b/src/index.metadata.ts",
+        "https://github.com/Nexus-Mods/game-cyberpunk2077/blob/a934850337c649002c9b3120cad26000b593157b/src/index.ts",
+        "https://www.nexusmods.com/site/mods/196"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "bin/x64/plugins/cyber_engine_tweaks/mods/Example/init.lua",
+          "target": "bin/x64/plugins/cyber_engine_tweaks/mods/Example/init.lua"
+        },
+        {
+          "source": "bin/x64/plugins/cyber_engine_tweaks/mods/Example/config.json",
+          "target": "bin/x64/plugins/cyber_engine_tweaks/mods/Example/config.json"
+        },
+        {
+          "source": "r6/scripts/Example/main.reds",
+          "target": "r6/scripts/Example/main.reds"
+        },
+        {
+          "source": "bin/x64/global.ini",
+          "target": "bin/x64/global.ini"
+        },
+        {
+          "source": "engine/config/base/scripts.ini",
+          "target": "engine/config/base/scripts.ini"
+        },
+        {
+          "source": "r6/audioware/holygrenade/audios.yml",
+          "target": "r6/audioware/holygrenade/audios.yml"
+        }
+      ],
+      "runtime_verified": true
+    },
+    {
+      "domain": "stardewvalley",
+      "name": "Stardew Valley",
+      "module_version": "1.1.0",
+      "nexus_game_id": 1303,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-stardewvalley/src/index.ts",
+        "https://www.nexusmods.com/site/mods/267"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/manifest.json",
+          "target": "Mods/Example/manifest.json"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "Mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": true
+    },
+    {
+      "domain": "readyornot",
+      "name": "Ready or Not",
+      "module_version": "1.1.1",
+      "nexus_game_id": 4205,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/342",
+        "https://github.com/BeYkeRYkt/vortex_readyornot_extension/blob/e6375a56a9b0d80d990b795bf3e0e959ad64ad3b/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "ReadyOrNot/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "ReadyOrNot/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "ReadyOrNot/Content/Paks/~mods/Example_P.ucas"
+        },
+        {
+          "source": "MyMod_P.pak",
+          "target": "ReadyOrNot/Content/Paks/~mods/MyMod_P.pak"
+        },
+        {
+          "source": "VO_MOD/swat/line.ogg",
+          "target": "ReadyOrNot/Content/VO_MOD/swat/line.ogg"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "hogwartslegacy",
+      "name": "Hogwarts Legacy",
+      "module_version": "1.2.0",
+      "nexus_game_id": 5113,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-hogwartslegacy/blob/10088b781d494f5190914f460291d979bb12a995/src/index.ts",
+        "https://www.nexusmods.com/site/mods/520"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "Phoenix/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "Phoenix/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "Phoenix/Content/Paks/~mods/Example_P.ucas"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "stellarblade",
+      "name": "Stellar Blade",
+      "module_version": "1.2.0",
+      "nexus_game_id": 7804,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-stellarblade/index.js",
+        "https://www.nexusmods.com/site/mods/1324"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "SB/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "SB/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "SB/Content/Paks/~mods/Example_P.ucas"
+        },
+        {
+          "source": "Release/LogicMods/ExampleLogic.pak",
+          "target": "SB/Content/Paks/LogicMods/ExampleLogic.pak"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/Scripts/main.lua",
+          "target": "SB/Binaries/Win64/ue4ss/Mods/ExampleScript/Scripts/main.lua"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/enabled.txt",
+          "target": "SB/Binaries/Win64/ue4ss/Mods/ExampleScript/enabled.txt"
+        },
+        {
+          "source": "UE4SS_v3.0.1/ue4ss/UE4SS.dll",
+          "target": "SB/Binaries/Win64/ue4ss/UE4SS.dll"
+        },
+        {
+          "source": "UE4SS_v3.0.1/dwmapi.dll",
+          "target": "SB/Binaries/Win64/dwmapi.dll"
+        },
+        {
+          "source": "ATOOL/HD-ATOOL_P/HD-ATOOL_P.pak",
+          "target": "SB/Content/Paks/LogicMods/HD-ATOOL_P/HD-ATOOL_P.pak"
+        },
+        {
+          "source": "Dance/audio/dance.wav",
+          "target": "SB/Content/Paks/LogicMods/HD-ATOOL_P/audio/dance.wav"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "stalker2heartofchornobyl",
+      "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+      "module_version": "1.1.0",
+      "nexus_game_id": 6944,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-stalker2heartofchornobyl/index.js",
+        "https://www.nexusmods.com/site/mods/958"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "Stalker2/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "Stalker2/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "Stalker2/Content/Paks/~mods/Example_P.ucas"
+        },
+        {
+          "source": "Release/LogicMods/ExampleLogic.pak",
+          "target": "Stalker2/Content/Paks/LogicMods/ExampleLogic.pak"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/Scripts/main.lua",
+          "target": "Stalker2/Binaries/Win64/ue4ss/Mods/ExampleScript/Scripts/main.lua"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/enabled.txt",
+          "target": "Stalker2/Binaries/Win64/ue4ss/Mods/ExampleScript/enabled.txt"
+        },
+        {
+          "source": "UE4SS_v3.0.1/ue4ss/UE4SS.dll",
+          "target": "Stalker2/Binaries/Win64/ue4ss/UE4SS.dll"
+        },
+        {
+          "source": "UE4SS_v3.0.1/dwmapi.dll",
+          "target": "Stalker2/Binaries/Win64/dwmapi.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "finalfantasy7remake",
+      "name": "Final Fantasy VII Remake",
+      "module_version": "1.1.0",
+      "nexus_game_id": 4202,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/325"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "End/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "End/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "End/Content/Paks/~mods/Example_P.ucas"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "finalfantasy7rebirth",
+      "name": "Final Fantasy VII Rebirth",
+      "module_version": "1.3.0",
+      "nexus_game_id": 7237,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-finalfantasy7rebirth/index.js",
+        "https://www.nexusmods.com/site/mods/1150"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "End/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "End/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "End/Content/Paks/~mods/Example_P.ucas"
+        },
+        {
+          "source": "Release/LogicMods/ExampleLogic.pak",
+          "target": "End/Content/Paks/LogicMods/ExampleLogic.pak"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/Scripts/main.lua",
+          "target": "End/Binaries/Win64/ue4ss/Mods/ExampleScript/Scripts/main.lua"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/enabled.txt",
+          "target": "End/Binaries/Win64/ue4ss/Mods/ExampleScript/enabled.txt"
+        },
+        {
+          "source": "UE4SS_v3.0.1/ue4ss/UE4SS.dll",
+          "target": "End/Binaries/Win64/ue4ss/UE4SS.dll"
+        },
+        {
+          "source": "UE4SS_v3.0.1/dwmapi.dll",
+          "target": "End/Binaries/Win64/dwmapi.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "codevein",
+      "name": "Code Vein",
+      "module_version": "1.1.0",
+      "nexus_game_id": 2981,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-codevein/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "CodeVein/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "CodeVein/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "CodeVein/Content/Paks/~mods/Example_P.ucas"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "clairobscurexpedition33",
+      "name": "Clair Obscur: Expedition 33",
+      "module_version": "1.1.0",
+      "nexus_game_id": 7635,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-clairobscurexpedition33/index.js",
+        "https://www.nexusmods.com/site/mods/1279"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "Sandfall/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "Sandfall/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "Sandfall/Content/Paks/~mods/Example_P.ucas"
+        },
+        {
+          "source": "Release/LogicMods/ExampleLogic.pak",
+          "target": "Sandfall/Content/Paks/LogicMods/ExampleLogic.pak"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/Scripts/main.lua",
+          "target": "Sandfall/Binaries/Win64/ue4ss/Mods/ExampleScript/Scripts/main.lua"
+        },
+        {
+          "source": "Release/Mods/ExampleScript/enabled.txt",
+          "target": "Sandfall/Binaries/Win64/ue4ss/Mods/ExampleScript/enabled.txt"
+        },
+        {
+          "source": "UE4SS_v3.0.1/ue4ss/UE4SS.dll",
+          "target": "Sandfall/Binaries/Win64/ue4ss/UE4SS.dll"
+        },
+        {
+          "source": "UE4SS_v3.0.1/dwmapi.dll",
+          "target": "Sandfall/Binaries/Win64/dwmapi.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "monsterhunterrise",
+      "name": "Monster Hunter Rise",
+      "module_version": "1.2.0",
+      "nexus_game_id": 4095,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-monsterhunterrise/index.js",
+        "https://www.nexusmods.com/site/mods/349"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/MHRISE/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/MHRISE/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/MHRISE/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "monsterhunterwilds",
+      "name": "Monster Hunter Wilds",
+      "module_version": "1.2.0",
+      "nexus_game_id": 6993,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-monsterhunterwilds/index.js",
+        "https://www.nexusmods.com/site/mods/1149"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/MonsterHunterWilds/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/MonsterHunterWilds/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/MonsterHunterWilds/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "residentevil22019",
+      "name": "Resident Evil 2 (2019)",
+      "module_version": "1.1.1",
+      "nexus_game_id": 2702,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-residentevil22019/index.js",
+        "https://www.nexusmods.com/site/mods/432"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "residentevil32020",
+      "name": "Resident Evil 3 (2020)",
+      "module_version": "1.1.1",
+      "nexus_game_id": 3191,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-residentevil32020/index.js",
+        "https://www.nexusmods.com/site/mods/433"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "residentevil42023",
+      "name": "Resident Evil 4 (2023)",
+      "module_version": "1.1.1",
+      "nexus_game_id": 5195,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-residentevil42023/index.js",
+        "https://www.nexusmods.com/site/mods/913"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "residentevilvillage",
+      "name": "Resident Evil Village",
+      "module_version": "1.1.1",
+      "nexus_game_id": 3669,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-residentevilvillage/index.js",
+        "https://www.nexusmods.com/site/mods/237"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "devilmaycry5",
+      "name": "Devil May Cry 5",
+      "module_version": "1.1.1",
+      "nexus_game_id": 2751,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-devilmaycry5/index.js",
+        "https://www.nexusmods.com/site/mods/434"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "dragonsdogma2",
+      "name": "Dragon's Dogma 2",
+      "module_version": "1.1.1",
+      "nexus_game_id": 6234,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-dragonsdogma2/index.js",
+        "https://www.nexusmods.com/site/mods/851"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "streetfighter6",
+      "name": "Street Fighter 6",
+      "module_version": "1.1.1",
+      "nexus_game_id": 5329,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-streetfighter6/index.js",
+        "https://www.nexusmods.com/site/mods/956"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "residentevilrequiem",
+      "name": "Resident Evil Requiem",
+      "module_version": "1.1.1",
+      "nexus_game_id": 8863,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-residentevilrequiem/index.js",
+        "https://www.nexusmods.com/site/mods/1653"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "reframework/autorun/Example/main.lua",
+          "target": "reframework/autorun/Example/main.lua"
+        },
+        {
+          "source": "reframework/data/Example/settings.json",
+          "target": "reframework/data/Example/settings.json"
+        },
+        {
+          "source": "reframework/plugins/Example.dll",
+          "target": "reframework/plugins/Example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "subnautica",
+      "name": "Subnautica",
+      "module_version": "1.2.1",
+      "nexus_game_id": 1155,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/202",
+        "https://github.com/toebeann/subnautica-support/blob/f78e96803c5ca65b2d277bc4cff0965847673671/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/plugins/Example/assets/data.json",
+          "target": "BepInEx/plugins/Example/assets/data.json"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        },
+        {
+          "source": "CustomPosters/Posters/MyPoster/info.json",
+          "target": "BepInEx/plugins/CustomPosters/Posters/MyPoster/info.json"
+        },
+        {
+          "source": "CustomCraft2SML/WorkingFiles/recipes.txt",
+          "target": "BepInEx/plugins/CustomCraft2SML/WorkingFiles/recipes.txt"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "subnauticabelowzero",
+      "name": "Subnautica: Below Zero",
+      "module_version": "1.2.1",
+      "nexus_game_id": 2706,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/203",
+        "https://github.com/toebeann/subnautica-below-zero-support/blob/0708eb6a82a2979bf65b7ed1f60c1bf8b6d8bfdf/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/plugins/Example/assets/data.json",
+          "target": "BepInEx/plugins/Example/assets/data.json"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        },
+        {
+          "source": "CustomHullPlates/HullPlates/Plate/icon.png",
+          "target": "BepInEx/plugins/CustomHullPlates/HullPlates/Plate/icon.png"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "tcgcardshopsimulator",
+      "name": "TCG Card Shop Simulator",
+      "module_version": "1.1.1",
+      "nexus_game_id": 6826,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/1058"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/plugins/Example/assets/data.json",
+          "target": "BepInEx/plugins/Example/assets/data.json"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "supermarketsimulator",
+      "name": "Supermarket Simulator",
+      "module_version": "1.2.1",
+      "nexus_game_id": 6225,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/942",
+        "https://github.com/Senjay-id/Supermarket-Simulator-Vortex-Extension/blob/3afba2d161d55918610ad37222a9b372673352ec/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/plugins/Example/assets/data.json",
+          "target": "BepInEx/plugins/Example/assets/data.json"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        },
+        {
+          "source": "objects_textures/shelf.png",
+          "target": "BepInEx/plugins/TextureReplacer/objects_textures/shelf.png"
+        },
+        {
+          "source": "TextureReplacer/products_icons/milk.png",
+          "target": "BepInEx/plugins/TextureReplacer/products_icons/milk.png"
+        },
+        {
+          "source": "MyProducts/products.json",
+          "target": "BepInEx/plugins/MoreProducts/MyProducts/products.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "7daystodie",
+      "name": "7 Days To Die",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1059,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-7daystodie/src/index.tsx"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/ModInfo.xml",
+          "target": "Mods/Example/ModInfo.xml"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "Mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "kingdomcomedeliverance",
+      "name": "Kingdom Come: Deliverance",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2298,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-kingdomcome-deliverance/src/index.ts",
+        "https://www.nexusmods.com/site/mods/338"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/mod.manifest",
+          "target": "Mods/Example/mod.manifest"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "Mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "kingdomcomedeliverance2",
+      "name": "Kingdom Come: Deliverance II",
+      "module_version": "1.1.0",
+      "nexus_game_id": 7286,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-kingdomcomedeliverance2/index.js",
+        "https://www.nexusmods.com/site/mods/1146"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/mod.manifest",
+          "target": "mods/Example/mod.manifest"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "mods/Example/assets/config.json"
+        },
+        {
+          "source": "Address Library/addresslib/versionlib.bin",
+          "target": "KCSE/addresslib/versionlib.bin"
+        },
+        {
+          "source": "Release/KCSE/plugins/example.dll",
+          "target": "KCSE/plugins/example.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "mountandblade2bannerlord",
+      "name": "Mount & Blade II: Bannerlord",
+      "module_version": "1.1.0",
+      "nexus_game_id": 3174,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/875",
+        "https://github.com/BUTR/game-mount-and-blade2/blob/68f066424877a09e258f7c93c201919c5a2f6eef/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/SubModule.xml",
+          "target": "Modules/Example/SubModule.xml"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "Modules/Example/assets/config.json"
+        },
+        {
+          "source": "bin/Win64_Shipping_Client/Bannerlord.BLSE.Launcher.exe",
+          "target": "bin/Win64_Shipping_Client/Bannerlord.BLSE.Launcher.exe"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "darkestdungeon",
+      "name": "Darkest Dungeon",
+      "module_version": "1.0.0",
+      "nexus_game_id": 804,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-darkestdungeon/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/project.xml",
+          "target": "mods/Example/project.xml"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "bladeandsorcery",
+      "name": "Blade & Sorcery",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2673,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-bladeandsorcery/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/manifest.json",
+          "target": "BladeAndSorcery_Data/StreamingAssets/Mods/Example/manifest.json"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "BladeAndSorcery_Data/StreamingAssets/Mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "x4foundations",
+      "name": "X4: Foundations",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2659,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-x4foundations/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/content.xml",
+          "target": "extensions/Example/content.xml"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "extensions/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "monsterhunterworld",
+      "name": "Monster Hunter: World",
+      "module_version": "1.1.0",
+      "nexus_game_id": 2531,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-monster-hunter-world/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "nativePC/plugins/Example.dll",
+          "target": "nativePC/plugins/Example.dll"
+        },
+        {
+          "source": "nativePC/Example/config.json",
+          "target": "nativePC/Example/config.json"
+        },
+        {
+          "source": "Preset/Example.ini",
+          "target": "Example.ini"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "daggerfallunity",
+      "name": "Daggerfall Unity",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2927,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-daggerfallunity/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.dfmod",
+          "target": "DaggerfallUnity_Data/StreamingAssets/Mods/Example.dfmod"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "witcher",
+      "name": "The Witcher",
+      "module_version": "1.1.0",
+      "nexus_game_id": 150,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-witcher/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Override/Example/sub/file.2da",
+          "target": "Data/Override/Example/sub/file.2da"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "witcher2",
+      "name": "The Witcher 2",
+      "module_version": "1.0.0",
+      "nexus_game_id": 153,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-witcher2/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "CookedPC/Example/sub/file.w2ent",
+          "target": "CookedPC/Example/sub/file.w2ent"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "kotor",
+      "name": "Knights of the Old Republic",
+      "module_version": "1.0.0",
+      "nexus_game_id": 234,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-sw-kotor/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "override/Example/model.mdl",
+          "target": "override/Example/model.mdl"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "skyrimspecialedition",
+      "name": "Skyrim Special Edition",
+      "module_version": "1.2.2",
+      "nexus_game_id": 1704,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-skyrimse/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "skse64_2_00_00/skse64_loader.exe",
+          "target": "skse64_loader.exe"
+        },
+        {
+          "source": "skse64_2_00_00/skse64_1_0_0.dll",
+          "target": "skse64_1_0_0.dll"
+        },
+        {
+          "source": "CBBE/CalienteTools/BodySlide/SliderGroups/CBBE.xml",
+          "target": "Data/CalienteTools/BodySlide/SliderGroups/CBBE.xml"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "skyrimspecialedition",
+      "name": "Skyrim VR",
+      "module_version": "1.1.2",
+      "nexus_game_id": 1704,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-skyrimvr/src/index.js",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/gamebryo-archive-invalidation/src/gameSupport.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "sksevr_2_00_00/sksevr_loader.exe",
+          "target": "sksevr_loader.exe"
+        },
+        {
+          "source": "sksevr_2_00_00/sksevr_1_0_0.dll",
+          "target": "sksevr_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "enderalspecialedition",
+      "name": "Enderal Special Edition",
+      "module_version": "1.1.2",
+      "nexus_game_id": 3685,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Pickysaurus/vortex-game-enderal-se/blob/d0ee7a3d54f99def03bd0d54cea65332be86ae7d/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "skse64_2_00_00/skse64_loader.exe",
+          "target": "skse64_loader.exe"
+        },
+        {
+          "source": "skse64_2_00_00/skse64_1_0_0.dll",
+          "target": "skse64_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "skyrim",
+      "name": "Skyrim",
+      "module_version": "1.2.2",
+      "nexus_game_id": 110,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-skyrim/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "skse_2_00_00/skse_loader.exe",
+          "target": "skse_loader.exe"
+        },
+        {
+          "source": "skse_2_00_00/skse_1_0_0.dll",
+          "target": "skse_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "enderal",
+      "name": "Enderal",
+      "module_version": "1.1.2",
+      "nexus_game_id": 2736,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-enderal/src/index.js",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/gamebryo-archive-invalidation/src/gameSupport.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "skse_2_00_00/skse_loader.exe",
+          "target": "skse_loader.exe"
+        },
+        {
+          "source": "skse_2_00_00/skse_1_0_0.dll",
+          "target": "skse_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "fallout4",
+      "name": "Fallout 4",
+      "module_version": "1.2.2",
+      "nexus_game_id": 1151,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-fallout4/src/index.js",
+        "https://www.nexusmods.com/site/mods/1349"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "f4se_2_00_00/f4se_loader.exe",
+          "target": "f4se_loader.exe"
+        },
+        {
+          "source": "f4se_2_00_00/f4se_1_0_0.dll",
+          "target": "f4se_1_0_0.dll"
+        },
+        {
+          "source": "AWKCR v9.2.1/MCM/Config/ArmorKeywords/config.json",
+          "target": "Data/MCM/Config/ArmorKeywords/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "fallout4",
+      "name": "Fallout 4 VR",
+      "module_version": "1.1.2",
+      "nexus_game_id": 1151,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-fallout4vr/src/index.js",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/gamebryo-archive-invalidation/src/gameSupport.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "f4sevr_2_00_00/f4sevr_loader.exe",
+          "target": "f4sevr_loader.exe"
+        },
+        {
+          "source": "f4sevr_2_00_00/f4sevr_1_0_0.dll",
+          "target": "f4sevr_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "newvegas",
+      "name": "Fallout New Vegas",
+      "module_version": "1.2.3",
+      "nexus_game_id": 130,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-falloutnv/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "config/nvsd/config.ini",
+          "target": "Data/config/nvsd/config.ini"
+        },
+        {
+          "source": "menus/prefabs/nvsd/nvsd_loading_overlay.xml",
+          "target": "Data/menus/prefabs/nvsd/nvsd_loading_overlay.xml"
+        },
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "nvse_2_00_00/nvse_loader.exe",
+          "target": "nvse_loader.exe"
+        },
+        {
+          "source": "nvse_2_00_00/nvse_1_0_0.dll",
+          "target": "nvse_1_0_0.dll"
+        },
+        {
+          "source": "uio/settings.ini",
+          "target": "Data/uio/settings.ini"
+        }
+      ],
+      "runtime_verified": true
+    },
+    {
+      "domain": "fallout3",
+      "name": "Fallout 3",
+      "module_version": "1.2.2",
+      "nexus_game_id": 120,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-fallout3/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "fose_2_00_00/fose_loader.exe",
+          "target": "fose_loader.exe"
+        },
+        {
+          "source": "fose_2_00_00/fose_1_0_0.dll",
+          "target": "fose_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "oblivion",
+      "name": "Oblivion",
+      "module_version": "1.2.2",
+      "nexus_game_id": 101,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-oblivion/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "obse_2_00_00/obse_loader.exe",
+          "target": "obse_loader.exe"
+        },
+        {
+          "source": "obse_2_00_00/obse_1_0_0.dll",
+          "target": "obse_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "starfield",
+      "name": "Starfield",
+      "module_version": "1.2.2",
+      "nexus_game_id": 4187,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-starfield/blob/9791ccc3d0659501bca1b277cbed3536dde9e9ff/src/index.ts",
+        "https://www.nexusmods.com/site/mods/634"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data/Example.esp"
+        },
+        {
+          "source": "textures/armor/skin.dds",
+          "target": "Data/textures/armor/skin.dds"
+        },
+        {
+          "source": "sfse_2_00_00/sfse_loader.exe",
+          "target": "sfse_loader.exe"
+        },
+        {
+          "source": "sfse_2_00_00/sfse_1_0_0.dll",
+          "target": "sfse_1_0_0.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "morrowind",
+      "name": "Morrowind",
+      "module_version": "1.0.0",
+      "nexus_game_id": 100,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-morrowind/src/index.ts",
+        "https://www.nexusmods.com/site/mods/1295"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.esp",
+          "target": "Data Files/Example.esp"
+        },
+        {
+          "source": "Meshes/armor/mesh.nif",
+          "target": "Data Files/Meshes/armor/mesh.nif"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "crisiscoreff7reunion",
+      "name": "Crisis Core Final Fantasy VII Reunion",
+      "module_version": "1.1.0",
+      "nexus_game_id": 5001,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/501"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "CCFF7R/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "CCFF7R/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "CCFF7R/Content/Paks/~mods/Example_P.ucas"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "finalfantasy16",
+      "name": "Final Fantasy XVI",
+      "module_version": "1.1.0",
+      "nexus_game_id": 6815,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-finalfantasy16/index.js",
+        "https://www.nexusmods.com/site/mods/1041"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/ModConfig.json",
+          "target": "Reloaded/Mods/Example/ModConfig.json"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "Reloaded/Mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "finalfantasytacticstheivalicechronicles",
+      "name": "Final Fantasy Tactics The Ivalice Chronicles",
+      "module_version": "1.1.0",
+      "nexus_game_id": 8229,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-finalfantasytacticstheivalicechronicles/index.js",
+        "https://www.nexusmods.com/site/mods/1515"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/ModConfig.json",
+          "target": "Reloaded/Mods/Example/ModConfig.json"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "Reloaded/Mods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "finalfantasy9",
+      "name": "Final Fantasy IX",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1948,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/406"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/ModDescription.xml",
+          "target": "PeliGamesMods/Example/ModDescription.xml"
+        },
+        {
+          "source": "Example/assets/config.json",
+          "target": "PeliGamesMods/Example/assets/config.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "baldursgate3",
+      "name": "Baldur’s Gate 3",
+      "module_version": "1.2.0",
+      "nexus_game_id": 3474,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-baldursgate3/src/index.tsx"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.pak",
+          "target": "@local/Larian Studios/Baldur's Gate 3/Mods/Example.pak"
+        },
+        {
+          "source": "Data/Public/Example/file.lsx",
+          "target": "Data/Public/Example/file.lsx"
+        },
+        {
+          "source": "Script Extender/ScriptExtenderSettings.json",
+          "target": "@local/Larian Studios/Baldur's Gate 3/Script Extender/ScriptExtenderSettings.json"
+        },
+        {
+          "source": "Mod/bin/NativeMods/Example.dll",
+          "target": "bin/NativeMods/Example.dll"
+        },
+        {
+          "source": "Public/Example/file.lsx",
+          "target": "Data/Public/Example/file.lsx"
+        },
+        {
+          "source": "DWrite.dll",
+          "target": "bin/DWrite.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "dragonage",
+      "name": "Dragon Age Origins",
+      "module_version": "1.1.0",
+      "nexus_game_id": 140,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-dragonage/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "override/Example/file.gda",
+          "target": "@documents/BioWare/Dragon Age/packages/core/override/Example/file.gda"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "witcher3",
+      "name": "The Witcher 3 Wild Hunt",
+      "module_version": "1.1.0",
+      "nexus_game_id": 952,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-witcher3/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mods/modExample/content/scripts/main.ws",
+          "target": "Mods/modExample/content/scripts/main.ws"
+        },
+        {
+          "source": "DLC/dlcExample/content/file.bundle",
+          "target": "DLC/dlcExample/content/file.bundle"
+        },
+        {
+          "source": "HD Reworked/bin/config/base/rendering.ini",
+          "target": "bin/config/base/rendering.ini"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "reddeadredemption2",
+      "name": "Red Dead Redemption 2",
+      "module_version": "1.1.0",
+      "nexus_game_id": 3024,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-reddeadredemption2/index.js",
+        "https://www.nexusmods.com/site/mods/68"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/install.xml",
+          "target": "lml/Example/install.xml"
+        },
+        {
+          "source": "Example/stream/model.ytd",
+          "target": "lml/Example/stream/model.ytd"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "eldenring",
+      "name": "Elden Ring",
+      "module_version": "1.1.1",
+      "nexus_game_id": 4333,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/370",
+        "https://github.com/Senjay-id/eldenring-vortex-extension/blob/47631fca282607fc6c7eaa834d2dbae36e985179/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "parts/Example.partsbnd.dcx",
+          "target": "Game/mod/parts/Example.partsbnd.dcx"
+        },
+        {
+          "source": "regulation.bin",
+          "target": "Game/mod/regulation.bin"
+        },
+        {
+          "source": "Game/SeamlessCoop/ersc.dll",
+          "target": "Game/SeamlessCoop/ersc.dll"
+        },
+        {
+          "source": "Game/ersc_launcher.exe",
+          "target": "Game/ersc_launcher.exe"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "marvelrivals",
+      "name": "Marvel Rivals",
+      "module_version": "1.1.1",
+      "nexus_game_id": 7106,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-marvelrivals/index.js",
+        "https://www.nexusmods.com/site/mods/1132"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example_P.pak",
+          "target": "MarvelGame/Marvel/Content/Paks/~mods/Example_P.pak"
+        },
+        {
+          "source": "Example_P.utoc",
+          "target": "MarvelGame/Marvel/Content/Paks/~mods/Example_P.utoc"
+        },
+        {
+          "source": "Example_P.ucas",
+          "target": "MarvelGame/Marvel/Content/Paks/~mods/Example_P.ucas"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "dragonage2",
+      "name": "Dragon Age 2",
+      "module_version": "1.1.0",
+      "nexus_game_id": 141,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-dragonage2/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "override/Example/file.gda",
+          "target": "@documents/BioWare/Dragon Age 2/packages/core/override/Example/file.gda"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "thesims4",
+      "name": "The Sims 4",
+      "module_version": "1.0.0",
+      "nexus_game_id": 641,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-sims4/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.ts4script",
+          "target": "@documents/Electronic Arts/The Sims 4/Mods/PeliGames/Example.ts4script"
+        },
+        {
+          "source": "Example.package",
+          "target": "@documents/Electronic Arts/The Sims 4/Mods/PeliGames/Example.package"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "mysummercar",
+      "name": "My Summer Car",
+      "module_version": "1.1.0",
+      "nexus_game_id": 2600,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/294"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mods/Example.dll",
+          "target": "@msc/Example.dll"
+        },
+        {
+          "source": "Assets/Example/config.json",
+          "target": "@msc/Assets/Example/config.json"
+        },
+        {
+          "source": "VehicleTextureSwap/car_paint.png",
+          "target": "Images/VehicleTextureSwap/car_paint.png"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "helldivers2",
+      "name": "Helldivers 2",
+      "module_version": "1.0.0",
+      "nexus_game_id": 6119,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-helldivers2/index.js",
+        "https://www.nexusmods.com/site/mods/845"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "0123456789abcdef.patch_0",
+          "target": "data/0123456789abcdef.patch_0"
+        },
+        {
+          "source": "0123456789abcdef.patch_0.stream",
+          "target": "data/0123456789abcdef.patch_0.stream"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "oblivionremastered",
+      "name": "Oblivion Remastered",
+      "module_version": "1.1.0",
+      "nexus_game_id": 7587,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-oblivionremastered/blob/489f6b9683b4fa928ee412072430ae0ae2f1706a/src/index.ts",
+        "https://www.nexusmods.com/site/mods/1270"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/Scripts/main.lua",
+          "target": "OblivionRemastered/Binaries/Win64/ue4ss/Mods/Example/Scripts/main.lua"
+        },
+        {
+          "source": "Example/enabled.txt",
+          "target": "OblivionRemastered/Binaries/Win64/ue4ss/Mods/Example/enabled.txt"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "dragonageinquisition",
+      "name": "Dragon Age: Inquisition",
+      "module_version": "1.0.0",
+      "nexus_game_id": 728,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-dragonageinquisition/index.js",
+        "https://www.nexusmods.com/site/mods/876"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.fbmod",
+          "target": "FrostyModManager/Mods/dragonageinquisition/Example.fbmod"
+        },
+        {
+          "source": "Example.archive",
+          "target": "FrostyModManager/Mods/dragonageinquisition/Example.archive"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "masseffectlegendaryedition",
+      "name": "Mass Effect Legendary Edition",
+      "module_version": "1.0.0",
+      "nexus_game_id": 3712,
+      "vortex_status": "unconfirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-masseffectlegendaryedition/blob/84bbd3ea1695acd6c8013103c7cad82c88cbff3c/src/index.tsx",
+        "https://github.com/Nexus-Mods/Vortex/issues/15629"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Game/ME1/BioGame/DLC/DLC_MOD_Example/CookedPCConsole/file.pcc",
+          "target": "Game/ME1/BioGame/DLC/DLC_MOD_Example/CookedPCConsole/file.pcc"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "starwarsbattlefront22017",
+      "name": "Star Wars: Battlefront II (2017)",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2229,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-starwarsbattlefront22017/index.js",
+        "https://www.nexusmods.com/site/mods/112"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example.fbmod",
+          "target": "FrostyModManager/Mods/StarWarsBattlefrontII/Example.fbmod"
+        },
+        {
+          "source": "Example.fbpack",
+          "target": "FrostyModManager/Mods/StarWarsBattlefrontII/Example.fbpack"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "repo",
+      "name": "R.E.P.O.",
+      "module_version": "1.2.0",
+      "nexus_game_id": 7398,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/1218"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/plugins/Example/assets/data.json",
+          "target": "BepInEx/plugins/Example/assets/data.json"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        }
+      ],
+      "runtime_verified": true
+    },
+    {
+      "domain": "valheim",
+      "name": "Valheim",
+      "module_version": "1.0.2",
+      "nexus_game_id": 3667,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-valheim/blob/b5a9b7c6197d8db4f6fba2b8f78edc2c74480338/src/index.ts",
+        "https://www.nexusmods.com/site/mods/210"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        },
+        {
+          "source": "plugins/Example.dll",
+          "target": "BepInEx/plugins/00000000-0000-4000-8000-000000000001/Example.dll"
+        },
+        {
+          "source": "config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        },
+        {
+          "source": "patchers/Example.Patcher.dll",
+          "target": "BepInEx/patchers/00000000-0000-4000-8000-000000000001/Example.Patcher.dll"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "palworld",
+      "name": "Palworld",
+      "module_version": "1.2.1",
+      "nexus_game_id": 6063,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/game-palworld/blob/16850505152c67b0a4322a4c1ae4cdb5fd69d9e5/src/index.ts",
+        "https://www.nexusmods.com/site/mods/770"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mods/Example/Scripts/main.lua",
+          "target": "Pal/Binaries/Win64/ue4ss/Mods/Example/Scripts/main.lua"
+        },
+        {
+          "source": "Mods/Example/enabled.txt",
+          "target": "Pal/Binaries/Win64/ue4ss/Mods/Example/enabled.txt"
+        },
+        {
+          "source": "LogicMods/Example_P.pak",
+          "target": "Pal/Content/Paks/LogicMods/Example_P.pak"
+        }
+      ],
+      "runtime_verified": true
+    },
+    {
+      "domain": "finalfantasy12",
+      "name": "Final Fantasy XII The Zodiac Age",
+      "module_version": "1.1.0",
+      "nexus_game_id": 2304,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/59"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "ff12data/gamedata/battle.bin",
+          "target": "mods/deploy/ff12data/gamedata/battle.bin"
+        },
+        {
+          "source": "x64/scripts/init/Example.lua",
+          "target": "x64/scripts/init/Example.lua"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "crimsondesert",
+      "name": "Crimson Desert",
+      "module_version": "1.2.0",
+      "nexus_game_id": 8969,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-crimsondesert/index.js",
+        "https://www.nexusmods.com/site/mods/1746"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "bin64/Example.asi",
+          "target": "bin64/Example.asi"
+        },
+        {
+          "source": "bin64/Example.ini",
+          "target": "bin64/Example.ini"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "falloutshelter",
+      "name": "Fallout Shelter",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1632,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/1808",
+        "https://github.com/Toemmsen96/FSVortexExtension/blob/6d64d257fafe9a28c66446a4ab3b94cb35e016dc/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "BepInEx/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "BepInEx/plugins/Example/assets/data.json",
+          "target": "BepInEx/plugins/Example/assets/data.json"
+        },
+        {
+          "source": "BepInEx/config/Example.cfg",
+          "target": "BepInEx/config/Example.cfg"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "fallout76",
+      "name": "Fallout 76",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2590,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://www.nexusmods.com/site/mods/1580",
+        "https://github.com/mehmetkursataydin/Vortex-Fallout-76-Steam-Xbox-Game-Pass/blob/7284aa442b76b82136e02bd24deb3c6e099449cc/index.js",
+        "https://www.nexusmods.com/site/mods/1581",
+        "https://www.nexusmods.com/site/mods/110",
+        "https://github.com/Dakraid/Vortex_Fallout76/blob/2cc412b76bde3607ffabceca202fb15e85d16ac8/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod.ba2",
+          "target": "Data/Mod.ba2"
+        },
+        {
+          "source": "Data/Mod - Textures.ba2",
+          "target": "Data/Mod - Textures.ba2"
+        },
+        {
+          "source": "textures/x.dds",
+          "target": "Data/textures/x.dds"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "breakingwheel",
+      "name": "Breaking Wheel",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1767,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-breakingwheel/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Level/level.json",
+          "target": "ModdingTools/Level/level.json"
+        },
+        {
+          "source": "Level/preview.png",
+          "target": "ModdingTools/Level/preview.png"
+        }
+      ]
+    },
+    {
+      "domain": "stateofdecay",
+      "name": "State of Decay",
+      "module_version": "1.0.0",
+      "nexus_game_id": 223,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-stateofdecay/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "libs/mod.xml",
+          "target": "game/libs/mod.xml"
+        },
+        {
+          "source": "libs/scripts/x.lua.dat",
+          "target": "game/libs/scripts/x.lua.dat"
+        }
+      ]
+    },
+    {
+      "domain": "grimdawn",
+      "name": "Grim Dawn",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1190,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-grimdawn/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "MyMod/database/MyMod.arz",
+          "target": "mods/MyMod/database/MyMod.arz"
+        },
+        {
+          "source": "MyMod/resources/Text_EN.arc",
+          "target": "mods/MyMod/resources/Text_EN.arc"
+        }
+      ]
+    },
+    {
+      "domain": "greedfall",
+      "name": "GreedFall",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2945,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-greedfall/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Wrapper/datalocal/gfx/hero.dds",
+          "target": "datalocal/gfx/hero.dds"
+        },
+        {
+          "source": "Wrapper/datalocal/text/fr.csv",
+          "target": "datalocal/text/fr.csv"
+        }
+      ]
+    },
+    {
+      "domain": "elex",
+      "name": "ELEX",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2144,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-elex/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod v1/m_9_mymod.pak",
+          "target": "data/packed/m_9_mymod.pak"
+        }
+      ]
+    },
+    {
+      "domain": "sekiro",
+      "name": "Sekiro: Shadows Die Twice",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2763,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-sekiro/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/parts/wp_a_0300.partsbnd.dcx",
+          "target": "mods/parts/wp_a_0300.partsbnd.dcx"
+        },
+        {
+          "source": "Mod/chr/c1000.chrbnd.dcx",
+          "target": "mods/chr/c1000.chrbnd.dcx"
+        }
+      ]
+    },
+    {
+      "domain": "darksouls",
+      "name": "Dark Souls: Prepare to Die Edition",
+      "module_version": "1.0.0",
+      "nexus_game_id": 162,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-darksouls/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "DSFix 2.4/DINPUT8.dll",
+          "target": "DATA/dinput8.dll"
+        },
+        {
+          "source": "DSFix 2.4/DSfix.ini",
+          "target": "DATA/DSfix.ini"
+        },
+        {
+          "source": "DSFix 2.4/dsfix/VSSAO.fx",
+          "target": "DATA/dsfix/VSSAO.fx"
+        },
+        {
+          "source": "DSFix 2.4/dsfix/tex_override/3f28b833.png",
+          "target": "DATA/dsfix/tex_override/3f28b833.png"
+        }
+      ]
+    },
+    {
+      "domain": "vampirebloodlines",
+      "name": "Vampire: The Masquerade - Bloodlines",
+      "module_version": "1.0.0",
+      "nexus_game_id": 437,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-vtmbloodlines/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "materials/models/x.vtf",
+          "target": "Vampire/materials/models/x.vtf"
+        },
+        {
+          "source": "python/mod.py",
+          "target": "Vampire/python/mod.py"
+        }
+      ]
+    },
+    {
+      "domain": "wolcenlordsofmayhem",
+      "name": "Wolcen: Lords of Mayhem",
+      "module_version": "1.0.0",
+      "nexus_game_id": 3169,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-wolcen/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/Umbra/Skills/x.xml",
+          "target": "Game/Umbra/Skills/x.xml"
+        },
+        {
+          "source": "Mod/Loot/table.xml",
+          "target": "Game/Loot/table.xml"
+        }
+      ]
+    },
+    {
+      "domain": "kenshi",
+      "name": "Kenshi",
+      "module_version": "1.0.0",
+      "nexus_game_id": 736,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-kenshi/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Better Mod/Better.mod",
+          "target": "mods/Better/Better.mod"
+        },
+        {
+          "source": "Better Mod/textures/a.dds",
+          "target": "mods/Better/textures/a.dds"
+        }
+      ]
+    },
+    {
+      "domain": "totalwarthreekingdoms",
+      "name": "Total War: Three Kingdoms",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2847,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-totalwarthreekingdoms/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/my_mod.pack",
+          "target": "data/my_mod.pack"
+        },
+        {
+          "source": "Mod/my_mod.png",
+          "target": "data/my_mod.png"
+        }
+      ]
+    },
+    {
+      "domain": "pathfinderwrathoftherighteous",
+      "name": "Pathfinder: Wrath of the Righteous",
+      "module_version": "1.0.0",
+      "nexus_game_id": 3662,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-pathfinderwrathoftherighteous/src/index.ts",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/modtype-umm/src/common.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "UnityModManager/UnityModManager.exe",
+          "target": "UnityModManager/UnityModManager.exe"
+        },
+        {
+          "source": "CoolMod/Info.json",
+          "target": "Mods/CoolMod/Info.json"
+        },
+        {
+          "source": "CoolMod/CoolMod.dll",
+          "target": "Mods/CoolMod/CoolMod.dll"
+        }
+      ]
+    },
+    {
+      "domain": "dawnofman",
+      "name": "Dawn of Man",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2748,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-dawnofman/src/index.js",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/modtype-umm/src/common.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "UnityModManager/UnityModManager.exe",
+          "target": "UnityModManager/UnityModManager.exe"
+        },
+        {
+          "source": "CoolMod/Info.json",
+          "target": "Mods/CoolMod/Info.json"
+        },
+        {
+          "source": "CoolMod/CoolMod.dll",
+          "target": "Mods/CoolMod/CoolMod.dll"
+        }
+      ]
+    },
+    {
+      "domain": "gardenpaws",
+      "name": "Garden Paws",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2680,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-gardenpaws/src/index.js",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/modtype-umm/src/common.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "UnityModManager/UnityModManager.exe",
+          "target": "UnityModManager/UnityModManager.exe"
+        },
+        {
+          "source": "CoolMod/Info.json",
+          "target": "Mods/CoolMod/Info.json"
+        },
+        {
+          "source": "CoolMod/CoolMod.dll",
+          "target": "Mods/CoolMod/CoolMod.dll"
+        }
+      ]
+    },
+    {
+      "domain": "thesims3",
+      "name": "The Sims 3",
+      "module_version": "1.0.0",
+      "nexus_game_id": 301,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-sims3/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Hair/NewHair.package",
+          "target": "@documents/Electronic Arts/The Sims 3/Mods/Packages/Hair/NewHair.package"
+        }
+      ]
+    },
+    {
+      "domain": "elderscrollsonline",
+      "name": "The Elder Scrolls Online",
+      "module_version": "1.0.0",
+      "nexus_game_id": 419,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-teso/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "LibAddonMenu-2.0/LibAddonMenu-2.0.txt",
+          "target": "@documents/Elder Scrolls Online/live/AddOns/LibAddonMenu-2.0/LibAddonMenu-2.0.txt"
+        }
+      ]
+    },
+    {
+      "domain": "galacticcivilizations3",
+      "name": "Galactic Civilizations III",
+      "module_version": "1.0.0",
+      "nexus_game_id": 965,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-galciv3/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "MyMod/Data/x.xml",
+          "target": "@documents/My Games/GalCiv3/Mods/MyMod/Data/x.xml"
+        },
+        {
+          "source": "MyMod/Race.faction",
+          "target": "@documents/My Games/GalCiv3/Factions/MyMod/Race.faction"
+        }
+      ]
+    },
+    {
+      "domain": "ahatintime",
+      "name": "A Hat in Time",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2361,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-ahatintime/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "CoolHat/modinfo.ini",
+          "target": "HatInTimeGame/Mods/CoolHat/modinfo.ini"
+        },
+        {
+          "source": "CoolHat/CookedPC/CoolHat.u",
+          "target": "HatInTimeGame/Mods/CoolHat/CookedPC/CoolHat.u"
+        }
+      ]
+    },
+    {
+      "domain": "neverwinter2",
+      "name": "Neverwinter Nights 2",
+      "module_version": "1.0.0",
+      "nexus_game_id": 181,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-neverwinter-nights2/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Adventure/Story.mod",
+          "target": "@documents/Neverwinter Nights 2/modules/Story.mod"
+        },
+        {
+          "source": "Pack/override/item.uti",
+          "target": "@documents/Neverwinter Nights 2/override/item.uti"
+        }
+      ]
+    },
+    {
+      "domain": "dragonsdogma",
+      "name": "Dragon's Dogma: Dark Arisen",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1249,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-dragons-dogma/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/rom/eq/x.arc",
+          "target": "nativePC/rom/eq/x.arc"
+        },
+        {
+          "source": "Mod/sound/se/y.sngw",
+          "target": "nativePC/sound/se/y.sngw"
+        }
+      ]
+    },
+    {
+      "domain": "conanexiles",
+      "name": "Conan Exiles",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2358,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-conanexiles/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "MyMod/MyMod.pak",
+          "target": "ConanSandbox/Mods/MyMod.pak"
+        }
+      ]
+    },
+    {
+      "domain": "worldoftanks",
+      "name": "World of Tanks",
+      "module_version": "1.0.0",
+      "nexus_game_id": 160,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-worldoftanks/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/res_mods/1.24.1.0/gui/x.xml",
+          "target": "res_mods/1.24.1.0/gui/x.xml"
+        },
+        {
+          "source": "Mod/mods/1.24.1.0/x.wotmod",
+          "target": "mods/1.24.1.0/x.wotmod"
+        }
+      ]
+    },
+    {
+      "domain": "bloodstainedritualofthenight",
+      "name": "Bloodstained: Ritual of the Night",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2874,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-bloodstainedritualofthenight/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/pakchunk99-Mod_P.pak",
+          "target": "BloodstainedRotN/Content/Paks/~mods/pakchunk99-Mod_P.pak"
+        }
+      ]
+    },
+    {
+      "domain": "spyroreignitedtrilogy",
+      "name": "Spyro Reignited Trilogy",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2943,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-spyroreignitedtrilogy/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Mod/Skin_P.pak",
+          "target": "falcon/content/paks/~mods/Skin_P.pak"
+        }
+      ]
+    },
+    {
+      "domain": "divinityoriginalsin2",
+      "name": "Divinity: Original Sin 2",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1661,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-divinityoriginalsin2/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "MyMod/MyMod.pak",
+          "target": "@documents/Larian Studios/Divinity Original Sin 2/Mods/MyMod.pak"
+        }
+      ]
+    },
+    {
+      "domain": "divinityoriginalsin2definitiveedition",
+      "name": "Divinity: Original Sin 2 - Definitive Edition",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2569,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-divinityoriginalsin2/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "MyMod/MyMod.pak",
+          "target": "@documents/Larian Studios/Divinity Original Sin 2 Definitive Edition/Mods/MyMod.pak"
+        }
+      ]
+    },
+    {
+      "domain": "halothemasterchiefcollection",
+      "name": "Halo: The Master Chief Collection",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2971,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-masterchiefcollection/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Cool/ModInfo.json",
+          "target": "PeliGames-Mods/Cool/ModInfo.json"
+        },
+        {
+          "source": "Cool/halo3/maps/x.map",
+          "target": "PeliGames-Mods/Cool/halo3/maps/x.map"
+        }
+      ]
+    },
+    {
+      "domain": "darksouls2",
+      "name": "Dark Souls II",
+      "module_version": "1.0.0",
+      "nexus_game_id": 482,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-darksouls2/src/installers.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Wrapper/enc_regulation.bnd.dcx",
+          "target": "Game/enc_regulation.bnd.dcx"
+        },
+        {
+          "source": "Tex/a1b2.dds",
+          "target": "Game/tex_override/a1b2.dds"
+        }
+      ]
+    },
+    {
+      "domain": "microsoftflightsimulator",
+      "name": "Microsoft Flight Simulator",
+      "module_version": "1.0.0",
+      "nexus_game_id": 3400,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-microsoftflightsimulator/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Pack/livery-a320/manifest.json",
+          "target": "@msfs/Community/livery-a320/manifest.json"
+        },
+        {
+          "source": "Pack/livery-a320/layout.json",
+          "target": "@msfs/Community/livery-a320/layout.json"
+        }
+      ]
+    },
+    {
+      "domain": "kerbalspaceprogram",
+      "name": "Kerbal Space Program",
+      "module_version": "1.0.0",
+      "nexus_game_id": 272,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-kerbalspaceprogram/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Pack/GameData/Example/Example.cfg",
+          "target": "GameData/Example/Example.cfg"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "rimworld",
+      "name": "RimWorld",
+      "module_version": "1.0.0",
+      "nexus_game_id": 424,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-rimworld/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/About/About.xml",
+          "target": "Mods/Example/About/About.xml"
+        },
+        {
+          "source": "Example/Defs/things.xml",
+          "target": "Mods/Example/Defs/things.xml"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "starbound",
+      "name": "Starbound",
+      "module_version": "1.0.0",
+      "nexus_game_id": 242,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-starbound/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/example.pak",
+          "target": "mods/example.pak"
+        },
+        {
+          "source": "Folder/_metadata",
+          "target": "mods/Folder/_metadata"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "survivingmars",
+      "name": "Surviving Mars",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2347,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-survivingmars/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/ModContent.hpk",
+          "target": "@roaming/Surviving Mars/mods/Example/ModContent.hpk"
+        },
+        {
+          "source": "Example/metadata.lua",
+          "target": "@roaming/Surviving Mars/mods/Example/metadata.lua"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "torchlight2",
+      "name": "Torchlight II",
+      "module_version": "1.0.0",
+      "nexus_game_id": 251,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-torchlight2/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/Example.mod",
+          "target": "@documents/My Games/runic games/torchlight 2/mods/Example/Example.mod"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "grimrock",
+      "name": "Legend of Grimrock",
+      "module_version": "1.0.0",
+      "nexus_game_id": 161,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-grimrock/src/index.js"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/Dungeons/example.dat",
+          "target": "@documents/Almost Human/Legend of Grimrock/Dungeons/example.dat"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "nomanssky",
+      "name": "No Man’s Sky",
+      "module_version": "1.0.0",
+      "nexus_game_id": 1634,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-nomanssky/src/index.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "GAMEDATA/MODS/Example/globals.mbin",
+          "target": "GAMEDATA/MODS/Example/globals.mbin"
+        },
+        {
+          "source": "Old/example.pak",
+          "target": "GAMEDATA/PCBANKS/MODS/example.pak"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "slaythespire2",
+      "name": "Slay the Spire 2",
+      "module_version": "1.0.0",
+      "nexus_game_id": 8916,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-slaythespire2/index.js",
+        "https://www.nexusmods.com/site/mods/1727"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "Example/Example.dll",
+          "target": "mods/Example/Example.dll"
+        },
+        {
+          "source": "Example/Example.json",
+          "target": "mods/Example/Example.json"
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "domain": "pathfinderkingmaker",
+      "name": "Pathfinder: Kingmaker",
+      "module_version": "1.0.0",
+      "nexus_game_id": 2607,
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games/game-pathfinderkingmaker/src/index.js",
+        "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/modtype-umm/src/common.ts"
+      ],
+      "route_sample_kind": "synthetic_documented_layout",
+      "route_cases": [
+        {
+          "source": "UnityModManager/UnityModManager.exe",
+          "target": "UnityModManager/UnityModManager.exe"
+        },
+        {
+          "source": "CoolMod/Info.json",
+          "target": "Mods/CoolMod/Info.json"
+        },
+        {
+          "source": "CoolMod/CoolMod.dll",
+          "target": "Mods/CoolMod/CoolMod.dll"
+        }
+      ],
+      "runtime_verified": false
+    }
+  ]
+}

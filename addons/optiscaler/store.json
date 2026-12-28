@@ -9,13 +9,18 @@
       "Os ajustes são salvos no INI do jogo. As opções disponíveis dependem dos arquivos e da versão instalada."
     ],
     "en": [
-      "Manage OptiScaler installations, official component channels and game configuration."
+      "Manage OptiScaler for each game: installation, update channels, menu, upscaling, frame generation and latency.",
+      "Settings are saved in the game's INI. The options available depend on the installed files and version."
     ]
   },
   "requirements": {
     "pt-BR": [
       "Jogo Windows compatível executado com Proton ou Wine.",
       "Recursos gráficos dependem da GPU, do jogo e dos componentes instalados."
+    ],
+    "en": [
+      "A compatible Windows game running with Proton or Wine.",
+      "Graphics features depend on the GPU, the game and the installed components."
     ]
   },
   "icon": "glyph:mango-graphics",
@@ -23,17 +28,17 @@
   "links": [
     {
       "label": {
-        "pt-BR": "Projeto original",
-        "en": "Original project"
+        "pt-BR": "Projeto original (OptiScaler)",
+        "en": "Original project (OptiScaler)"
       },
       "url": "https://github.com/optiscaler/OptiScaler"
     },
     {
       "label": {
-        "pt-BR": "Código da integração PeliGames",
-        "en": "PeliGames integration source"
+        "pt-BR": "Projeto oficial OptiPatcher",
+        "en": "Official OptiPatcher project"
       },
-      "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/optiscaler"
+      "url": "https://github.com/optiscaler/OptiPatcher"
     }
   ],
   "changes": []

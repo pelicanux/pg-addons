@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "en": "Makes the game smoother by creating one extra frame between every two (2×).",
+    "pt-BR": "Deixa o jogo mais fluido criando um quadro extra entre cada dois (2×)."
+  },
+  "description": {
+    "pt-BR": [
+      "Cria um quadro extra entre cada dois quadros do jogo, pelo Vulkan.",
+      "Baixe uma vez, ligue em cada jogo e jogue. As opções são poucas e nenhuma é obrigatória."
+    ],
+    "en": [
+      "Creates one extra frame between every two frames of the game, through Vulkan.",
+      "Download it once, turn it on in each game and play. The few options are all optional."
+    ]
+  },
+  "requirements": {
+    "pt-BR": [
+      "Jogo de 64 bits com Vulkan, nativo ou pelo Proton.",
+      "Use somente um gerador de quadros por vez."
+    ],
+    "en": [
+      "64-bit game with Vulkan, native or through Proton.",
+      "Use only one frame generator at a time."
+    ]
+  },
+  "icon": "asset:addons/afmf.svg",
+  "screenshots": [],
+  "links": [
+    {
+      "label": {
+        "pt-BR": "Projeto original",
+        "en": "Original project"
+      },
+      "url": "https://github.com/serialexperimentslainnnn/afmf-linux"
+    },
+    {
+      "label": {
+        "pt-BR": "Código da integração PeliGames",
+        "en": "PeliGames integration source"
+      },
+      "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/afmf"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.2.2",
+      "notes": {
+        "pt-BR": [
+          "Gerenciar mostra se o AFMF está instalado, a versão guardada e a mais recente.",
+          "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando está em dia.",
+          "Reparar baixa os arquivos de novo, inclusive quando estão incompletos.",
+          "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+          "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+        ],
+        "en": [
+          "Manage shows whether AFMF is installed, the stored version and the newest one.",
+          "The button follows the situation: Download, Update, or none when it is up to date.",
+          "Repair downloads the files again, also when they are incomplete.",
+          "The button shows the percentage and the speed of the download. Point at it to cancel.",
+          "A failure is explained on the card, with the option to try again."
+        ]
+      }
+    }
+  ]
+}

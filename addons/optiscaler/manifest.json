@@ -7,7 +7,7 @@
   "summary": "Manage OptiScaler installations, official component channels and game configuration.",
   "author": "PeliGames contributors",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/pelicanux/PeliGames",
+  "repository": "https://github.com/optiscaler/OptiScaler",
   "host_version": ">=0.5.5, <0.6.0",
   "platforms": [
     "linux-x86_64",

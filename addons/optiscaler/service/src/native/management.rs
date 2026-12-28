@@ -68,13 +68,7 @@ pub(super) fn game_controls(
                     false,
                     None,
                 ));
-                controls.push(button(
-                    "remove-game",
-                    t.get("remove"),
-                    true,
-                    true,
-                    Some(t.get("remove_confirm")),
-                ));
+
             } else {
                 controls.push(text(String::new(), t.get("external_installation")));
             }
@@ -91,6 +85,27 @@ pub(super) fn game_controls(
         }
     }
     controls
+}
+
+pub(super) fn installation_category(
+    t: &Text,
+    game: Option<&optiscaler::State>,
+    directory: Option<&Path>,
+) -> Category {
+    let controls = game_controls(t, game, directory);
+    Category {
+        id: "installation".into(),
+        label: t.get("installation"),
+        icon: "hub-package".into(),
+        hint: t.get("installation_hint"),
+        enabled: true,
+        hide_header: false,
+        sections: vec![Section {
+            columns: false,
+            title: String::new(),
+            controls,
+        }],
+    }
 }
 
 pub(super) fn category(t: &Text, runtime: &runtime::RuntimeState, game_scope: bool) -> Category {
@@ -193,6 +208,7 @@ pub(super) fn category(t: &Text, runtime: &runtime::RuntimeState, game_scope: bo
         icon: "hub-download".into(),
         hint: t.get("runtime_hint"),
         enabled: true,
+        hide_header: false,
         sections: vec![Section {
             columns: false,
             title: String::new(),
@@ -237,4 +253,21 @@ fn inventory(
         hint: t.get("software_hint"),
         items: values,
     });
+}
+
+pub(super) fn reset_category(t: &Text, game_scope: bool, managed: bool, nightly: bool) -> Category {
+    let action = if game_scope {
+        button("remove-game", t.get("remove"), managed, true, Some(t.get("remove_confirm")))
+    } else {
+        button("reset-channel", t.get("reset_channel"), nightly, true, Some(t.get("reset_channel_confirm")))
+    };
+    Category {
+        id: "reset".into(),
+        label: t.get("reset"),
+        icon: "repair".into(),
+        hint: t.get(if game_scope { "reset_game_hint" } else { "reset_channel_hint" }),
+        enabled: true,
+        hide_header: false,
+        sections: vec![Section { title: String::new(), columns: false, controls: vec![action] }],
+    }
 }

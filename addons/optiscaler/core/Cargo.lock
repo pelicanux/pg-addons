@@ -765,6 +765,7 @@ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
 [[package]]
 name = "peligames-addon-kit"
 version = "0.1.0"
+source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
 dependencies = [
  "semver",
  "serde",
@@ -774,6 +775,7 @@ dependencies = [
 [[package]]
 name = "peligames-archive"
 version = "0.1.0"
+source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
 dependencies = [
  "zip",
 ]
@@ -781,6 +783,7 @@ dependencies = [
 [[package]]
 name = "peligames-mod-config"
 version = "0.1.0"
+source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
 dependencies = [
  "libc",
 ]

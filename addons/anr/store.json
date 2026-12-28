@@ -1,25 +1,27 @@
 {
   "summary": {
-    "en": "Neural frame generation (ANR FG), OptiScaler menu controls and nr-record capture/comparison.",
-    "pt-BR": "Geração neural de quadros (ANR FG), controles de menu do OptiScaler e gravação/comparação com nr-record."
+    "en": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
+    "pt-BR": "Geração de quadros por rede neural para jogos de Windows, com OptiScaler incluído e gravador opcional."
   },
   "description": {
     "pt-BR": [
-      "Integra o Apex Neural Rendering (ANR FG) para geração neural de quadros até 6× em GPUs NVIDIA, AMD e Intel via Proton.",
-      "Permite instalar o pacote completo (com OptiScaler incluso) ou como provedor de um OptiScaler já instalado, configurar tecla de menu, multiplicador de quadros, corte de cena e gravar/comparar capturas com o nr-record."
+      "Usa o Apex Neural Rendering (ANR FG) no lugar da geração de quadros DLSS do jogo, com até 6× quadros, em GPUs NVIDIA, AMD e Intel via Proton.",
+      "Baixe uma vez e instale em cada jogo com um clique. Se o jogo já tem OptiScaler, só o ANR é acrescentado a ele.",
+      "Opcional: grave os quadros com o nr-record e compare o resultado."
     ],
     "en": [
-      "Integrates Apex Neural Rendering (ANR FG) for up to 6× neural frame generation on NVIDIA, AMD and Intel GPUs under Proton.",
-      "Install the full package (with bundled OptiScaler) or attach to an existing OptiScaler, configure menu key, frame multiplier, scene cut and record/compare captures with nr-record."
+      "Uses Apex Neural Rendering (ANR FG) in place of the DLSS frame generation of the game, with up to 6× frames, on NVIDIA, AMD and Intel GPUs through Proton.",
+      "Download it once and install it in each game with one click. If the game already has OptiScaler, only ANR is added to it.",
+      "Optional: record the frames with nr-record and compare the result."
     ]
   },
   "requirements": {
     "pt-BR": [
-      "Jogo Windows DirectX 12 ou Vulkan executado via Proton.",
+      "Jogo de Windows em DirectX 12 ou Vulkan, aberto pelo Proton, com geração de quadros DLSS nas opções gráficas.",
       "Compatível com GPUs NVIDIA RTX 20/30/40/50 e GTX 16, AMD Radeon RX 5000/6000/7000/9000, Steam Deck e Intel Arc."
     ],
     "en": [
-      "DirectX 12 or Vulkan Windows game running under Proton.",
+      "DirectX 12 or Vulkan Windows game, opened through Proton, with DLSS frame generation in its graphics options.",
       "Supports NVIDIA RTX 20/30/40/50 & GTX 16, AMD Radeon RX 5000/6000/7000/9000, Steam Deck and Intel Arc."
     ]
   },
@@ -42,6 +44,42 @@
     }
   ],
   "changes": [
+    {
+      "version": "0.2.1",
+      "notes": {
+        "pt-BR": [
+          "Gerenciar mostra se o ANR e o gravador estão instalados, a versão guardada e a mais recente.",
+          "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando está em dia.",
+          "Novos botões: Verificar atualização e Reparar, que baixa os arquivos de novo.",
+          "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+          "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+        ],
+        "en": [
+          "Manage shows whether ANR and the recorder are installed, the stored version and the newest one.",
+          "The button follows the situation: Download, Update, or none when it is up to date.",
+          "New buttons: Check for updates, and Repair, which downloads the files again.",
+          "The button shows the percentage and the speed of the download. Point at it to cancel.",
+          "A failure is explained on the card, with the option to try again."
+        ]
+      }
+    },
+    {
+      "version": "0.2.0",
+      "notes": {
+        "pt-BR": [
+          "Tela do jogo reorganizada: um botão instala o ANR e uma chave liga ou desliga.",
+          "Quando algo impede o funcionamento, um cartão diz o que é e traz o botão que resolve.",
+          "Opções, gravação e downloads em lugares separados; erros explicados no idioma escolhido.",
+          "Desinstalar o ANR de um OptiScaler que já existia devolve todas as opções dele."
+        ],
+        "en": [
+          "Reorganized game page: one button installs ANR and one switch turns it on or off.",
+          "When something keeps it from working, a card says what it is and has the button that solves it.",
+          "Options, recording and downloads in separate places; errors explained in the chosen language.",
+          "Uninstalling ANR from an OptiScaler that was already there puts all of its options back."
+        ]
+      }
+    },
     {
       "version": "0.1.0",
       "notes": {

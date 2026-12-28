@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "generated_by": "tools/vortex-import --emit",
+  "family": "re_engine",
+  "description": "Synthetic package-routing fixtures and source provenance; not a runtime compatibility certification.",
+  "sources": {
+    "chemboy1": "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58",
+    "vortex": "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games"
+  },
+  "modules": [
+    {
+      "domain": "deadrisingdeluxeremaster",
+      "name": "Dead Rising Deluxe Remaster",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-deadrisingdeluxeremaster/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "dinput8.dll",
+          "target": "dinput8.dll"
+        },
+        {
+          "source": "Mod/reframework/autorun/example.lua",
+          "target": "reframework/autorun/example.lua"
+        },
+        {
+          "source": "reframework/plugins/example.dll",
+          "target": "reframework/plugins/example.dll"
+        },
+        {
+          "source": "Pack/reframework/data/example.json",
+          "target": "reframework/data/example.json"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/DeadRisingRemaster/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/DeadRisingRemaster/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/DeadRisingRemaster/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 6837
+    },
+    {
+      "domain": "monsterhunterstories3twistedreflection",
+      "name": "Monster Hunter Stories 3: Twisted Reflection",
+      "module_version": "1.1.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-monsterhunterstories3twistedreflection/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "dinput8.dll",
+          "target": "dinput8.dll"
+        },
+        {
+          "source": "Mod/reframework/autorun/example.lua",
+          "target": "reframework/autorun/example.lua"
+        },
+        {
+          "source": "reframework/plugins/example.dll",
+          "target": "reframework/plugins/example.dll"
+        },
+        {
+          "source": "Pack/reframework/data/example.json",
+          "target": "reframework/data/example.json"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/Monster Hunter Stories 3/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/Monster Hunter Stories 3/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/Monster Hunter Stories 3/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8810
+    },
+    {
+      "domain": "onimushawayofthesword",
+      "name": "Onimusha: Way of the Sword",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-onimushawayofthesword/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "dinput8.dll",
+          "target": "dinput8.dll"
+        },
+        {
+          "source": "Mod/reframework/autorun/example.lua",
+          "target": "reframework/autorun/example.lua"
+        },
+        {
+          "source": "reframework/plugins/example.dll",
+          "target": "reframework/plugins/example.dll"
+        },
+        {
+          "source": "Pack/reframework/data/example.json",
+          "target": "reframework/data/example.json"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/Onimusha5/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/Onimusha5/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/Onimusha5/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 9356
+    },
+    {
+      "domain": "pragmata",
+      "name": "PRAGMATA",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-pragmata/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "dinput8.dll",
+          "target": "dinput8.dll"
+        },
+        {
+          "source": "Mod/reframework/autorun/example.lua",
+          "target": "reframework/autorun/example.lua"
+        },
+        {
+          "source": "reframework/plugins/example.dll",
+          "target": "reframework/plugins/example.dll"
+        },
+        {
+          "source": "Pack/reframework/data/example.json",
+          "target": "reframework/data/example.json"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/PRAGMATA/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/PRAGMATA/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/PRAGMATA/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8522
+    },
+    {
+      "domain": "residentevil7",
+      "name": "Resident Evil 7",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-residentevil7/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "dinput8.dll",
+          "target": "dinput8.dll"
+        },
+        {
+          "source": "Mod/reframework/autorun/example.lua",
+          "target": "reframework/autorun/example.lua"
+        },
+        {
+          "source": "reframework/plugins/example.dll",
+          "target": "reframework/plugins/example.dll"
+        },
+        {
+          "source": "Pack/reframework/data/example.json",
+          "target": "reframework/data/example.json"
+        },
+        {
+          "source": "FluffyMod/modinfo.ini",
+          "target": "Games/RE7/Mods/FluffyMod/modinfo.ini"
+        },
+        {
+          "source": "FluffyMod/natives/STM/example.tex",
+          "target": "Games/RE7/Mods/FluffyMod/natives/STM/example.tex"
+        },
+        {
+          "source": "Example.prt",
+          "target": "Games/RE7/Presets/Example.prt"
+        },
+        {
+          "source": "nvngx_dlss.dll",
+          "target": "nvngx_dlss.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 3111
+    }
+  ]
+}

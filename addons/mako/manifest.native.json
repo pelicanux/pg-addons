@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "host_api": 1,
+  "id": "mako",
+  "version": "0.3.2",
+  "name": "MAKO",
+  "summary": "MAKO frame generation and scaling, with optional Lossless Scaling models.",
+  "author": "PeliGames contributors",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/eugeniosegala/MAKO",
+  "host_version": ">=0.5.5, <0.6.0",
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "category": "frame-generation",
+  "component_directory": "components/FrameGeneration",
+  "entrypoints": {
+    "ui": "ui/index.native.json",
+    "service": "bin/mako-service"
+  },
+  "contributions": [
+    {
+      "target": "settings",
+      "route": "preferences",
+      "title": "MAKO",
+      "descriptions": {
+        "en": "Download and update MAKO for every game.",
+        "pt-BR": "Baixe e atualize o MAKO para todos os jogos."
+      }
+    },
+    {
+      "target": "game-frame-generation",
+      "route": "game",
+      "title": "MAKO",
+      "descriptions": {
+        "en": "Frame generation with MAKO FG and scaling. Lossless Scaling models are optional.",
+        "pt-BR": "Geração de quadros com MAKO FG e escala de imagem. Modelos do Lossless Scaling são opcionais."
+      },
+      "reset_category": "reset"
+    },
+    {
+      "target": "game-overview",
+      "route": "overview",
+      "title": "MAKO"
+    }
+  ],
+  "dependencies": {},
+  "capabilities": [
+    "component-downloads",
+    "launch-profiles",
+    "native-launch"
+  ]
+}

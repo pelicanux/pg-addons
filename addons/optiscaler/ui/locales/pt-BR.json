@@ -51,8 +51,12 @@
   "fg_provider": "Provedor DLSSG / NGX",
   "framegeneration_hint": "Escolha manualmente a entrada, a saída e o provedor. Ligado não escolhe essas opções por você. OptiFG exige upscaling ativo. Use um gerador de quadros por vez.",
   "fg_unavailable": "Atualize o componente e a instalação do OptiScaler no jogo para configurar estes controles de FG.",
-  "main": "Menu e compatibilidade",
-  "main_hint": "Valores lidos do OptiScaler.ini deste jogo. Auto usa a escolha do componente em execução.",
+  "installation": "Instalação",
+  "installation_hint": "Instale, atualize ou remova o OptiScaler na pasta deste jogo e escolha a DLL de carregamento.",
+  "main": "Menu e atalhos",
+  "main_hint": "Configure a tecla de atalho para abrir o menu no jogo e a escala da interface do OptiScaler.",
+  "compatibility": "Compatibilidade",
+  "compatibility_hint": "Ajuste captura de entradas DLSS, spoofing de GPU via DXGI e o plugin OptiPatcher.",
   "fg_legacy_default": "Padrão existente do OptiScaler",
   "patcher_hint": "Libera opções DLSS/FG em jogos compatíveis. Baixado do projeto oficial ao ativar; alterações valem na próxima abertura do jogo.",
   "patcher_external": "OptiPatcher instalado externamente. Gerencie seus arquivos pela instalação original.",
@@ -132,5 +136,10 @@
   "choose_destination": "Escolher pasta do executável",
   "choose_destination_hint": "Aguarde a detecção do executável ou escolha sua pasta antes de instalar o OptiScaler.",
   "external_installation": "Instalação externa detectada. Gerencie seus arquivos pelo instalador original.",
-  "projects_title": "Conheça e apoie os projetos"
+  "projects_title": "Conheça e apoie os projetos",
+  "reset": "Redefinir",
+  "reset_channel": "Restaurar canal estável",
+  "reset_channel_confirm": "Voltar ao canal estável do OptiScaler?",
+  "reset_channel_hint": "Restaura o canal padrão de downloads. Os arquivos já instalados são preservados.",
+  "reset_game_hint": "Remove a instalação do OptiScaler gerenciada pelo add-on neste jogo."
 }

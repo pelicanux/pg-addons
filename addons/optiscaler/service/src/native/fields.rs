@@ -10,7 +10,6 @@ struct Field {
 pub(super) fn categories(
     t: &Text,
     game: Option<&optiscaler::State>,
-    directory: Option<&Path>,
 ) -> Vec<Category> {
     let fields: Vec<Field> = serde_json::from_str(include_str!("../../../config/fields.json"))
         .expect("native OptiScaler fields");
@@ -18,6 +17,7 @@ pub(super) fn categories(
         ("main", "settings"),
         ("upscaling", "mango-graphics"),
         ("framegeneration", "bolt"),
+        ("compatibility", "hub-puzzle"),
         ("latency", "sliders"),
     ]
     .into_iter()
@@ -29,16 +29,6 @@ pub(super) fn categories(
         let enabled =
             ready && (id != "framegeneration" || game.is_some_and(|g| g.framegen_available));
         let mut sections: Vec<Section> = Vec::new();
-        if id == "main" {
-            let install_controls = super::management::game_controls(t, game, directory);
-            if !install_controls.is_empty() {
-                sections.push(Section {
-                    columns: false,
-                    title: String::new(),
-                    controls: install_controls,
-                });
-            }
-        }
         if let Some(game) = game {
             for field in fields.iter().filter(|f| f.group == id) {
                 if field.key.starts_with("FSR.Fsr4") && !game.settings.contains_key(&field.key) {
@@ -147,7 +137,7 @@ pub(super) fn categories(
                 };
                 sections.last_mut().unwrap().controls.push(control);
             }
-            if id == "main" && game.installed {
+            if id == "compatibility" && game.installed {
                 sections.push(Section {
                     columns: true,
                     title: "OptiPatcher".into(),
@@ -182,10 +172,12 @@ pub(super) fn categories(
                     "main" => "main_hint",
                     "upscaling" => "upscaling_hint",
                     "framegeneration" => "framegeneration_hint",
+                    "compatibility" => "compatibility_hint",
                     _ => "latency_hint",
                 }
             }),
-            enabled: id == "main" || ready,
+            enabled,
+            hide_header: false,
             sections,
         }
     })

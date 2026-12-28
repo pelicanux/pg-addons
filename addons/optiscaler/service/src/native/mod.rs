@@ -59,14 +59,15 @@ pub fn view(service: &Service, root: &Path, request: ui::Request) -> Result<Valu
             })
             .transpose()?
     };
-    let game_scope = request.context.directory.is_some();
+    let game_scope = request.context.game_id.is_some() || request.context.directory.is_some();
     let mut categories = Vec::new();
     if game_scope {
-        categories.extend(fields::categories(
+        categories.push(management::installation_category(
             &t,
             game.as_ref(),
             request.context.directory.as_deref(),
         ));
+        categories.extend(fields::categories(&t, game.as_ref()));
         categories.push(management::category(&t, &runtime, true));
         categories.push(Category {
             id: "usage".into(),
@@ -74,6 +75,7 @@ pub fn view(service: &Service, root: &Path, request: ui::Request) -> Result<Valu
             icon: "hub-info".into(),
             hint: t.get("usage_hint"),
             enabled: true,
+            hide_header: false,
             sections: vec![Section {
                 columns: false,
                 title: String::new(),
@@ -96,6 +98,12 @@ pub fn view(service: &Service, root: &Path, request: ui::Request) -> Result<Valu
     } else {
         categories.push(management::category(&t, &runtime, false));
     }
+    categories.push(management::reset_category(
+        &t,
+        game_scope,
+        game.as_ref().is_some_and(|state| state.managed && state.nr_route.is_none()),
+        runtime.channel == Channel::Nightly,
+    ));
     let result = View {
         title: "OptiScaler".into(),
         categories,
@@ -103,6 +111,7 @@ pub fn view(service: &Service, root: &Path, request: ui::Request) -> Result<Valu
             .context
             .native_game
             .then(|| t.get("native_unavailable")),
+        ..Default::default()
     };
     ui::validate(&result).map_err(error)?;
     serde_json::to_value(result).map_err(|_| error("Cannot encode native view"))
@@ -115,8 +124,13 @@ pub fn action(
     let action = request
         .action
         .ok_or_else(|| error("Missing native action"))?;
+    if action.id == "reset-channel"
+        && (request.context.game_id.is_some() || request.context.directory.is_some())
+    {
+        return Err(error("Reset the global OptiScaler channel from the Add-on Hub"));
+    }
     if request.context.native_game
-        && !["download", "channel", "remove-package"].contains(&action.id.as_str())
+        && !["download", "channel", "remove-package", "reset-channel"].contains(&action.id.as_str())
     {
         return Err(error("OptiScaler requires a Windows game"));
     }
@@ -134,6 +148,7 @@ pub fn action(
             "runtime.channel",
             json!({"channel":if value=="true" {"nightly"} else {"stable"}}),
         ),
+        "reset-channel" => ("runtime.channel", json!({"channel":"stable"})),
         "remove-package" => ("runtime.remove", json!({"channel":channel})),
         "install" => (
             "game.mutate",

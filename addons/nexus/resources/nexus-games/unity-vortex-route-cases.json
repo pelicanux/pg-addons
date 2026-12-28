@@ -1,0 +1,1302 @@
+{
+  "schema": 1,
+  "generated_by": "tools/vortex-import --emit",
+  "family": "unity",
+  "description": "Synthetic package-routing fixtures and source provenance; not a runtime compatibility certification.",
+  "sources": {
+    "chemboy1": "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58",
+    "vortex": "https://github.com/Nexus-Mods/Vortex/blob/2a983ac42472c08a1d97eae3db5f32f82d57697b/extensions/games"
+  },
+  "modules": [
+    {
+      "domain": "animeshopsimulator",
+      "name": "Anime Shop Simulator",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-animeshopsimulator/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10172
+    },
+    {
+      "domain": "apocalypter",
+      "name": "Apocalypter",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-apocalypter/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10356
+    },
+    {
+      "domain": "aska",
+      "name": "ASKA",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-aska/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 7531
+    },
+    {
+      "domain": "ballxpit",
+      "name": "BALL x PIT",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-ballxpit/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8305
+    },
+    {
+      "domain": "blueprince",
+      "name": "Blue Prince",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-blueprince/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 7562
+    },
+    {
+      "domain": "burglingnomes",
+      "name": "Burglin' Gnomes",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-burglingnomes/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8756
+    },
+    {
+      "domain": "cairn",
+      "name": "Cairn",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-cairn/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8515
+    },
+    {
+      "domain": "carmechanicsimulator2027",
+      "name": "Car Mechanic Simulator 2027",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-carmechanicsimulator2027/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 9031
+    },
+    {
+      "domain": "castlevaniabelmontscurse",
+      "name": "Castlevania: Belmont's Curse",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-castlevaniabelmontscurse/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10435
+    },
+    {
+      "domain": "cloverpit",
+      "name": "CloverPit",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-cloverpit/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8219
+    },
+    {
+      "domain": "dimraeth",
+      "name": "Dimraeth",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-dimraeth/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10236
+    },
+    {
+      "domain": "diplomacyisnotanoption",
+      "name": "Diplomacy is Not an Option",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-diplomacyisnotanoption/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 6883
+    },
+    {
+      "domain": "discoelysium",
+      "name": "Disco Elysium",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-discoelysium/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 3027
+    },
+    {
+      "domain": "dressmaker",
+      "name": "Dressmaker",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-dressmaker/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10325
+    },
+    {
+      "domain": "escapefromduckov",
+      "name": "Escape from Duckov",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-escapefromduckov/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        },
+        {
+          "source": "Official/info.ini",
+          "target": "Duckov_Data/Mods/Official/info.ini"
+        },
+        {
+          "source": "Official/Official.dll",
+          "target": "Duckov_Data/Mods/Official/Official.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8316
+    },
+    {
+      "domain": "footballmanager26",
+      "name": "Football Manager 26",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-footballmanager26/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8374
+    },
+    {
+      "domain": "grimshire",
+      "name": "Grimshire",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-grimshire/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8643
+    },
+    {
+      "domain": "harvestmoonechoesofteradea",
+      "name": "Harvest Moon: Echoes of Teradea",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-harvestmoonechoesofteradea/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10655
+    },
+    {
+      "domain": "hollowknight",
+      "name": "Hollow Knight",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-hollowknight/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 2698
+    },
+    {
+      "domain": "hollowknightsilksong",
+      "name": "Hollow Knight: Silksong",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-hollowknightsilksong/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8136
+    },
+    {
+      "domain": "howtofish",
+      "name": "How to Fish",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-howtofish/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 9944
+    },
+    {
+      "domain": "megabonk",
+      "name": "Megabonk",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-megabonk/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 7674
+    },
+    {
+      "domain": "mirthwood",
+      "name": "Mirthwood",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-mirthwood/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 7554
+    },
+    {
+      "domain": "moonsweepers",
+      "name": "Moon Sweepers",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-moonsweepers/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10774
+    },
+    {
+      "domain": "mousepiforhire",
+      "name": "MOUSE: P.I. For Hire",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-mousepiforhire/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 9108
+    },
+    {
+      "domain": "overthehill",
+      "name": "over the hill",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-overthehill/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10627
+    },
+    {
+      "domain": "pcbuildingsimulator",
+      "name": "PC Building Simulator",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-pcbuildingsimulator/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "Save/slot1.binary",
+          "target": "Saves/slot1.binary"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 2397
+    },
+    {
+      "domain": "pcbuildingsimulator2",
+      "name": "PC Building Simulator 2",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-pcbuildingsimulator2/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "Save/slot1.binary",
+          "target": "Saves/slot1.binary"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 4558
+    },
+    {
+      "domain": "peak",
+      "name": "PEAK",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-peak/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 7867
+    },
+    {
+      "domain": "prodeus",
+      "name": "Prodeus",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-prodeus/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 5379
+    },
+    {
+      "domain": "silverpines",
+      "name": "Silver Pines",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-silverpines/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10437
+    },
+    {
+      "domain": "starsandisland",
+      "name": "Starsand Island",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-starsandisland/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "Official/mod.json",
+          "target": "@low/SeedLab/StarsandIsland/Mods/Official/mod.json"
+        },
+        {
+          "source": "Official/Assets/a.png",
+          "target": "@low/SeedLab/StarsandIsland/Mods/Official/Assets/a.png"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8808
+    },
+    {
+      "domain": "storyofseasonsgrandbazaar",
+      "name": "STORY OF SEASONS: Grand Bazaar",
+      "module_version": "1.0.1",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-storyofseasonsgrandbazaar/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 8123
+    },
+    {
+      "domain": "warhammer40000dawnofwariv",
+      "name": "Warhammer 40,000: Dawn of War IV",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-warhammer40000dawnofwariv/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 10934
+    },
+    {
+      "domain": "warhammersurvivors",
+      "name": "Warhammer Survivors",
+      "module_version": "1.0.0",
+      "vortex_status": "confirmed",
+      "vortex_evidence": [
+        "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-warhammersurvivors/index.js"
+      ],
+      "route_sample_kind": "synthetic_family_layout",
+      "route_cases": [
+        {
+          "source": "BepInExPack/BepInEx/core/BepInEx.dll",
+          "target": "BepInEx/core/BepInEx.dll"
+        },
+        {
+          "source": "BepInExPack/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/plugins/Example/Example.dll",
+          "target": "BepInEx/plugins/Example/Example.dll"
+        },
+        {
+          "source": "Example/config/example.cfg",
+          "target": "BepInEx/config/example.cfg"
+        },
+        {
+          "source": "MelonLoader/net6/MelonLoader.dll",
+          "target": "MelonLoader/net6/MelonLoader.dll"
+        },
+        {
+          "source": "version.dll",
+          "target": "version.dll"
+        },
+        {
+          "source": "MelonLoader.x64/winhttp.dll",
+          "target": "winhttp.dll"
+        },
+        {
+          "source": "Example/Mods/ExampleMelon.dll",
+          "target": "Mods/ExampleMelon.dll"
+        },
+        {
+          "source": "Example/UserLibs/Shared.dll",
+          "target": "UserLibs/Shared.dll"
+        }
+      ],
+      "runtime_verified": false,
+      "nexus_game_id": 11028
+    }
+  ]
+}

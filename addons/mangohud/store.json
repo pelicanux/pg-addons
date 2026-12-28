@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "pt-BR": "FPS, sensores, limites de quadros e benchmarks.",
+    "en": "FPS, sensors, frame limits and benchmarks."
+  },
+  "description": {
+    "pt-BR": ["Configure o MangoHud para todos os jogos ou use um perfil específico por jogo. Consulte benchmarks gravados e importe arquivos CSV."],
+    "en": ["Configure MangoHud globally or use a per-game profile. Review recorded benchmarks and import CSV files."]
+  },
+  "requirements": {
+    "pt-BR": ["O monitoramento usa o MangoHud instalado no sistema. O add-on oferece a instalação quando for necessário."],
+    "en": ["Monitoring uses the system MangoHud installation. The add-on offers to install it when needed."]
+  },
+  "links": [{
+    "label": { "pt-BR": "Projeto original", "en": "Original project" },
+    "url": "https://github.com/flightlessmango/MangoHud"
+  }]
+}

@@ -10,7 +10,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "anr-service"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "peligames-addon-kit",
  "peligames-archive",
@@ -808,6 +808,7 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 [[package]]
 name = "peligames-addon-kit"
 version = "0.1.0"
+source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
 dependencies = [
  "libc",
  "semver",
@@ -821,6 +822,7 @@ dependencies = [
 [[package]]
 name = "peligames-archive"
 version = "0.1.0"
+source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
 dependencies = [
  "flate2",
  "tar",
@@ -830,6 +832,7 @@ dependencies = [
 [[package]]
 name = "peligames-mod-config"
 version = "0.1.0"
+source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
 dependencies = [
  "libc",
 ]

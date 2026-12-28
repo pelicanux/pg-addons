@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "host_api": 1,
+  "id": "dlssnr-mochizuki",
+  "version": "0.1.10",
+  "name": "DLSSNR \u00b7 Mochizuki",
+  "summary": "Neural Rendering for Radeon GPUs through DLSSNR-AMD.",
+  "author": "PeliGames contributors",
+  "license": "GPL-3.0-only",
+  "repository": "https://gitlab.com/mochizuki0323/DLSSNR-AMD",
+  "host_version": ">=0.5.5, <0.7.0",
+  "platforms": [
+    "linux-x86_64",
+    "linux-aarch64"
+  ],
+  "entrypoints": {
+    "ui": "ui/index.native.json",
+    "service": "bin/dlssnr-service"
+  },
+  "contributions": [
+    {
+      "target": "settings",
+      "route": "preferences",
+      "title": "DLSSNR \u00b7 Mochizuki",
+      "descriptions": {
+        "en": "Neural Rendering for AMD GPUs through OptiScaler, ReShade, Vulkan or DX9.",
+        "pt-BR": "Renderiza\u00e7\u00e3o neural para GPUs AMD via OptiScaler, ReShade, Vulkan ou DX9."
+      }
+    },
+    {
+      "target": "game-mods",
+      "route": "game",
+      "title": "Mochizuki",
+      "descriptions": {
+        "en": "Neural Rendering for AMD GPUs through OptiScaler, ReShade, Vulkan or DX9.",
+        "pt-BR": "Renderiza\u00e7\u00e3o neural para GPUs AMD via OptiScaler, ReShade, Vulkan ou DX9."
+      },
+      "reset_category": "reset"
+    },
+    {
+      "target": "game-overview",
+      "route": "overview",
+      "title": "DLSSNR"
+    }
+  ],
+  "dependencies": {},
+  "capabilities": [
+    "game-files",
+    "component-downloads",
+    "launch-profiles"
+  ],
+  "category": "mods",
+  "component_directory": "components/Mods/DLSSNR/backend-files",
+  "group": "dlssnr"
+}

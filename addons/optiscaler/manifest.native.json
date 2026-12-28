@@ -2,12 +2,12 @@
   "schema_version": 1,
   "host_api": 1,
   "id": "optiscaler",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "name": "OptiScaler",
   "summary": "Manage OptiScaler installations, official component channels and game configuration.",
   "author": "PeliGames contributors",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/pelicanux/PeliGames",
+  "repository": "https://github.com/optiscaler/OptiScaler",
   "host_version": ">=0.5.5, <0.6.0",
   "platforms": [
     "linux-x86_64",
@@ -29,7 +29,7 @@
     },
     {
       "target": "game-mods",
-      "route": "game",
+      "route": "game", "reset_category": "reset",
       "title": "Upscaling, frame generation and compatibility"
     }
   ],

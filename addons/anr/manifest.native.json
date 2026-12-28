@@ -2,13 +2,13 @@
   "schema_version": 1,
   "host_api": 1,
   "id": "anr",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "name": "Apex Neural Rendering (ANR)",
-  "summary": "Neural frame generation (ANR FG), OptiScaler menu settings and nr-record capture/comparison.",
+  "summary": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
   "author": "PeliGames contributors",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/pelicanux/PeliGames",
-  "host_version": ">=0.5.5, <0.6.0",
+  "repository": "https://github.com/apex-compute/ANR",
+  "host_version": ">=0.5.5, <0.7.0",
   "platforms": [
     "linux-x86_64",
     "linux-aarch64"
@@ -23,14 +23,19 @@
       "route": "preferences",
       "title": "Apex Neural Rendering (ANR)",
       "descriptions": {
-        "en": "Neural frame generation (ANR FG), OptiScaler menu settings and nr-record capture and comparison.",
-        "pt-BR": "Geração neural de quadros (ANR FG), ajustes de menu do OptiScaler e gravação/comparação com nr-record."
+        "en": "Download, update or remove ANR and the optional recorder.",
+        "pt-BR": "Baixe, atualize ou remova o ANR e o gravador opcional."
       }
     },
     {
       "target": "game-frame-generation",
       "route": "game",
-      "title": "Apex Neural Rendering (ANR FG)"
+      "reset_category": "reset",
+      "title": "Apex Neural Rendering (ANR FG)",
+      "descriptions": {
+        "en": "Frame generation by neural network, in place of DLSS frame generation.",
+        "pt-BR": "Geração de quadros por rede neural, no lugar da geração de quadros DLSS."
+      }
     }
   ],
   "dependencies": {},

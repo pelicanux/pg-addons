@@ -1,0 +1,21 @@
+[package]
+name="peligames-dlssnr-service"
+version="0.1.10"
+edition="2021"
+license="GPL-3.0-only"
+[features]
+native-ui = []
+
+[dependencies]
+peligames-dlssnr-mochizuki={path="../core"}
+peligames-web-origin={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d"}
+peligames-addon-kit={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d",default-features=false,features=["jobs"]}
+serde={version="1",features=["derive"]}
+serde_json="1"
+tokio={version="1",features=["rt-multi-thread"]}
+[dev-dependencies]
+peligames-addon-kit={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d",features=["runtime","origin-fixture"]}
+flate2="1"
+sha2="0.10"
+tar="0.4"
+tokio={version="1",features=["rt","macros"]}

@@ -9,12 +9,12 @@ license = "GPL-3.0-only"
 native-ui = []
 
 [dependencies]
-peligames-addon-kit = { path = "../../_infra/sdk", default-features = false, features=["jobs"] }
+peligames-addon-kit = { git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d", default-features = false, features=["jobs"] }
 peligames-optiscaler = { path = "../core" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
 
 [dev-dependencies]
-peligames-addon-kit = { path = "../../_infra/sdk", features = ["runtime"] }
+peligames-addon-kit = { git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d", features = ["runtime"] }
 tokio = { version = "1", features = ["rt", "macros"] }

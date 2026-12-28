@@ -1,0 +1,11 @@
+# Revisões fixadas das extensões Vortex lidas pelo extrator (repositório commit).
+# Mantidas iguais às de addons/nexus/resources/nexus-games/support-route-cases.json.
+Nexus-Mods/Vortex 2a983ac42472c08a1d97eae3db5f32f82d57697b
+ChemGuy1611/ChemBoy1-Vortex-Games 40bd2367874989f66fa353a91ba4239f06a94b58
+Nexus-Mods/game-palworld 16850505152c67b0a4322a4c1ae4cdb5fd69d9e5
+Nexus-Mods/game-oblivionremastered 489f6b9683b4fa928ee412072430ae0ae2f1706a
+Nexus-Mods/game-masseffectlegendaryedition 84bbd3ea1695acd6c8013103c7cad82c88cbff3c
+Nexus-Mods/game-hogwartslegacy 10088b781d494f5190914f460291d979bb12a995
+Nexus-Mods/game-cyberpunk2077 a934850337c649002c9b3120cad26000b593157b
+Nexus-Mods/game-valheim b5a9b7c6197d8db4f6fba2b8f78edc2c74480338
+Nexus-Mods/game-starfield 9791ccc3d0659501bca1b277cbed3536dde9e9ff

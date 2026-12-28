@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "host_api": 1,
+  "id": "nexus",
+  "version": "0.2.2",
+  "name": "Nexus Mods",
+  "summary": "Install, order and turn mods on or off, from Nexus Mods or from your own files.",
+  "author": "PeliGames contributors",
+  "license": "GPL-3.0-only",
+  "repository": "https://www.nexusmods.com",
+  "host_version": ">=0.5.5, <0.6.0",
+  "platforms": [
+    "linux-x86_64",
+    "linux-aarch64"
+  ],
+  "entrypoints": {
+    "ui": "ui/index.native.json",
+    "service": "bin/nexus-service"
+  },
+  "contributions": [
+    {
+      "target": "settings",
+      "route": "preferences",
+      "title": "Nexus Mods",
+      "descriptions": {
+        "en": "Connect your Nexus Mods account and keep copies of your games' mods.",
+        "pt-BR": "Conecte sua conta do Nexus Mods e guarde cópias dos mods dos seus jogos."
+      }
+    },
+    {
+      "target": "game-mods",
+      "route": "game", "reset_category": "management",
+      "title": "Mods, collections, load order and game recovery",
+      "descriptions": {
+        "en": "Add mods from Nexus or from a file and turn them on or off.",
+        "pt-BR": "Adicione mods do Nexus ou de um arquivo e ligue ou desligue cada um."
+      }
+    }
+  ],
+  "dependencies": {},
+  "capabilities": [
+    "game-files",
+    "component-downloads",
+    "launch-profiles",
+    "background-service"
+  ],
+  "category": "mods",
+  "component_directory": "components/addons/nexus"
+}

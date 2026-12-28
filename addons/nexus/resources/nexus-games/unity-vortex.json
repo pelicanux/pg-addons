@@ -1,0 +1,2259 @@
+[
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "animeshopsimulator",
+    "name": "Anime Shop Simulator",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Anime Shop Simulator_Data",
+      "loaders": [
+        "melonloader"
+      ]
+    },
+    "executable": "Anime Shop Simulator.exe",
+    "required": [
+      "Anime Shop Simulator.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-animeshopsimulator/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Anime Shop Simulator_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "3393280",
+    "vortex_mod_types": {
+      "animeshopsimulator-customloaderplugin": "XXX",
+      "animeshopsimulator-assets": "Anime Shop Simulator_Data",
+      "animeshopsimulator-bepinexmod": "BepInEx",
+      "animeshopsimulator-bepinex-plugins": "BepInEx/plugins",
+      "animeshopsimulator-bepinex-patchers": "BepInEx/patchers",
+      "animeshopsimulator-bepinex-config": "BepInEx/config",
+      "animeshopsimulator-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "apocalypter",
+    "name": "Apocalypter",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Apocalypter_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Apocalypter.exe",
+    "required": [
+      "Apocalypter.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-apocalypter/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Apocalypter_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "4146760",
+    "vortex_mod_types": {
+      "apocalypter-customloaderplugin": "XXX",
+      "apocalypter-assets": "Apocalypter_Data",
+      "apocalypter-bepinexmod": "BepInEx",
+      "apocalypter-bepinex-plugins": "BepInEx/plugins",
+      "apocalypter-bepinex-patchers": "BepInEx/patchers",
+      "apocalypter-bepinex-config": "BepInEx/config",
+      "apocalypter-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "aska",
+    "name": "ASKA",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Aska_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Aska.exe",
+    "required": [
+      "Aska.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-aska/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Aska_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "1898300",
+    "vortex_mod_types": {
+      "aska-customloaderplugin": "XXX",
+      "aska-assets": "Aska_Data",
+      "aska-bepinexmod": "BepInEx",
+      "aska-bepinex-plugins": "BepInEx/plugins",
+      "aska-bepinex-patchers": "BepInEx/patchers",
+      "aska-bepinex-config": "BepInEx/config",
+      "aska-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "ballxpit",
+    "name": "BALL x PIT",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Balls_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "Balls.exe",
+    "required": [
+      "Balls.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-ballxpit/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Balls_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2062430",
+    "vortex_mod_types": {
+      "ballxpit-customloaderplugin": "XXX",
+      "ballxpit-assets": "Balls_Data",
+      "ballxpit-bepinexmod": "BepInEx",
+      "ballxpit-bepinex-plugins": "BepInEx/plugins",
+      "ballxpit-bepinex-patchers": "BepInEx/patchers",
+      "ballxpit-bepinex-config": "BepInEx/config",
+      "ballxpit-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "blueprince",
+    "name": "Blue Prince",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "BLUE PRINCE_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "BLUE PRINCE.exe",
+    "required": [
+      "BLUE PRINCE.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-blueprince/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em BLUE PRINCE_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "1569580",
+    "vortex_mod_types": {
+      "blueprince-customloaderplugin": "XXX",
+      "blueprince-assets": "BLUE PRINCE_Data",
+      "blueprince-bepinexmod": "BepInEx",
+      "blueprince-bepinex-plugins": "BepInEx/plugins",
+      "blueprince-bepinex-patchers": "BepInEx/patchers",
+      "blueprince-bepinex-config": "BepInEx/config",
+      "blueprince-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "burglingnomes",
+    "name": "Burglin' Gnomes",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Gnomium_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Gnomium.exe",
+    "required": [
+      "Gnomium.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-burglingnomes/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Gnomium_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "3844970",
+    "vortex_mod_types": {
+      "burglingnomes-customloaderplugin": "XXX",
+      "burglingnomes-assets": "Gnomium_Data",
+      "burglingnomes-bepinexmod": "BepInEx",
+      "burglingnomes-bepinex-plugins": "BepInEx/plugins",
+      "burglingnomes-bepinex-patchers": "BepInEx/patchers",
+      "burglingnomes-bepinex-config": "BepInEx/config",
+      "burglingnomes-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "cairn",
+    "name": "Cairn",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Cairn_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "Cairn.exe",
+    "required": [
+      "Cairn.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-cairn/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Cairn_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": false
+      }
+    ],
+    "steam_id": "1588550",
+    "vortex_mod_types": {
+      "cairn-customloaderplugin": "XXX",
+      "cairn-assets": "Cairn_Data",
+      "cairn-bepinexmod": "BepInEx",
+      "cairn-bepinex-plugins": "BepInEx/plugins",
+      "cairn-bepinex-patchers": "BepInEx/patchers",
+      "cairn-bepinex-config": "BepInEx/config",
+      "cairn-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "carmechanicsimulator2027",
+    "name": "Car Mechanic Simulator 2027",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Car Mechanic Simulator 2027_Data",
+      "loaders": [
+        "melonloader"
+      ]
+    },
+    "executable": "Car Mechanic Simulator 2027.exe",
+    "required": [
+      "Car Mechanic Simulator 2027.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-carmechanicsimulator2027/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Car Mechanic Simulator 2027_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2692660",
+    "vortex_mod_types": {
+      "carmechanicsimulator2027-customloaderplugin": "XXX",
+      "carmechanicsimulator2027-assets": "Car Mechanic Simulator 2027_Data",
+      "carmechanicsimulator2027-bepinexmod": "BepInEx",
+      "carmechanicsimulator2027-bepinex-plugins": "BepInEx/plugins",
+      "carmechanicsimulator2027-bepinex-patchers": "BepInEx/patchers",
+      "carmechanicsimulator2027-bepinex-config": "BepInEx/config",
+      "carmechanicsimulator2027-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "castlevaniabelmontscurse",
+    "name": "Castlevania: Belmont's Curse",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Castlevania Belmont's Curse_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Castlevania Belmont's Curse.exe",
+    "required": [
+      "Castlevania Belmont's Curse.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-castlevaniabelmontscurse/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Castlevania Belmont's Curse_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo.",
+      "Como na extensão Vortex: pacotes só de texturas (.png) vão para BepInEx/plugins/TextureReplacer, lidos pelo plugin Texture Replacer."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 3,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "4231820",
+    "vortex_mod_types": {
+      "castlevaniabelmontscurse-customloaderplugin": "XXX",
+      "castlevaniabelmontscurse-assets": "Castlevania Belmont's Curse_Data",
+      "castlevaniabelmontscurse-bepinexmod": "BepInEx",
+      "castlevaniabelmontscurse-bepinex-plugins": "BepInEx/plugins",
+      "castlevaniabelmontscurse-bepinex-patchers": "BepInEx/patchers",
+      "castlevaniabelmontscurse-bepinex-config": "BepInEx/config",
+      "castlevaniabelmontscurse-bepcfgman": "BepInEx"
+    },
+    "loose_fallback": {
+      "target": "BepInEx/plugins/TextureReplacer/",
+      "unless": [
+        ".dll"
+      ],
+      "extensions": [
+        ".png"
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "cloverpit",
+    "name": "CloverPit",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "CloverPit_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "CloverPit.exe",
+    "required": [
+      "CloverPit.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-cloverpit/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em CloverPit_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": false
+      }
+    ],
+    "steam_id": "3314790",
+    "vortex_mod_types": {
+      "cloverpit-customloaderplugin": "XXX",
+      "cloverpit-assets": "CloverPit_Data",
+      "cloverpit-save": "SaveData/GameData",
+      "cloverpit-bepinexmod": "BepInEx",
+      "cloverpit-bepinex-plugins": "BepInEx/plugins",
+      "cloverpit-bepinex-patchers": "BepInEx/patchers",
+      "cloverpit-bepinex-config": "BepInEx/config",
+      "cloverpit-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "dimraeth",
+    "name": "Dimraeth",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Dimraeth_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Dimraeth.exe",
+    "required": [
+      "Dimraeth.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-dimraeth/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Dimraeth_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2402680",
+    "vortex_mod_types": {
+      "dimraeth-customloaderplugin": "XXX",
+      "dimraeth-assets": "Dimraeth_Data",
+      "dimraeth-bepinexmod": "BepInEx",
+      "dimraeth-bepinex-plugins": "BepInEx/plugins",
+      "dimraeth-bepinex-patchers": "BepInEx/patchers",
+      "dimraeth-bepinex-config": "BepInEx/config",
+      "dimraeth-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "diplomacyisnotanoption",
+    "name": "Diplomacy is Not an Option",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Diplomacy is Not an Option_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Diplomacy is Not an Option.exe",
+    "required": [
+      "Diplomacy is Not an Option.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-diplomacyisnotanoption/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Diplomacy is Not an Option_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 1,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "1272320",
+    "vortex_mod_types": {
+      "diplomacyisnotanoption-customloaderplugin": "XXX",
+      "diplomacyisnotanoption-assets": "Diplomacy is Not an Option_Data",
+      "diplomacyisnotanoption-bepinexmod": "BepInEx",
+      "diplomacyisnotanoption-bepinex-plugins": "BepInEx/plugins",
+      "diplomacyisnotanoption-bepinex-patchers": "BepInEx/patchers",
+      "diplomacyisnotanoption-bepinex-config": "BepInEx/config",
+      "diplomacyisnotanoption-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "discoelysium",
+    "name": "Disco Elysium",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "disco_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "disco.exe",
+    "required": [
+      "disco.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-discoelysium/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em disco_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "632470",
+    "vortex_mod_types": {
+      "discoelysium-customloaderplugin": "XXX",
+      "discoelysium-assets": "disco_Data",
+      "discoelysium-bepinexmod": "BepInEx",
+      "discoelysium-bepinex-plugins": "BepInEx/plugins",
+      "discoelysium-bepinex-patchers": "BepInEx/patchers",
+      "discoelysium-bepinex-config": "BepInEx/config",
+      "discoelysium-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "dressmaker",
+    "name": "Dressmaker",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Dressmaker_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Dressmaker.exe",
+    "required": [
+      "Dressmaker.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-dressmaker/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Dressmaker_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 1,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "4019220",
+    "vortex_mod_types": {
+      "dressmaker-customloaderplugin": "XXX",
+      "dressmaker-assets": "Dressmaker_Data",
+      "dressmaker-bepinexmod": "BepInEx",
+      "dressmaker-bepinex-plugins": "BepInEx/plugins",
+      "dressmaker-bepinex-patchers": "BepInEx/patchers",
+      "dressmaker-bepinex-config": "BepInEx/config",
+      "dressmaker-bepcfgman": "BepInEx",
+      "dressmaker-modpack": "Mods"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "escapefromduckov",
+    "name": "Escape from Duckov",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Duckov_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "Duckov.exe",
+    "required": [
+      "Duckov.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [
+      "Duckov_Data/Mods"
+    ],
+    "routes": [
+      {
+        "kind": "manifest",
+        "marker": "info.ini",
+        "target": "Duckov_Data/Mods/",
+        "first": true
+      }
+    ],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-escapefromduckov/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Duckov_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo.",
+      "Como na extensão Vortex: mods oficiais do jogo (pasta com info.ini) vão inteiros para Duckov_Data/Mods."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": false
+      }
+    ],
+    "steam_id": "3167020",
+    "vortex_mod_types": {
+      "escapefromduckov-customloaderplugin": "XXX",
+      "escapefromduckov-assets": "Duckov_Data",
+      "escapefromduckov-officialmod": "Duckov_Data/Mods",
+      "escapefromduckov-bepinexmod": "BepInEx",
+      "escapefromduckov-bepinex-plugins": "BepInEx/plugins",
+      "escapefromduckov-bepinex-patchers": "BepInEx/patchers",
+      "escapefromduckov-bepinex-config": "BepInEx/config",
+      "escapefromduckov-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "footballmanager26",
+    "name": "Football Manager 26",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "fm_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "fm.exe",
+    "required": [
+      "fm.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-footballmanager26/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em fm_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": false
+      }
+    ],
+    "steam_id": "3551340",
+    "vortex_mod_types": {
+      "footballmanager26-customloaderplugin": "XXX",
+      "footballmanager26-assets": "fm_Data",
+      "footballmanager26-bepinexmod": "BepInEx",
+      "footballmanager26-bepinex-plugins": "BepInEx/plugins",
+      "footballmanager26-bepinex-patchers": "BepInEx/patchers",
+      "footballmanager26-bepinex-config": "BepInEx/config",
+      "footballmanager26-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "grimshire",
+    "name": "Grimshire",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Grimshire_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Grimshire.exe",
+    "required": [
+      "Grimshire.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-grimshire/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Grimshire_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 1,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2238470",
+    "vortex_mod_types": {
+      "grimshire-customloaderplugin": "XXX",
+      "grimshire-assets": "Grimshire_Data",
+      "grimshire-bepinexmod": "BepInEx",
+      "grimshire-bepinex-plugins": "BepInEx/plugins",
+      "grimshire-bepinex-patchers": "BepInEx/patchers",
+      "grimshire-bepinex-config": "BepInEx/config",
+      "grimshire-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "harvestmoonechoesofteradea",
+    "name": "Harvest Moon: Echoes of Teradea",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Harvest Moon Echoes of Teradea_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Harvest Moon Echoes of Teradea.exe",
+    "required": [
+      "Harvest Moon Echoes of Teradea.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-harvestmoonechoesofteradea/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Harvest Moon Echoes of Teradea_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "3591180",
+    "vortex_mod_types": {
+      "harvestmoonechoesofteradea-customloaderplugin": "XXX",
+      "harvestmoonechoesofteradea-assets": "Harvest Moon Echoes of Teradea_Data",
+      "harvestmoonechoesofteradea-bepinexmod": "BepInEx",
+      "harvestmoonechoesofteradea-bepinex-plugins": "BepInEx/plugins",
+      "harvestmoonechoesofteradea-bepinex-patchers": "BepInEx/patchers",
+      "harvestmoonechoesofteradea-bepinex-config": "BepInEx/config",
+      "harvestmoonechoesofteradea-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "hollowknight",
+    "name": "Hollow Knight",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "hollow_knight_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "hollow_knight.exe",
+    "required": [
+      "hollow_knight.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-hollowknight/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em hollow_knight_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "367520",
+    "vortex_mod_types": {
+      "hollowknight-customloaderplugin": "XXX",
+      "hollowknight-assets": "hollow_knight_Data",
+      "hollowknight-bepinexmod": "BepInEx",
+      "hollowknight-bepinex-plugins": "BepInEx/plugins",
+      "hollowknight-bepinex-patchers": "BepInEx/patchers",
+      "hollowknight-bepinex-config": "BepInEx/config",
+      "hollowknight-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "hollowknightsilksong",
+    "name": "Hollow Knight: Silksong",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Hollow Knight Silksong_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Hollow Knight Silksong.exe",
+    "required": [
+      "Hollow Knight Silksong.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-hollowknightsilksong/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Hollow Knight Silksong_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "1030300",
+    "vortex_mod_types": {
+      "hollowknightsilksong-customloaderplugin": "XXX",
+      "hollowknightsilksong-assets": "Hollow Knight Silksong_Data",
+      "hollowknightsilksong-skin": "Hollow Knight Silksong_Data/Mods/Customizer",
+      "hollowknightsilksong-bepinexmod": "BepInEx",
+      "hollowknightsilksong-bepinex-plugins": "BepInEx/plugins",
+      "hollowknightsilksong-bepinex-patchers": "BepInEx/patchers",
+      "hollowknightsilksong-bepinex-config": "BepInEx/config",
+      "hollowknightsilksong-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "howtofish",
+    "name": "How to Fish",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "How to Fish_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "How to Fish.exe",
+    "required": [
+      "How to Fish.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-howtofish/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em How to Fish_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "4001890",
+    "vortex_mod_types": {
+      "howtofish-customloaderplugin": "XXX",
+      "howtofish-assets": "How to Fish_Data",
+      "howtofish-bepinexmod": "BepInEx",
+      "howtofish-bepinex-plugins": "BepInEx/plugins",
+      "howtofish-bepinex-patchers": "BepInEx/patchers",
+      "howtofish-bepinex-config": "BepInEx/config",
+      "howtofish-melonloader-mods": "Mods",
+      "howtofish-melonloader-plugins": "Plugins",
+      "howtofish-melonloader-config": "UserData",
+      "howtofish-melonloader-userlibs": "UserLibs",
+      "howtofish-bepcfgman": "BepInEx",
+      "howtofish-melonprefman": "Mods"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "megabonk",
+    "name": "Megabonk",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Megabonk_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "Megabonk.exe",
+    "required": [
+      "Megabonk.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-megabonk/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Megabonk_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "3405340",
+    "vortex_mod_types": {
+      "megabonk-customloaderplugin": "XXX",
+      "megabonk-assets": "Megabonk_Data",
+      "megabonk-bepinexmod": "BepInEx",
+      "megabonk-bepinex-plugins": "BepInEx/plugins",
+      "megabonk-bepinex-patchers": "BepInEx/patchers",
+      "megabonk-bepinex-config": "BepInEx/config",
+      "megabonk-melonloader-mods": "Mods",
+      "megabonk-melonloader-plugins": "Plugins",
+      "megabonk-melonloader-config": "UserData",
+      "megabonk-melonloader-userlibs": "UserLibs",
+      "megabonk-bepcfgman": "BepInEx",
+      "megabonk-melonprefman": "Mods"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "mirthwood",
+    "name": "Mirthwood",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Mirthwood_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "Mirthwood.exe",
+    "required": [
+      "Mirthwood.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-mirthwood/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em Mirthwood_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 1,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2272900",
+    "vortex_mod_types": {
+      "mirthwood-customloaderplugin": "XXX",
+      "mirthwood-assets": "Mirthwood_Data",
+      "mirthwood-bepinexmod": "BepInEx",
+      "mirthwood-bepinex-plugins": "BepInEx/plugins",
+      "mirthwood-bepinex-patchers": "BepInEx/patchers",
+      "mirthwood-bepinex-config": "BepInEx/config",
+      "mirthwood-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "moonsweepers",
+    "name": "Moon Sweepers",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "MoonSweepers_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "MoonSweepers.exe",
+    "required": [
+      "MoonSweepers.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-moonsweepers/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em MoonSweepers_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "5335510",
+    "vortex_mod_types": {
+      "moonsweepers-customloaderplugin": "XXX",
+      "moonsweepers-assets": "MoonSweepers_Data",
+      "moonsweepers-bepinexmod": "BepInEx",
+      "moonsweepers-bepinex-plugins": "BepInEx/plugins",
+      "moonsweepers-bepinex-patchers": "BepInEx/patchers",
+      "moonsweepers-bepinex-config": "BepInEx/config",
+      "moonsweepers-bepcfgman": "BepInEx",
+      "moonsweepers-bepinexpatcher": "BepInEx/patchers/MoonSweepers.ModEngine"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "mousepiforhire",
+    "name": "MOUSE: P.I. For Hire",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "MOUSE_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "MOUSE.exe",
+    "required": [
+      "MOUSE.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-mousepiforhire/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em MOUSE_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2416450",
+    "vortex_mod_types": {
+      "mousepiforhire-customloaderplugin": "XXX",
+      "mousepiforhire-assets": "MOUSE_Data",
+      "mousepiforhire-bepinexmod": "BepInEx",
+      "mousepiforhire-bepinex-plugins": "BepInEx/plugins",
+      "mousepiforhire-bepinex-patchers": "BepInEx/patchers",
+      "mousepiforhire-bepinex-config": "BepInEx/config",
+      "mousepiforhire-melonloader-mods": "Mods",
+      "mousepiforhire-melonloader-plugins": "Plugins",
+      "mousepiforhire-melonloader-config": "UserData",
+      "mousepiforhire-melonloader-userlibs": "UserLibs",
+      "mousepiforhire-bepcfgman": "BepInEx",
+      "mousepiforhire-melonprefman": "Mods"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "overthehill",
+    "name": "over the hill",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "over the hill_Data",
+      "loaders": [
+        "melonloader"
+      ]
+    },
+    "executable": "over the hill.exe",
+    "required": [
+      "over the hill.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-overthehill/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em over the hill_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2929250",
+    "vortex_mod_types": {
+      "overthehill-customloaderplugin": "XXX",
+      "overthehill-assets": "over the hill_Data",
+      "overthehill-bepinexmod": "BepInEx",
+      "overthehill-bepinex-plugins": "BepInEx/plugins",
+      "overthehill-bepinex-patchers": "BepInEx/patchers",
+      "overthehill-bepinex-config": "BepInEx/config",
+      "overthehill-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "pcbuildingsimulator",
+    "name": "PC Building Simulator",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "PCBS_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "PCBS.exe",
+    "required": [
+      "PCBS.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [
+      "Saves"
+    ],
+    "routes": [
+      {
+        "kind": "extension",
+        "extension": ".binary",
+        "target": "Saves/"
+      }
+    ],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-pcbuildingsimulator/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em PCBS_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo.",
+      "Como na extensão Vortex: pacotes só com peças personalizadas (.xml) vão para BepInEx/plugins/assets, e saves (.binary) para Saves."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "621060",
+    "vortex_mod_types": {
+      "pcbuildingsimulator-customloaderplugin": "XXX",
+      "pcbuildingsimulator-assets": "PCBS_Data",
+      "pcbuildingsimulator-save": "Saves",
+      "pcbuildingsimulator-bepinexmod": "BepInEx",
+      "pcbuildingsimulator-bepinex-plugins": "BepInEx/plugins",
+      "pcbuildingsimulator-bepinex-patchers": "BepInEx/patchers",
+      "pcbuildingsimulator-bepinex-config": "BepInEx/config",
+      "pcbuildingsimulator-bepcfgman": "BepInEx"
+    },
+    "loose_fallback": {
+      "target": "BepInEx/plugins/assets/",
+      "unless": [
+        ".dll"
+      ],
+      "extensions": [
+        ".xml"
+      ],
+      "flat": true
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "pcbuildingsimulator2",
+    "name": "PC Building Simulator 2",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "PCBS2_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "PCBS2.exe",
+    "required": [
+      "PCBS2.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [
+      "Saves"
+    ],
+    "routes": [
+      {
+        "kind": "extension",
+        "extension": ".binary",
+        "target": "Saves/"
+      }
+    ],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-pcbuildingsimulator2/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em PCBS2_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo.",
+      "Como na extensão Vortex: saves (.binary) vão para a pasta Saves do jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "vortex_mod_types": {
+      "pcbuildingsimulator2-customloaderplugin": "XXX",
+      "pcbuildingsimulator2-assets": "PCBS2_Data",
+      "pcbuildingsimulator2-save": "Saves",
+      "pcbuildingsimulator2-bepinexmod": "BepInEx",
+      "pcbuildingsimulator2-bepinex-plugins": "BepInEx/plugins",
+      "pcbuildingsimulator2-bepinex-patchers": "BepInEx/patchers",
+      "pcbuildingsimulator2-bepinex-config": "BepInEx/config",
+      "pcbuildingsimulator2-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "peak",
+    "name": "PEAK",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "PEAK_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "PEAK.exe",
+    "required": [
+      "PEAK.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-peak/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em PEAK_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "repository": "BepInEx/BepInEx",
+        "prefix": "BepInEx_win_x64_",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "3527290",
+    "vortex_mod_types": {
+      "peak-customloaderplugin": "XXX",
+      "peak-assets": "PEAK_Data",
+      "peak-bepinexmod": "BepInEx",
+      "peak-bepinex-plugins": "BepInEx/plugins",
+      "peak-bepinex-patchers": "BepInEx/patchers",
+      "peak-bepinex-config": "BepInEx/config",
+      "peak-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "prodeus",
+    "name": "Prodeus",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Prodeus_Data",
+      "loaders": [
+        "melonloader"
+      ]
+    },
+    "executable": "Prodeus.exe",
+    "required": [
+      "Prodeus.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-prodeus/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Prodeus_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "964800",
+    "vortex_mod_types": {
+      "prodeus-customloaderplugin": "XXX",
+      "prodeus-assets": "Prodeus_Data",
+      "prodeus-bepinexmod": "BepInEx",
+      "prodeus-bepinex-plugins": "BepInEx/plugins",
+      "prodeus-bepinex-patchers": "BepInEx/patchers",
+      "prodeus-bepinex-config": "BepInEx/config",
+      "prodeus-melonloader-mods": "Mods",
+      "prodeus-melonloader-plugins": "Plugins",
+      "prodeus-melonloader-config": "UserData",
+      "prodeus-melonloader-userlibs": "UserLibs",
+      "prodeus-bepcfgman": "BepInEx",
+      "prodeus-melonprefman": "Mods"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "silverpines",
+    "name": "Silver Pines",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "Carpenter_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "Carpenter.exe",
+    "required": [
+      "Carpenter.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-silverpines/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em Carpenter_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": false
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": false
+      }
+    ],
+    "steam_id": "2333000",
+    "vortex_mod_types": {
+      "silverpines-customloaderplugin": "XXX",
+      "silverpines-assets": "Carpenter_Data",
+      "silverpines-bepinexmod": "BepInEx",
+      "silverpines-bepinex-plugins": "BepInEx/plugins",
+      "silverpines-bepinex-patchers": "BepInEx/patchers",
+      "silverpines-bepinex-config": "BepInEx/config",
+      "silverpines-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "starsandisland",
+    "name": "Starsand Island",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "StarsandIsland_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "StarsandIsland.exe",
+    "required": [
+      "StarsandIsland.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [
+      "@low/SeedLab/StarsandIsland/Mods"
+    ],
+    "routes": [
+      {
+        "kind": "manifest",
+        "marker": "mod.json",
+        "target": "@low/SeedLab/StarsandIsland/Mods/",
+        "first": true
+      }
+    ],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-starsandisland/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em StarsandIsland_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo.",
+      "Como na extensão Vortex: mods oficiais do jogo (pasta com mod.json) vão inteiros para a pasta Mods do usuário (AppData/LocalLow/SeedLab/StarsandIsland)."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 9,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2966320",
+    "vortex_mod_types": {
+      "starsandisland-customloaderplugin": "XXX",
+      "starsandisland-assets": "StarsandIsland_Data",
+      "starsandisland-bepinexmod": "BepInEx",
+      "starsandisland-bepinex-plugins": "BepInEx/plugins",
+      "starsandisland-bepinex-patchers": "BepInEx/patchers",
+      "starsandisland-bepinex-config": "BepInEx/config",
+      "starsandisland-bepcfgman": "BepInEx"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.1",
+    "domain": "storyofseasonsgrandbazaar",
+    "name": "STORY OF SEASONS: Grand Bazaar",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "SOSGrandBazaar_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "SOSGrandBazaar.exe",
+    "required": [
+      "SOSGrandBazaar.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-storyofseasonsgrandbazaar/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em SOSGrandBazaar_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo.",
+      "Como na extensão Vortex: pacotes só de texturas (.png) vão para BepInEx/plugins/TextureReplacer, lidos pelo plugin Texture Replacer."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2508780",
+    "vortex_mod_types": {
+      "storyofseasonsgrandbazaar-customloaderplugin": "XXX",
+      "storyofseasonsgrandbazaar-assets": "SOSGrandBazaar_Data",
+      "storyofseasonsgrandbazaar-bepinexmod": "BepInEx",
+      "storyofseasonsgrandbazaar-bepinex-plugins": "BepInEx/plugins",
+      "storyofseasonsgrandbazaar-bepinex-patchers": "BepInEx/patchers",
+      "storyofseasonsgrandbazaar-bepinex-config": "BepInEx/config",
+      "storyofseasonsgrandbazaar-bepcfgman": "BepInEx"
+    },
+    "loose_fallback": {
+      "target": "BepInEx/plugins/TextureReplacer/",
+      "unless": [
+        ".dll"
+      ],
+      "extensions": [
+        ".png"
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "warhammer40000dawnofwariv",
+    "name": "Warhammer 40,000: Dawn of War IV",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "DawnOfWar4_Data",
+      "loaders": [
+        "bepinex"
+      ]
+    },
+    "executable": "DawnOfWar4/DawnOfWar4.exe",
+    "required": [
+      "DawnOfWar4/DawnOfWar4.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-warhammer40000dawnofwariv/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx): loader, plugins e mods conforme a DLL referenciada. Substituições em DawnOfWar4_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "nexus",
+        "mod_id": 2,
+        "prefix": "BepInEx",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      }
+    ],
+    "steam_id": "2272360",
+    "vortex_mod_types": {
+      "warhammer40000dawnofwariv-customloadermod": "DawnOfWar4",
+      "warhammer40000dawnofwariv-customloaderplugin": "DawnOfWar4/XXX",
+      "warhammer40000dawnofwariv-customloader": "DawnOfWar4",
+      "warhammer40000dawnofwariv-assemblydll": "DawnOfWar4",
+      "warhammer40000dawnofwariv-assets": "DawnOfWar4/DawnOfWar4_Data",
+      "warhammer40000dawnofwariv-bepinexmod": "DawnOfWar4/BepInEx",
+      "warhammer40000dawnofwariv-bepinex-plugins": "DawnOfWar4/BepInEx/plugins",
+      "warhammer40000dawnofwariv-bepinex-patchers": "DawnOfWar4/BepInEx/patchers",
+      "warhammer40000dawnofwariv-bepinex-config": "DawnOfWar4/BepInEx/config",
+      "warhammer40000dawnofwariv-bepcfgman": "DawnOfWar4/BepInEx",
+      "warhammer40000dawnofwariv-root": "DawnOfWar4",
+      "warhammer40000dawnofwariv-bundle": "Addressables/Base",
+      "warhammer40000dawnofwariv-bepinex": "DawnOfWar4"
+    }
+  },
+  {
+    "schema": 1,
+    "version": "1.0.0",
+    "domain": "warhammersurvivors",
+    "name": "Warhammer Survivors",
+    "platform": "proton",
+    "engine": "deployment",
+    "family": {
+      "kind": "unity",
+      "data": "WarhammerSurvivors_Data",
+      "loaders": [
+        "bepinex",
+        "melonloader"
+      ]
+    },
+    "executable": "WarhammerSurvivors.exe",
+    "required": [
+      "WarhammerSurvivors.exe",
+      "UnityPlayer.dll"
+    ],
+    "header": [
+      77,
+      90
+    ],
+    "destinations": [],
+    "routes": [],
+    "sources": [
+      "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-warhammersurvivors/index.js"
+    ],
+    "credits": [
+      "Fatos extraídos por análise estática da extensão Vortex (GPL-3.0) com tools/vortex-import; implementação independente PeliGames."
+    ],
+    "notes": [
+      "Módulo gerado do template Unity do Vortex (BepInEx/MelonLoader): loader, plugins e mods conforme a DLL referenciada. Substituições em WarhammerSurvivors_Data, Assembly e .assets não são aplicadas. Estrutura verificada por testes sintéticos; não validado no jogo."
+    ],
+    "downloads": [
+      {
+        "name": "BepInEx",
+        "source": "bepinex_be",
+        "prefix": "BepInEx-Unity.IL2CPP-win-x64-",
+        "fallback": "https://builds.bepinex.dev/projects/bepinex_be/788/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.788%2B5b766a3.zip",
+        "present": [
+          "winhttp.dll",
+          "BepInEx/core/BepInEx.Core.dll"
+        ],
+        "group": "loader",
+        "recommended": true
+      },
+      {
+        "name": "MelonLoader",
+        "repository": "LavaGang/MelonLoader",
+        "prefix": "MelonLoader.x64.",
+        "present": [
+          "MelonLoader"
+        ],
+        "group": "loader",
+        "recommended": false
+      }
+    ],
+    "steam_id": "3669620",
+    "vortex_mod_types": {
+      "warhammersurvivors-customloaderplugin": "XXX",
+      "warhammersurvivors-assets": "WarhammerSurvivors_Data",
+      "warhammersurvivors-bepinexmod": "BepInEx",
+      "warhammersurvivors-bepinex-plugins": "BepInEx/plugins",
+      "warhammersurvivors-bepinex-patchers": "BepInEx/patchers",
+      "warhammersurvivors-bepinex-config": "BepInEx/config",
+      "warhammersurvivors-bepcfgman": "BepInEx"
+    }
+  }
+]

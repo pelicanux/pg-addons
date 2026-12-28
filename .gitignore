@@ -1,2 +1,7 @@
 target/
 node_modules/
+/licenses/generated/
+/dist/
+/tools/vortex-import/generated/
+# Research snapshots; the route fixtures are separate files.
+/addons/nexus/resources/nexus-games/*-audit.json

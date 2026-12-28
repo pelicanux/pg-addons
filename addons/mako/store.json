@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "en": "Frame generation with MAKO FG and scaling. Lossless Scaling models are optional.",
+    "pt-BR": "Geração de quadros com MAKO FG e escala de imagem. Modelos do Lossless Scaling são opcionais."
+  },
+  "description": {
+    "pt-BR": [
+      "Gerencie a geração de quadros MAKO e seus ajustes por jogo.",
+      "A integração prepara o componente e mantém as escolhas no perfil de execução do jogo."
+    ],
+    "en": [
+      "Manage MAKO frame generation and its settings for each game.",
+      "The integration prepares the component and keeps your choices in the game's launch profile."
+    ]
+  },
+  "requirements": {
+    "pt-BR": [
+      "Confira os requisitos da versão do MAKO utilizada.",
+      "Use somente um gerador de quadros por vez."
+    ],
+    "en": [
+      "Check the requirements of the MAKO version you use.",
+      "Use only one frame generator at a time."
+    ]
+  },
+  "icon": "asset:addons/mako.png",
+  "screenshots": [],
+  "links": [
+    {
+      "label": {
+        "pt-BR": "Projeto original",
+        "en": "Original project"
+      },
+      "url": "https://github.com/eugeniosegala/MAKO"
+    },
+    {
+      "label": {
+        "pt-BR": "Código da integração PeliGames",
+        "en": "PeliGames integration source"
+      },
+      "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/mako"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.3.2",
+      "notes": {
+        "pt-BR": [
+          "Gerenciar mostra se o MAKO está instalado, a versão guardada e a mais recente.",
+          "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando está em dia.",
+          "Reparar baixa os arquivos de novo, inclusive quando estão incompletos.",
+          "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+          "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+        ],
+        "en": [
+          "Manage shows whether MAKO is installed, the stored version and the newest one.",
+          "The button follows the situation: Download, Update, or none when it is up to date.",
+          "Repair downloads the files again, also when they are incomplete.",
+          "The button shows the percentage and the speed of the download. Point at it to cancel.",
+          "A failure is explained on the card, with the option to try again."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "host_api": 1,
+  "id": "mangohud",
+  "version": "0.2.0",
+  "name": "MangoHud",
+  "summary": "Manage MangoHud monitoring, frame limits and benchmarks.",
+  "author": "PeliGames contributors",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/flightlessmango/MangoHud",
+  "host_version": ">=0.5.5, <0.6.0",
+  "platforms": ["linux-x86_64", "linux-aarch64"],
+  "entrypoints": { "ui": "ui/index.native.json", "service": "bin/mangohud-service" },
+  "contributions": [
+    { "target": "settings", "route": "preferences", "title": "MangoHud" },
+    { "target": "game-monitoring", "route": "game", "reset_category": "reset", "title": "Monitoramento" }
+  ],
+  "dependencies": {},
+  "capabilities": ["component-downloads", "game-files", "launch-profiles"],
+  "category": "mods",
+  "component_directory": "components/addons/mangohud"
+}

@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "version": "1.2.0",
+  "domain": "crimsondesert",
+  "name": "Crimson Desert",
+  "platform": "proton",
+  "engine": "deployment",
+  "executable": "bin64/CrimsonDesert.exe",
+  "required": [
+    "bin64/CrimsonDesert.exe"
+  ],
+  "header": [
+    77,
+    90
+  ],
+  "steam_id": "3321460",
+  "destinations": [
+    "bin64",
+    "mods"
+  ],
+  "protected_files": [
+    "bin64/CrimsonDesert.exe"
+  ],
+  "allowed_files": [],
+  "routes": [
+    {
+      "kind": "prefix",
+      "source": "bin64/",
+      "target": "bin64/",
+      "search": true
+    },
+    {
+      "kind": "file",
+      "source": "winmm.dll",
+      "target": "bin64/winmm.dll",
+      "search": true
+    },
+    {
+      "kind": "file",
+      "source": "version.dll",
+      "target": "bin64/version.dll",
+      "search": true
+    },
+    {
+      "kind": "extension",
+      "extension": ".asi",
+      "target": "bin64/",
+      "root_only": false
+    },
+    {
+      "kind": "extension",
+      "extension": ".ini",
+      "target": "bin64/",
+      "root_only": false
+    }
+  ],
+  "frameworks": [
+    {
+      "name": "Ultimate ASI Loader (x64)",
+      "mod_id": 0,
+      "url": "https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases",
+      "required_files": [],
+      "any_files": [
+        "bin64/winmm.dll",
+        "bin64/version.dll"
+      ],
+      "for_paths": [
+        "bin64/"
+      ],
+      "for_extensions": [
+        ".asi"
+      ]
+    }
+  ],
+  "dll_overrides": [
+    {
+      "name": "winmm",
+      "file": "bin64/winmm.dll"
+    },
+    {
+      "name": "version",
+      "file": "bin64/version.dll"
+    }
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/3321460/",
+    "https://crimsondesert.pearlabyss.com/pt-br/News/Notice/Detail?_boardNo=40",
+    "https://www.nexusmods.com/crimsondesert/mods/366",
+    "https://www.nexusmods.com/crimsondesert/mods/95",
+    "https://www.nexusmods.com/crimsondesert/mods/107?tab=files",
+    "https://github.com/faisalkindi/CrimsonDesert-UltimateModsManager/blob/master/LINUX.md",
+    "https://github.com/faisalkindi/CrimsonDesert-UltimateModsManager#supported-formats",
+    "https://github.com/ThirteenAG/Ultimate-ASI-Loader",
+    "https://github.com/ChemGuy1611/ChemBoy1-Vortex-Games/blob/40bd2367874989f66fa353a91ba4239f06a94b58/game-crimsondesert/index.js",
+    "https://www.nexusmods.com/site/mods/1746",
+    "https://www.nexusmods.com/crimsondesert/mods/633"
+  ],
+  "credits": [
+    "Regras de classificação e destinos baseados no comportamento da extensão Vortex de Crimson Desert (ChemBoy1); implementação independente PeliGames."
+  ],
+  "notes": [
+    "Pacotes classificados na mesma ordem dos instaladores da extensão Vortex: pasta bin64 (raiz do jogo), DMM e ferramentas (raiz), pastas de patch 00XX e pastas files/ do Crimson Sharp (mods/), texturas em meta/ (mods/), patches JSON/CDMOD (mods/, com escolha quando há vários), plugins ASI/DLL/ADDON64 (bin64/) e, por último, a raiz do jogo como está.",
+    "Os patches em mods/ são aplicados pelo Definitive Mod Manager (DMM), Crimson Sharp ou CD Mod Manager: depois de ativar os mods, abra o gerenciador pelo botão da aba Mods e aplique-os antes de jogar.",
+    "Plugins ASI precisam do Ultimate ASI Loader x64 (winmm.dll ou version.dll em bin64), que pode ser baixado pelo aviso da aba Mods.",
+    "Arquivos originais do jogo só são substituídos com confirmação e ficam guardados para restauração. Valide cada mod no jogo, especialmente após atualizações.",
+    "A configuração automática do Crimson Sharp (caminho do jogo em config.txt e Python dentro do prefixo) não é feita; siga as instruções da página do mod.",
+    "Como na extensão Vortex: cada mod de patch JSON/CDMOD fica numa pasta própria em mods/, para que mods com arquivos de mesmo nome não se sobreponham."
+  ],
+  "ignored_files": [
+    "winmm-x64.SHA512",
+    "version-x64.SHA512"
+  ],
+  "tools": [
+    {
+      "name": "Definitive Mod Manager",
+      "executable": "DMM*.exe"
+    },
+    {
+      "name": "Crimson Sharp",
+      "executable": "CrimsonSharp.exe"
+    },
+    {
+      "name": "CD Mod Manager",
+      "executable": "CDModManager.exe"
+    },
+    {
+      "name": "Save Editor",
+      "executable": "CrimsonSaveEditorStandalone.exe"
+    }
+  ],
+  "downloads": [
+    {
+      "name": "Definitive Mod Manager",
+      "source": "nexus",
+      "mod_id": 633,
+      "prefix": "DMM",
+      "present": [
+        "DMM*.exe"
+      ],
+      "recommended": true
+    },
+    {
+      "name": "Ultimate ASI Loader (winmm)",
+      "repository": "ThirteenAG/Ultimate-ASI-Loader",
+      "tag": "x64-latest",
+      "prefix": "winmm-x64",
+      "present": [
+        "bin64/winmm.dll"
+      ],
+      "group": "ual"
+    },
+    {
+      "name": "Ultimate ASI Loader (version)",
+      "repository": "ThirteenAG/Ultimate-ASI-Loader",
+      "tag": "x64-latest",
+      "prefix": "version-x64",
+      "present": [
+        "bin64/version.dll"
+      ],
+      "group": "ual"
+    }
+  ],
+  "vortex_mod_types": {
+    "crimsondesert-patchmod": "mods",
+    "crimsondesert-browsermod": "mods",
+    "crimsondesert-binaries": "bin64"
+  }
+}

@@ -1,0 +1,20 @@
+[package]
+name="peligames-capture-service"
+version="0.2.2"
+edition="2021"
+license="GPL-3.0-only"
+[features]
+native-ui = []
+
+[dependencies]
+peligames-gpu-screen-recorder={path="../core"}
+peligames-addon-kit={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d",default-features=false,features=["jobs"]}
+peligames-mod-config={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d"}
+serde_json="1"
+serde={version="1",features=["derive"]}
+tokio={version="1",features=["rt-multi-thread"]}
+peligames-web-origin={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d"}
+base64="0.22"
+
+[dev-dependencies]
+peligames-addon-kit={git = "https://github.com/pelicanux/PeliGames", rev = "23ed0808146db6802797ce400c8594622696397d",default-features=false,features=["origin-fixture"]}

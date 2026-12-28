@@ -1,7 +1,7 @@
 # OptiScaler integration
 
 `core/` contains installation, update, removal, detection, INI editing,
-OptiPatcher and channel handling. It does not depend on Tauri or a user profile.
+OptiPatcher and channel handling. It does not depend on the launcher or on a user profile.
 Callers provide explicit component and game directories. This library is linked
 only by the independent service, not by the launcher. Writable-copy checks and
 generic PeliRun profile facilities remain in the host.
@@ -9,8 +9,7 @@ generic PeliRun profile facilities remain in the host.
 The proxy DLL catalog belongs to `core/proxies.json` and is shared with this
 integration's interface. The core and service sources have no resource imports from
 the launcher's frontend. Their build dependencies are the neutral add-on SDK and
-configuration/archive libraries; their Cargo paths can be adjusted when developing the
-integration in a separate project.
+configuration/archive libraries, which come from the PeliGames repository.
 
 `service/` uses the add-on SDK's bounded stdio protocol. Each call receives
 `protocol::ServiceCall<T>`: managed component storage from the host, plus the
@@ -39,13 +38,11 @@ service. Poll `job.inspect` until `done`; terminal errors release the operation
 slot. The service does not access the user's home directory to discover storage.
 The manifest retains `components/OptiScaler` without moving existing caches.
 
-`ui/` owns the interface, translations, credits and styles. Its source depends
-on the UI SDK and the module's own resources, not on launcher source files.
+The service describes the interface; `ui/` holds its translations and credits. Its
+source depends on the add-on SDK, not on launcher source files.
 The `preferences` and `game` routes use the selected service, shared host controls
-and generic game/PeliRun facilities. Build it with the shared UI builder and stage
-the result at `ui/index.js`. The integration is not yet published in the official
-catalog. The launcher discovers its menus from installed contributions; its old
-OptiScaler-specific commands and bundled implementation are removed.
+and generic game/PeliRun facilities. The launcher discovers its menus from installed contributions; it has no
+OptiScaler-specific code.
 
 ## Configuration coordination
 
@@ -61,34 +58,20 @@ Rust 1.89 or newer is required for the portable file-lock API. Run the isolated
 tests from the repository root:
 
 ```sh
-cargo test --manifest-path addons/_infra/shared/config/Cargo.toml
 cargo test --manifest-path addons/optiscaler/core/Cargo.toml
-cargo test --manifest-path addons/optiscaler/service/Cargo.toml
+cargo test --manifest-path addons/optiscaler/service/Cargo.toml --features native-ui
 ```
 
 The service integration test packages its test executable, verifies it through
 the registry, starts it lazily and closes it when disabled. Game fixtures stay
 in the system temporary directory.
 
-### Interface nativa GPUI
+## Interface and package
 
-O manifesto `manifest.native.json` descreve a edição nativa do add-on. O serviço
-fornece as categorias e os controles traduzidos; o PeliGames os desenha em GPUI.
-As configurações do jogo continuam em `OptiScaler.ini`. Os controles são liberados
-quando a instalação compatível é detectada. Instalar, atualizar e desinstalar também
-sincroniza os requisitos de inicialização do perfil do jogo.
+`manifest.native.json` describes the package. The service provides the categories and the
+translated controls, which PeliGames draws. The settings of a game stay in `OptiScaler.ini`,
+and the controls are available once a compatible installation is found. Installing, updating
+and removing also keep the launch requirements of the game in step.
 
-Os pacotes `.pg` usam o mesmo formato ZIP e as mesmas verificações de integridade
-dos pacotes anteriores. Importe o arquivo pelo Add-on Hub. A edição nativa requer
-um PeliGames com suporte ao contrato de interface nativa, versão 1.
-
-Compile o serviço OptiScaler com `--features native-ui`, para que sua identidade
-corresponda ao manifesto nativo. Após compilar os serviços e o empacotador, prepare
-os artefatos nativos com:
-
-```sh
-bun addons/_infra/tools/package-release.ts TARGET_DIR OUTPUT_DIR RELEASE_TAG --native
-```
-
-Esse modo empacota apenas os add-ons com interface nativa disponível. Sem a opção,
-o comando mantém a geração dos pacotes para a interface WebKit.
+Build the service with `--features native-ui`, so that its identity matches the manifest. See
+the [repository guide](../../README.md) for packaging.
