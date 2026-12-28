@@ -17,7 +17,7 @@ Abra o **Add-on Hub** no PeliGames, escolha o add-on e instale. O Hub mostra os 
 | [MangoHud](addons/mangohud/README.md) | FPS e desempenho na tela do jogo |
 | [GPU Screen Recorder](addons/gpu-screen-recorder/README.md) | Gravar a tela e os jogos |
 
-O código aqui é o da próxima versão do PeliGames, a 0.6, e nem todos os add-ons da lista foram publicados.
+Os add-ons são feitos para o PeliGames 0.6 ou mais novo.
 
 > **Jogos online:** mods, geração de quadros e overlays podem ser interpretados como trapaça por sistemas anti-cheat e levar ao banimento da conta. O uso em jogos online é por conta e risco de quem joga.
 
