@@ -38,7 +38,7 @@
         "pt-BR": "Código da integração PeliGames",
         "en": "PeliGames integration source"
       },
-      "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/gpu-screen-recorder"
+      "url": "https://github.com/pelicanux/pg-addons/tree/main/addons/gpu-screen-recorder"
     }
   ],
   "changes": [

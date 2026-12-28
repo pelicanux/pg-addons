@@ -38,7 +38,7 @@
         "pt-BR": "Código da integração PeliGames",
         "en": "PeliGames integration source"
       },
-      "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/afmf"
+      "url": "https://github.com/pelicanux/pg-addons/tree/main/addons/afmf"
     }
   ],
   "changes": [
