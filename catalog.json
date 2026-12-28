@@ -6,7 +6,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "optiscaler",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "name": "OptiScaler",
         "summary": "Manage OptiScaler installations, official component channels and game configuration.",
         "author": "PeliGames contributors",
@@ -57,13 +57,18 @@
             "Os ajustes são salvos no INI do jogo. As opções disponíveis dependem dos arquivos e da versão instalada."
           ],
           "en": [
-            "Manage OptiScaler installations, official component channels and game configuration."
+            "Manage OptiScaler for each game: installation, update channels, menu, upscaling, frame generation and latency.",
+            "Settings are saved in the game's INI. The options available depend on the installed files and version."
           ]
         },
         "requirements": {
           "pt-BR": [
             "Jogo Windows compatível executado com Proton ou Wine.",
             "Recursos gráficos dependem da GPU, do jogo e dos componentes instalados."
+          ],
+          "en": [
+            "A compatible Windows game running with Proton or Wine.",
+            "Graphics features depend on the GPU, the game and the installed components."
           ]
         },
         "icon": "glyph:mango-graphics",
@@ -88,9 +93,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.1.1/optiscaler-0.2.1-linux-x86_64.pg",
-          "sha256": "590f71d58e1e88a216326d7738ae633b84e3ad915f363312a8ffe7264f8cd9a0",
-          "bytes": 3211524
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/optiscaler-0.2.2-linux-x86_64.pg",
+          "sha256": "a6a8b19f15d7c021168b0deccd5c7453e79358e8dd283386c74c627aaee66c89",
+          "bytes": 3822753
         }
       }
     },
@@ -99,13 +104,13 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "anr",
-        "version": "0.1.1",
+        "version": "0.2.1",
         "name": "Apex Neural Rendering (ANR)",
-        "summary": "Neural frame generation (ANR FG), OptiScaler menu settings and nr-record capture/comparison.",
+        "summary": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
         "author": "PeliGames contributors",
         "license": "GPL-3.0-only",
         "repository": "https://github.com/apex-compute/ANR",
-        "host_version": ">=0.5.5, <0.6.0",
+        "host_version": ">=0.5.5, <0.7.0",
         "platforms": [
           "linux-x86_64"
         ],
@@ -119,15 +124,19 @@
             "route": "preferences",
             "title": "Apex Neural Rendering (ANR)",
             "descriptions": {
-              "en": "Neural frame generation (ANR FG), OptiScaler menu settings and nr-record capture and comparison.",
-              "pt-BR": "Geração neural de quadros (ANR FG), ajustes de menu do OptiScaler e gravação/comparação com nr-record."
+              "en": "Download, update or remove ANR and the optional recorder.",
+              "pt-BR": "Baixe, atualize ou remova o ANR e o gravador opcional."
             }
           },
           {
             "target": "game-frame-generation",
             "route": "game",
             "reset_category": "reset",
-            "title": "Apex Neural Rendering (ANR FG)"
+            "title": "Apex Neural Rendering (ANR FG)",
+            "descriptions": {
+              "en": "Frame generation by neural network, in place of DLSS frame generation.",
+              "pt-BR": "Geração de quadros por rede neural, no lugar da geração de quadros DLSS."
+            }
           }
         ],
         "dependencies": {},
@@ -141,26 +150,28 @@
       },
       "presentation": {
         "summary": {
-          "en": "Neural frame generation (ANR FG), OptiScaler menu controls and nr-record capture/comparison.",
-          "pt-BR": "Geração neural de quadros (ANR FG), controles de menu do OptiScaler e gravação/comparação com nr-record."
+          "en": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
+          "pt-BR": "Geração de quadros por rede neural para jogos de Windows, com OptiScaler incluído e gravador opcional."
         },
         "description": {
           "pt-BR": [
-            "Integra o Apex Neural Rendering (ANR FG) para geração neural de quadros até 6× em GPUs NVIDIA, AMD e Intel via Proton.",
-            "Permite instalar o pacote completo (com OptiScaler incluso) ou como provedor de um OptiScaler já instalado, configurar tecla de menu, multiplicador de quadros, corte de cena e gravar/comparar capturas com o nr-record."
+            "Usa o Apex Neural Rendering (ANR FG) no lugar da geração de quadros DLSS do jogo, com até 6× quadros, em GPUs NVIDIA, AMD e Intel via Proton.",
+            "Baixe uma vez e instale em cada jogo com um clique. Se o jogo já tem OptiScaler, só o ANR é acrescentado a ele.",
+            "Opcional: grave os quadros com o nr-record e compare o resultado."
           ],
           "en": [
-            "Integrates Apex Neural Rendering (ANR FG) for up to 6× neural frame generation on NVIDIA, AMD and Intel GPUs under Proton.",
-            "Install the full package (with bundled OptiScaler) or attach to an existing OptiScaler, configure menu key, frame multiplier, scene cut and record/compare captures with nr-record."
+            "Uses Apex Neural Rendering (ANR FG) in place of the DLSS frame generation of the game, with up to 6× frames, on NVIDIA, AMD and Intel GPUs through Proton.",
+            "Download it once and install it in each game with one click. If the game already has OptiScaler, only ANR is added to it.",
+            "Optional: record the frames with nr-record and compare the result."
           ]
         },
         "requirements": {
           "pt-BR": [
-            "Jogo Windows DirectX 12 ou Vulkan executado via Proton.",
+            "Jogo de Windows em DirectX 12 ou Vulkan, aberto pelo Proton, com geração de quadros DLSS nas opções gráficas.",
             "Compatível com GPUs NVIDIA RTX 20/30/40/50 e GTX 16, AMD Radeon RX 5000/6000/7000/9000, Steam Deck e Intel Arc."
           ],
           "en": [
-            "DirectX 12 or Vulkan Windows game running under Proton.",
+            "DirectX 12 or Vulkan Windows game, opened through Proton, with DLSS frame generation in its graphics options.",
             "Supports NVIDIA RTX 20/30/40/50 & GTX 16, AMD Radeon RX 5000/6000/7000/9000, Steam Deck and Intel Arc."
           ]
         },
@@ -184,6 +195,42 @@
         ],
         "changes": [
           {
+            "version": "0.2.1",
+            "notes": {
+              "pt-BR": [
+                "Gerenciar mostra se o ANR e o gravador estão instalados, a versão guardada e a mais recente.",
+                "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando está em dia.",
+                "Novos botões: Verificar atualização e Reparar, que baixa os arquivos de novo.",
+                "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+                "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+              ],
+              "en": [
+                "Manage shows whether ANR and the recorder are installed, the stored version and the newest one.",
+                "The button follows the situation: Download, Update, or none when it is up to date.",
+                "New buttons: Check for updates, and Repair, which downloads the files again.",
+                "The button shows the percentage and the speed of the download. Point at it to cancel.",
+                "A failure is explained on the card, with the option to try again."
+              ]
+            }
+          },
+          {
+            "version": "0.2.0",
+            "notes": {
+              "pt-BR": [
+                "Tela do jogo reorganizada: um botão instala o ANR e uma chave liga ou desliga.",
+                "Quando algo impede o funcionamento, um cartão diz o que é e traz o botão que resolve.",
+                "Opções, gravação e downloads em lugares separados; erros explicados no idioma escolhido.",
+                "Desinstalar o ANR de um OptiScaler que já existia devolve todas as opções dele."
+              ],
+              "en": [
+                "Reorganized game page: one button installs ANR and one switch turns it on or off.",
+                "When something keeps it from working, a card says what it is and has the button that solves it.",
+                "Options, recording and downloads in separate places; errors explained in the chosen language.",
+                "Uninstalling ANR from an OptiScaler that was already there puts all of its options back."
+              ]
+            }
+          },
+          {
             "version": "0.1.0",
             "notes": {
               "pt-BR": [
@@ -198,9 +245,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.1.1/anr-0.1.1-linux-x86_64.pg",
-          "sha256": "95453f395f7acedc1839206c6d9291249bfa4f985a78e8084cf260fae2e8f202",
-          "bytes": 3070266
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/anr-0.2.1-linux-x86_64.pg",
+          "sha256": "de8de330b8ca17a021f7fffc6d5d2135f615575ed9c6a798ce08b1a37b6e0a15",
+          "bytes": 3786203
         }
       }
     },
@@ -209,9 +256,9 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "nexus",
-        "version": "0.1.21",
+        "version": "0.2.2",
         "name": "Nexus Mods",
-        "summary": "Manage Nexus Mods, collections, load order, FOMOD/BAIN installers, and mod backups.",
+        "summary": "Install, order and turn mods on or off, from Nexus Mods or from your own files.",
         "author": "PeliGames contributors",
         "license": "GPL-3.0-only",
         "repository": "https://www.nexusmods.com",
@@ -229,15 +276,19 @@
             "route": "preferences",
             "title": "Nexus Mods",
             "descriptions": {
-              "en": "Connect your Nexus Mods account, manage global mod backups, and register nxm:// links.",
-              "pt-BR": "Conecte sua conta do Nexus Mods, gerencie backups globais de mods e registre links nxm://."
+              "en": "Connect your Nexus Mods account and keep copies of your games' mods.",
+              "pt-BR": "Conecte sua conta do Nexus Mods e guarde cópias dos mods dos seus jogos."
             }
           },
           {
             "target": "game-mods",
             "route": "game",
             "reset_category": "management",
-            "title": "Mods, collections, load order and game recovery"
+            "title": "Mods, collections, load order and game recovery",
+            "descriptions": {
+              "en": "Add mods from Nexus or from a file and turn them on or off.",
+              "pt-BR": "Adicione mods do Nexus ou de um arquivo e ligue ou desligue cada um."
+            }
           }
         ],
         "dependencies": {},
@@ -252,25 +303,25 @@
       },
       "presentation": {
         "summary": {
-          "en": "Manage Nexus Mods, collections, load order, FOMOD/BAIN installers, and mod backups.",
-          "pt-BR": "Gerencie mods do Nexus, coleções, ordem de plugins, instaladores FOMOD/BAIN e backups."
+          "en": "Install, order and turn mods on or off, from Nexus Mods or from your own files.",
+          "pt-BR": "Instale, ordene e ligue ou desligue mods, do Nexus Mods ou de arquivos seus."
         },
         "description": {
           "pt-BR": [
-            "Gerencie seus mods locais e do Nexus Mods por jogo: instalação de arquivos, assistente FOMOD/BAIN, implantação atômica (symlink, hardlink, cópia ou VFS), ordem de plugins com LOOT, perfis, saves e backup automático.",
-            "Inclui fila de downloads via links nxm:// com verificação MD5, coleções do Nexus e recuperação durável de metadados."
+            "Adicione mods pelo catálogo do Nexus, por um arquivo seu ou por uma coleção, e ligue ou desligue cada um na lista. Os arquivos originais do jogo ficam guardados e voltam quando você quiser.",
+            "Também cuida da ordem de carga (com a lista do LOOT), de perfis, de saves e de uma cópia de segurança dos mods de cada jogo."
           ],
           "en": [
-            "Manage local and Nexus Mods per game: archive installation, FOMOD/BAIN wizards, atomic deployment (symlink, hardlink, copy, or VFS), LOOT plugin sorting, profiles, saves, and automatic backups.",
-            "Includes nxm:// download queue with MD5 verification, Nexus Collections, and durable metadata recovery."
+            "Add mods from the Nexus catalog, from a file of yours or from a collection, and turn each one on or off in the list. The game's original files are kept and come back whenever you want.",
+            "It also takes care of the load order (with LOOT's list), profiles, saves and a backup of each game's mods."
           ]
         },
         "requirements": {
           "pt-BR": [
-            "Conta do Nexus Mods opcional (OAuth no navegador) para catálogo, coleções e links nxm://; mods locais funcionam offline."
+            "Uma conta do Nexus Mods, só para o catálogo, as coleções e os links do site. Arquivos seus funcionam sem conta."
           ],
           "en": [
-            "Optional Nexus Mods account (browser OAuth) for catalog, collections, and nxm:// links; local mods work offline."
+            "A Nexus Mods account is only needed for the catalog, collections and site links. Your own files work without one."
           ]
         },
         "icon": "https://raw.githubusercontent.com/pelicanux/pg-addons/main/addons/nexus/icon.svg",
@@ -284,13 +335,61 @@
             "url": "https://www.nexusmods.com"
           }
         ],
-        "changes": []
+        "changes": [
+          {
+            "version": "0.2.2",
+            "notes": {
+              "pt-BR": [
+                "O bloco de instalar um mod do computador voltou a se chamar Mod Local."
+              ],
+              "en": [
+                "The tile that installs a mod from your computer is called Local Mod again."
+              ]
+            }
+          },
+          {
+            "version": "0.2.1",
+            "notes": {
+              "pt-BR": [
+                "24 jogos novos, entre eles No Man's Sky, RimWorld, Slay the Spire 2, Starbound e Pathfinder: Kingmaker.",
+                "Módulos dos jogos atualizados conforme as extensões atuais do Vortex.",
+                "Red Dead Redemption 2, Stellar Blade, Kingdom Come: Deliverance II e Crimson Desert reconhecem mais tipos de pacote.",
+                "Starfield: as Creations da pasta Documentos aparecem na página de plugins."
+              ],
+              "en": [
+                "24 new games, among them No Man's Sky, RimWorld, Slay the Spire 2, Starbound and Pathfinder: Kingmaker.",
+                "Game modules updated to match the current Vortex extensions.",
+                "Red Dead Redemption 2, Stellar Blade, Kingdom Come: Deliverance II and Crimson Desert recognize more kinds of packages.",
+                "Starfield: Creations in the Documents folder show up on the plugins page."
+              ]
+            }
+          },
+          {
+            "version": "0.2.0",
+            "notes": {
+              "pt-BR": [
+                "Página do jogo reorganizada: Mods tem a lista, de onde vêm os mods e o botão Abrir com mods.",
+                "Quando algo impede os mods de funcionar, um aviso no topo diz o que falta.",
+                "Mods simples instalam sem telas extras; a revisão só abre quando há algo a decidir.",
+                "Conta, cópias de segurança e ajustes avançados ficam em páginas separadas no Hub.",
+                "Restaurar uma cópia mostra os avisos, e excluir uma cópia avisa que a automática é desligada."
+              ],
+              "en": [
+                "Reorganized game page: Mods has the list, where mods come from and the Play with mods button.",
+                "When something keeps the mods from working, a notice at the top says what is missing.",
+                "Simple mods install without extra screens; the review only opens when there is something to decide.",
+                "Account, backups and advanced settings are separate pages in the Hub.",
+                "Restoring a copy shows its warnings, and deleting one says that the automatic copy is turned off."
+              ]
+            }
+          }
+        ]
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.1.1/nexus-0.1.21-linux-x86_64.pg",
-          "sha256": "f4426c35c6819cd985544d52f7be83b1c2d53ed647f0147eae97e9b6d2d21f4d",
-          "bytes": 8094573
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/nexus-0.2.2-linux-x86_64.pg",
+          "sha256": "c229b6d70ddc885282ac15b831ece1ed5d18dc4f087fe20ed4337a59a9a1fd11",
+          "bytes": 9229156
         }
       }
     },
@@ -299,7 +398,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "mangohud",
-        "version": "0.1.9",
+        "version": "0.2.0",
         "name": "MangoHud",
         "summary": "Manage MangoHud monitoring, frame limits and benchmarks.",
         "author": "PeliGames contributors",
@@ -368,9 +467,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.1.1/mangohud-0.1.9-linux-x86_64.pg",
-          "sha256": "f4656469287a53960ece99013ef075bd3382cd443efb1eb56b47ba05594f5fb5",
-          "bytes": 4821637
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/mangohud-0.2.0-linux-x86_64.pg",
+          "sha256": "e012bc6fe43ce2aa9cc7d5e7fbe5ce6edaa6317b5f1afe857efabdbc58f421fb",
+          "bytes": 7947156
         }
       }
     },
@@ -379,7 +478,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "dlssnr-mochizuki",
-        "version": "0.1.7",
+        "version": "0.1.10",
         "name": "DLSSNR · Mochizuki",
         "summary": "Neural Rendering for Radeon GPUs through DLSSNR-AMD.",
         "author": "PeliGames contributors",
@@ -440,13 +539,18 @@
             "A integração gerencia o backend, os modelos e as rotas compatíveis de instalação."
           ],
           "en": [
-            "Neural Rendering for Radeon GPUs through DLSSNR-AMD."
+            "Prepare DLSSNR-AMD neural rendering and set up its installation for each game.",
+            "The integration manages the backend, the models and the compatible installation routes."
           ]
         },
         "requirements": {
           "pt-BR": [
             "GPU AMD e backend compatíveis.",
             "Confira a API gráfica, a arquitetura e os requisitos da versão escolhida."
+          ],
+          "en": [
+            "A compatible AMD GPU and backend.",
+            "Check the graphics API, the architecture and the requirements of the version you choose."
           ]
         },
         "icon": "glyph:hub-neural",
@@ -464,16 +568,399 @@
               "pt-BR": "Código da integração PeliGames",
               "en": "PeliGames integration source"
             },
-            "url": "https://github.com/pelicanux/PeliGames/tree/main/addons/dlssnr-mochizuki"
+            "url": "https://github.com/pelicanux/pg-addons/tree/main/addons/dlssnr-mochizuki"
           }
         ],
-        "changes": []
+        "changes": [
+          {
+            "version": "0.1.10",
+            "notes": {
+              "pt-BR": [
+                "Gerenciar mostra a versão instalada, a mais recente e quando isso foi verificado.",
+                "Reparar baixa o backend de novo e mantém os modelos e os jogos.",
+                "O botão mostra a porcentagem e a velocidade do download inteiro. Passe o mouse sobre ele para cancelar.",
+                "Uma falha fica explicada na página, com a opção de tentar de novo."
+              ],
+              "en": [
+                "Manage shows the installed version, the newest one and when that was checked.",
+                "Repair downloads the backend again and keeps the models and the games.",
+                "The button shows the percentage and the speed of the whole download. Point at it to cancel.",
+                "A failure is explained on the page, with the option to try again."
+              ]
+            }
+          }
+        ]
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.1.1/dlssnr-mochizuki-0.1.7-linux-x86_64.pg",
-          "sha256": "3bceb44408543dde3871d99ff91eb6f59985cb859bacb116ca4552e4403d68b8",
-          "bytes": 3048142
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/dlssnr-mochizuki-0.1.10-linux-x86_64.pg",
+          "sha256": "feb6328d3dd5c3962e05cd2baaefa2d5eb5a72d5f851d45b069556a4e0c85dd9",
+          "bytes": 3764935
+        }
+      }
+    },
+    {
+      "manifest": {
+        "schema_version": 1,
+        "host_api": 1,
+        "id": "gpu-screen-recorder",
+        "version": "0.2.2",
+        "name": "GPU Screen Recorder",
+        "summary": "Gameplay recording, instant replay and video library.",
+        "author": "PeliGames contributors",
+        "license": "GPL-3.0-only",
+        "repository": "https://git.dec05eba.com/gpu-screen-recorder/",
+        "host_version": ">=0.5.5, <0.7.0",
+        "platforms": [
+          "linux-x86_64"
+        ],
+        "category": "captures",
+        "component_directory": "components/GPU-Screen-Recorder",
+        "entrypoints": {
+          "ui": "ui/index.native.json",
+          "service": "bin/capture-service"
+        },
+        "contributions": [
+          {
+            "target": "settings",
+            "route": "preferences",
+            "title": "GPU Screen Recorder"
+          },
+          {
+            "target": "game-captures",
+            "route": "game",
+            "title": "Captures",
+            "descriptions": {
+              "en": "Record gameplay, save instant replays and organize your clips.",
+              "pt-BR": "Grave partidas, salve replays instantâneos e organize seus clipes."
+            }
+          }
+        ],
+        "dependencies": {},
+        "capabilities": [
+          "game-files",
+          "component-downloads",
+          "background-service"
+        ]
+      },
+      "presentation": {
+        "summary": {
+          "en": "Record gameplay, save instant replays and organize your clips.",
+          "pt-BR": "Grave partidas, salve replays instantâneos e organize seus clipes."
+        },
+        "description": {
+          "pt-BR": [
+            "Grave a tela, salve replays instantâneos e organize seus clipes pelo PeliGames.",
+            "Configure qualidade, áudio e atalhos de captura sem sair do aplicativo."
+          ],
+          "en": [
+            "Record the screen, save instant replays and organize your clips from PeliGames.",
+            "Set quality, audio and capture shortcuts without leaving the app."
+          ]
+        },
+        "requirements": {
+          "pt-BR": [
+            "Codificador de vídeo compatível com a GPU e seus drivers.",
+            "A captura depende das permissões e dos recursos disponíveis na sessão gráfica."
+          ],
+          "en": [
+            "A video encoder supported by your GPU and its drivers.",
+            "Capture depends on the permissions and features available in the graphical session."
+          ]
+        },
+        "icon": "asset:addons/gpu-screen-recorder.png",
+        "screenshots": [],
+        "links": [
+          {
+            "label": {
+              "pt-BR": "Projeto original",
+              "en": "Original project"
+            },
+            "url": "https://git.dec05eba.com/gpu-screen-recorder/"
+          },
+          {
+            "label": {
+              "pt-BR": "Código da integração PeliGames",
+              "en": "PeliGames integration source"
+            },
+            "url": "https://github.com/pelicanux/pg-addons/tree/main/addons/gpu-screen-recorder"
+          }
+        ],
+        "changes": [
+          {
+            "version": "0.2.2",
+            "notes": {
+              "pt-BR": [
+                "Gerenciar mostra se o gravador está instalado e qual versão está guardada.",
+                "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando não há o que baixar.",
+                "Reparar baixa o gravador de novo, inclusive quando os arquivos estão incompletos.",
+                "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+                "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+              ],
+              "en": [
+                "Manage shows whether the recorder is installed and which version is stored.",
+                "The button follows the situation: Download, Update, or none when there is nothing to get.",
+                "Repair downloads the recorder again, also when its files are incomplete.",
+                "The button shows the percentage and the speed of the download. Point at it to cancel.",
+                "A failure is explained on the card, with the option to try again."
+              ]
+            }
+          }
+        ]
+      },
+      "artifacts": {
+        "linux-x86_64": {
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/gpu-screen-recorder-0.2.2-linux-x86_64.pg",
+          "sha256": "d103a0146f482db49afd88cda62aba23e75293501adb6d44e32b476739e9b9b3",
+          "bytes": 4270244
+        }
+      }
+    },
+    {
+      "manifest": {
+        "schema_version": 1,
+        "host_api": 1,
+        "id": "afmf",
+        "version": "0.2.2",
+        "name": "AFMF",
+        "summary": "Per-game frame generation and presentation compatibility for afmf-linux.",
+        "author": "PeliGames contributors",
+        "license": "GPL-3.0-only",
+        "repository": "https://github.com/serialexperimentslainnnn/afmf-linux",
+        "host_version": ">=0.5.5, <0.7.0",
+        "platforms": [
+          "linux-x86_64"
+        ],
+        "category": "frame-generation",
+        "component_directory": "components/FrameGeneration",
+        "entrypoints": {
+          "ui": "ui/index.native.json",
+          "service": "bin/afmf-service"
+        },
+        "contributions": [
+          {
+            "target": "settings",
+            "route": "preferences",
+            "title": "AFMF",
+            "descriptions": {
+              "en": "Makes the game smoother by creating one extra frame between every two (2×).",
+              "pt-BR": "Deixa o jogo mais fluido criando um quadro extra entre cada dois (2×)."
+            }
+          },
+          {
+            "target": "game-frame-generation",
+            "route": "game",
+            "title": "Vulkan · 2×",
+            "descriptions": {
+              "en": "Makes the game smoother by creating one extra frame between every two (2×).",
+              "pt-BR": "Deixa o jogo mais fluido criando um quadro extra entre cada dois (2×)."
+            }
+          }
+        ],
+        "dependencies": {},
+        "capabilities": [
+          "component-downloads",
+          "launch-profiles",
+          "native-launch"
+        ]
+      },
+      "presentation": {
+        "summary": {
+          "en": "Makes the game smoother by creating one extra frame between every two (2×).",
+          "pt-BR": "Deixa o jogo mais fluido criando um quadro extra entre cada dois (2×)."
+        },
+        "description": {
+          "pt-BR": [
+            "Cria um quadro extra entre cada dois quadros do jogo, pelo Vulkan.",
+            "Baixe uma vez, ligue em cada jogo e jogue. As opções são poucas e nenhuma é obrigatória."
+          ],
+          "en": [
+            "Creates one extra frame between every two frames of the game, through Vulkan.",
+            "Download it once, turn it on in each game and play. The few options are all optional."
+          ]
+        },
+        "requirements": {
+          "pt-BR": [
+            "Jogo de 64 bits com Vulkan, nativo ou pelo Proton.",
+            "Use somente um gerador de quadros por vez."
+          ],
+          "en": [
+            "64-bit game with Vulkan, native or through Proton.",
+            "Use only one frame generator at a time."
+          ]
+        },
+        "icon": "asset:addons/afmf.svg",
+        "screenshots": [],
+        "links": [
+          {
+            "label": {
+              "pt-BR": "Projeto original",
+              "en": "Original project"
+            },
+            "url": "https://github.com/serialexperimentslainnnn/afmf-linux"
+          },
+          {
+            "label": {
+              "pt-BR": "Código da integração PeliGames",
+              "en": "PeliGames integration source"
+            },
+            "url": "https://github.com/pelicanux/pg-addons/tree/main/addons/afmf"
+          }
+        ],
+        "changes": [
+          {
+            "version": "0.2.2",
+            "notes": {
+              "pt-BR": [
+                "Gerenciar mostra se o AFMF está instalado, a versão guardada e a mais recente.",
+                "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando está em dia.",
+                "Reparar baixa os arquivos de novo, inclusive quando estão incompletos.",
+                "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+                "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+              ],
+              "en": [
+                "Manage shows whether AFMF is installed, the stored version and the newest one.",
+                "The button follows the situation: Download, Update, or none when it is up to date.",
+                "Repair downloads the files again, also when they are incomplete.",
+                "The button shows the percentage and the speed of the download. Point at it to cancel.",
+                "A failure is explained on the card, with the option to try again."
+              ]
+            }
+          }
+        ]
+      },
+      "artifacts": {
+        "linux-x86_64": {
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/afmf-0.2.2-linux-x86_64.pg",
+          "sha256": "7206df9f5e670ab223ce7d6bb02c2aa3428098d8380c402d15c2408bf8416273",
+          "bytes": 3584074
+        }
+      }
+    },
+    {
+      "manifest": {
+        "schema_version": 1,
+        "host_api": 1,
+        "id": "mako",
+        "version": "0.3.2",
+        "name": "MAKO",
+        "summary": "MAKO frame generation and scaling, with optional Lossless Scaling models.",
+        "author": "PeliGames contributors",
+        "license": "GPL-3.0-only",
+        "repository": "https://github.com/eugeniosegala/MAKO",
+        "host_version": ">=0.5.5, <0.6.0",
+        "platforms": [
+          "linux-x86_64"
+        ],
+        "category": "frame-generation",
+        "component_directory": "components/FrameGeneration",
+        "entrypoints": {
+          "ui": "ui/index.native.json",
+          "service": "bin/mako-service"
+        },
+        "contributions": [
+          {
+            "target": "settings",
+            "route": "preferences",
+            "title": "MAKO",
+            "descriptions": {
+              "en": "Download and update MAKO for every game.",
+              "pt-BR": "Baixe e atualize o MAKO para todos os jogos."
+            }
+          },
+          {
+            "target": "game-frame-generation",
+            "route": "game",
+            "title": "MAKO",
+            "descriptions": {
+              "en": "Frame generation with MAKO FG and scaling. Lossless Scaling models are optional.",
+              "pt-BR": "Geração de quadros com MAKO FG e escala de imagem. Modelos do Lossless Scaling são opcionais."
+            },
+            "reset_category": "reset"
+          },
+          {
+            "target": "game-overview",
+            "route": "overview",
+            "title": "MAKO"
+          }
+        ],
+        "dependencies": {},
+        "capabilities": [
+          "component-downloads",
+          "launch-profiles",
+          "native-launch"
+        ]
+      },
+      "presentation": {
+        "summary": {
+          "en": "Frame generation with MAKO FG and scaling. Lossless Scaling models are optional.",
+          "pt-BR": "Geração de quadros com MAKO FG e escala de imagem. Modelos do Lossless Scaling são opcionais."
+        },
+        "description": {
+          "pt-BR": [
+            "Gerencie a geração de quadros MAKO e seus ajustes por jogo.",
+            "A integração prepara o componente e mantém as escolhas no perfil de execução do jogo."
+          ],
+          "en": [
+            "Manage MAKO frame generation and its settings for each game.",
+            "The integration prepares the component and keeps your choices in the game's launch profile."
+          ]
+        },
+        "requirements": {
+          "pt-BR": [
+            "Confira os requisitos da versão do MAKO utilizada.",
+            "Use somente um gerador de quadros por vez."
+          ],
+          "en": [
+            "Check the requirements of the MAKO version you use.",
+            "Use only one frame generator at a time."
+          ]
+        },
+        "icon": "asset:addons/mako.png",
+        "screenshots": [],
+        "links": [
+          {
+            "label": {
+              "pt-BR": "Projeto original",
+              "en": "Original project"
+            },
+            "url": "https://github.com/eugeniosegala/MAKO"
+          },
+          {
+            "label": {
+              "pt-BR": "Código da integração PeliGames",
+              "en": "PeliGames integration source"
+            },
+            "url": "https://github.com/pelicanux/pg-addons/tree/main/addons/mako"
+          }
+        ],
+        "changes": [
+          {
+            "version": "0.3.2",
+            "notes": {
+              "pt-BR": [
+                "Gerenciar mostra se o MAKO está instalado, a versão guardada e a mais recente.",
+                "O botão acompanha a situação: Baixar, Atualizar ou nenhum quando está em dia.",
+                "Reparar baixa os arquivos de novo, inclusive quando estão incompletos.",
+                "O botão mostra a porcentagem e a velocidade do download. Passe o mouse sobre ele para cancelar.",
+                "Uma falha fica explicada no cartão, com a opção de tentar de novo."
+              ],
+              "en": [
+                "Manage shows whether MAKO is installed, the stored version and the newest one.",
+                "The button follows the situation: Download, Update, or none when it is up to date.",
+                "Repair downloads the files again, also when they are incomplete.",
+                "The button shows the percentage and the speed of the download. Point at it to cancel.",
+                "A failure is explained on the card, with the option to try again."
+              ]
+            }
+          }
+        ]
+      },
+      "artifacts": {
+        "linux-x86_64": {
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/mako-0.3.2-linux-x86_64.pg",
+          "sha256": "dba2e5272e17c46a2d6403c9f302afe9b50f15b44cf6a5cc188b41849732a526",
+          "bytes": 3609564
         }
       }
     }
