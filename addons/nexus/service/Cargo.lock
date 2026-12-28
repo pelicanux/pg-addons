@@ -1188,7 +1188,7 @@ dependencies = [
 [[package]]
 name = "peligames-addon-kit"
 version = "0.1.0"
-source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
+source = "git+https://github.com/pelicanux/PeliGames?rev=7834b3bb520e1216e86d1a4ae947513c77af2f29#7834b3bb520e1216e86d1a4ae947513c77af2f29"
 dependencies = [
  "libc",
  "semver",
@@ -1202,7 +1202,7 @@ dependencies = [
 [[package]]
 name = "peligames-archive"
 version = "0.1.0"
-source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
+source = "git+https://github.com/pelicanux/PeliGames?rev=7834b3bb520e1216e86d1a4ae947513c77af2f29#7834b3bb520e1216e86d1a4ae947513c77af2f29"
 dependencies = [
  "tar",
  "xz2",
@@ -1212,14 +1212,14 @@ dependencies = [
 [[package]]
 name = "peligames-mod-config"
 version = "0.1.0"
-source = "git+https://github.com/pelicanux/PeliGames?rev=23ed0808146db6802797ce400c8594622696397d#23ed0808146db6802797ce400c8594622696397d"
+source = "git+https://github.com/pelicanux/PeliGames?rev=7834b3bb520e1216e86d1a4ae947513c77af2f29#7834b3bb520e1216e86d1a4ae947513c77af2f29"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "peligames-nexus-service"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "base64 0.22.1",
  "dirs 5.0.1",

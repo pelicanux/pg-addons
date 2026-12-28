@@ -4,7 +4,13 @@ use super::{
     nexus_profile::directory,
 };
 use std::{fs, io::Read, path::Path};
-pub(super) use peligames_archive::{safe_name, normalize, FILE_LIMIT, TOTAL_LIMIT};
+use super::nexus_space::MAX_ENTRIES;
+pub(super) use peligames_archive::{safe_name, FILE_LIMIT, TOTAL_LIMIT};
+/// Converts a 7z/rar package to ZIP, bounded by the free space at `destination`.
+pub(super) fn normalize(source: &Path, destination: &Path) -> Result<(), String> {
+    let space = super::nexus_space::available(destination)?;
+    peligames_archive::normalize_within(source, destination, peligames_archive::Limits { entries: MAX_ENTRIES, file: space, total: space })
+}
 pub(super) const FORMATS: &[&str] = &[
     "zip",
     "7z",
@@ -39,11 +45,12 @@ fn single(source: &Path, destination: &Path, name: &str) -> Result<(), String> {
     }
     let file = fs::File::open(source).map_err(|e| e.to_string())?;
     let metadata = file.metadata().map_err(|e| e.to_string())?;
-    if !metadata.is_file() || metadata.len() > FILE_LIMIT {
-        return Err("Arquivo de mod excede 512 MiB.".into());
+    if !metadata.is_file() {
+        return Err("Arquivo de mod inválido.".into());
     }
+    super::nexus_space::ensure(destination, metadata.len())?;
     let mut zip = zip::ZipWriter::new(fs::File::create(destination).map_err(|e| e.to_string())?);
-    zip.start_file(name, zip::write::FileOptions::default())
+    zip.start_file(name, zip::write::FileOptions::default().large_file(metadata.len() > u64::from(u32::MAX)))
         .map_err(|e| e.to_string())?;
     let copied =
         std::io::copy(&mut file.take(metadata.len() + 1), &mut zip).map_err(|e| e.to_string())?;
@@ -181,11 +188,10 @@ pub(super) fn open(game: &NexusGame, item: &LocalMod) -> Result<zip::ZipArchive<
     };
     let mut zip = zip::ZipArchive::new(fs::File::open(path).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
-    if zip.len() > 10000 {
+    if zip.len() > MAX_ENTRIES {
         return Err("Entradas demais no pacote.".into());
     }
     let mut seen = std::collections::BTreeSet::new();
-    let mut total = 0u64;
     for index in 0..zip.len() {
         let entry = zip.by_index(index).map_err(|e| e.to_string())?;
         let name = safe_name(entry.name())?;
@@ -201,12 +207,18 @@ pub(super) fn open(game: &NexusGame, item: &LocalMod) -> Result<zip::ZipArchive<
         if !seen.insert(name.to_ascii_lowercase()) {
             return Err(format!("Arquivo duplicado no pacote: {name}"));
         }
-        total = total
-            .checked_add(entry.size())
-            .ok_or("Pacote grande demais.")?;
-        if entry.size() > FILE_LIMIT || total > TOTAL_LIMIT {
-            return Err("O pacote excede os limites de extração (512 MB por arquivo, 2 GB no total).".into());
-        }
     }
     super::nexus_smapi::prepare(game, item, zip)
+}
+/// Bytes `zip` takes once extracted.
+pub(super) fn extracted_size(zip: &mut zip::ZipArchive<fs::File>) -> Result<u64, String> {
+    (0..zip.len()).try_fold(0u64, |total, index| {
+        total.checked_add(zip.by_index(index).map_err(|e| e.to_string())?.size()).ok_or_else(|| "Pacote grande demais.".to_string())
+    })
+}
+/// The destinations chosen for each package file.
+pub(super) fn targets_by_source(files: Vec<(String, String)>) -> std::collections::HashMap<String, Vec<String>> {
+    let mut targets = std::collections::HashMap::<String, Vec<String>>::new();
+    for (source, target) in files { targets.entry(source).or_default().push(target); }
+    targets
 }

@@ -586,6 +586,7 @@ pub(super) fn resolve(
         }
     }
     let mut output = BTreeMap::<String, (i64, String, String)>::new();
+    let package = super::nexus_modules::Package::new(&entries);
     for rule in files {
         let source = format!("{prefix}{}", rule.source)
             .trim_end_matches('/')
@@ -628,7 +629,7 @@ pub(super) fn resolve(
                 destination
             } else {
                 module
-                    .route_package(&destination, mod_id, &entries)?
+                    .route_file(&destination, mod_id, &package)?
                     .ok_or_else(|| {
                         format!("Destino FOMOD não reconhecido pelo módulo do jogo: {destination}")
                     })?
@@ -676,7 +677,7 @@ pub(super) fn validate_installation_files(
     module: &Definition,
     files: &[(String, String)],
 ) -> Result<(), String> {
-    if files.is_empty() || files.len() > 10000 {
+    if files.is_empty() || files.len() > super::nexus_space::MAX_ENTRIES {
         return Err("Plano de instalação inválido.".into());
     }
     let sources = (0..archive.len())

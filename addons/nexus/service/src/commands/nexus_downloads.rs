@@ -507,11 +507,7 @@ async fn transfer(
     {
         return Err("Formato de arquivo de mod não suportado.".into());
     }
-    const MAX: u64 = 2 * 1024 * 1024 * 1024;
     let expected_size = file["size_in_bytes"].as_u64().filter(|size| *size > 0);
-    if expected_size.is_some_and(|size| size > MAX) {
-        return Err("Arquivo excede o limite de 2 GiB por download.".into());
-    }
     cancelled(cancel)?;
     request.check_expiry()?;
     let links = responsive(
@@ -532,7 +528,8 @@ async fn transfer(
     // This client has no API-key headers. Redirects remain on Nexus HTTPS hosts.
     let client = reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(30))
-        .timeout(Duration::from_secs(900))
+        // Only a stalled transfer fails; large files may take hours on free accounts.
+        .read_timeout(Duration::from_secs(60))
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
             if attempt.previous().len() >= 5 || !nxm::trusted_download(attempt.url()) {
                 attempt.stop()
@@ -565,13 +562,12 @@ async fn transfer(
         return Err("O servidor retornou uma página em vez do arquivo.".into());
     }
     let total = response.content_length().or(expected_size);
-    if total.is_some_and(|n| n > MAX) {
-        return Err("Arquivo excede o limite de 2 GiB por download.".into());
-    }
     let game = super::nexus_local::diagnostic_game(game_id)?;
     let directory = super::nexus_profile::directory(&game)?.join("downloads").join(id);
     fs::create_dir_all(directory.parent().ok_or("Pasta de download inválida.")?)
         .map_err(|_| "Não foi possível criar a pasta de download.")?;
+    // The import copies the package into the mod library before this download is removed.
+    super::nexus_space::ensure(&directory, total.unwrap_or(0).saturating_mul(2))?;
     fs::create_dir(&directory).map_err(|_| "Não foi possível criar o download temporário.")?;
     let temporary = Temporary(directory);
     #[cfg(unix)]
@@ -605,9 +601,6 @@ async fn transfer(
     {
         cancelled(cancel)?;
         received += chunk.len() as u64;
-        if received > MAX {
-            return Err("Arquivo excede o limite de 2 GiB por download.".into());
-        }
         output
             .write_all(&chunk)
             .map_err(|_| "Não foi possível salvar o arquivo. Verifique o espaço disponível.")?;

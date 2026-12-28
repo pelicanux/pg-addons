@@ -923,13 +923,11 @@ pub(super) fn archive_md5(path: &Path) -> Result<String, String> {
     use std::io::Read;
     let mut file = fs::File::open(path).map_err(|e| e.to_string())?;
     let meta = file.metadata().map_err(|e| e.to_string())?;
-    if !meta.is_file() || meta.len() > super::nexus_archive::TOTAL_LIMIT { return Err("Arquivo inválido para identificação.".into()); }
-    let mut hash = Md5::new(); let mut buffer = [0u8; 65536]; let mut total = 0u64;
+    if !meta.is_file() { return Err("Arquivo inválido para identificação.".into()); }
+    let mut hash = Md5::new(); let mut buffer = [0u8; 65536];
     loop {
         let size = file.read(&mut buffer).map_err(|e| e.to_string())?;
         if size == 0 { break; }
-        total += size as u64;
-        if total > super::nexus_archive::TOTAL_LIMIT { return Err("Arquivo excede o limite de identificação.".into()); }
         hash.update(&buffer[..size]);
     }
     Ok(format!("{:x}", hash.finalize()))
@@ -1184,14 +1182,15 @@ async fn import_archive_inner(
             return Err("Selecione um pacote ou arquivo de mod reconhecido.".into());
         }
         let metadata = fs::metadata(path).map_err(|e| e.to_string())?;
-        if !metadata.is_file() || metadata.len()>super::nexus_archive::TOTAL_LIMIT || !["zip","7z","rar"].contains(&extension.as_str()) && metadata.len()>super::nexus_archive::FILE_LIMIT {
-            return Err("Selecione um arquivo de mod dentro dos limites: 2 GiB por pacote ou 512 MiB por arquivo solto.".into());
+        if !metadata.is_file() {
+            return Err("Selecione um pacote ou arquivo de mod reconhecido.".into());
         }
         let id = uuid::Uuid::new_v4().to_string();
         // IDs in persisted metadata must never become arbitrary filesystem paths.
         uuid::Uuid::parse_str(&game.id).map_err(|_| "Identificador inválido.")?;
         let directory = super::nexus_profile::directory(game)?.join("archives");
         fs::create_dir_all(&directory).map_err(|e| e.to_string())?;
+        super::nexus_space::ensure(&directory, metadata.len())?;
         let package = package_identity(path);
         let name = nexus_source.as_ref().filter(|s| !s.name.trim().is_empty()).map(|s| s.name.clone()).or_else(|| package.as_ref().map(|(name,_)|name.clone())).unwrap_or_else(|| path
             .file_stem()

@@ -44,10 +44,11 @@ pub(super) fn resolve(entries: &[String], module: &Definition, mod_id: &str, cho
         let inside: Vec<(&String, String)> = entries.iter().filter(|entry| !entry.ends_with('/'))
             .filter_map(|entry| entry.strip_prefix(&prefix).map(|rest| (entry, rest.to_string()))).collect();
         let relative: Vec<String> = inside.iter().map(|(_, rest)| rest.clone()).collect();
+        let package = super::nexus_modules::Package::new(&relative);
         for (source, rest) in &inside {
             // Package contents are Data-relative; an explicit Data/ folder is accepted too.
             let data = if rest.to_ascii_lowercase().starts_with("data/") { rest.clone() } else { format!("Data/{rest}") };
-            let target = if module.allowed(&data) { Some(data) } else { module.route_package(rest, mod_id, &relative)? };
+            let target = if module.allowed(&data) { Some(data) } else { module.route_file(rest, mod_id, &package)? };
             match target {
                 Some(target) => { output.insert(target.to_ascii_lowercase(), ((*source).clone(), target)); }
                 None => super::nexus_deployment::unmapped(module, source)?,

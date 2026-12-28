@@ -132,7 +132,6 @@ pub(super) fn build(game: &NexusGame) -> Result<String, String> {
     fs::create_dir_all(&destination).map_err(|e| e.to_string())?;
     let result = (|| {
         let mut written = HashSet::new();
-        let mut total = 0u64;
         for item in game.mods.iter().filter(|m| m.enabled) {
             uuid::Uuid::parse_str(&item.id).map_err(|_| "Mod inválido.")?;
             let mut zip = super::nexus_archive::open(game,item)?;
@@ -144,12 +143,12 @@ pub(super) fn build(game: &NexusGame) -> Result<String, String> {
                 if !resolved.issues.is_empty() {return Err(resolved.issues.join("\n"));}
                 resolved.files
             };
-            if zip.len() > 10000 {
-                return Err("Arquivo com entradas demais.".into());
-            }
+            let selected = selected.map(super::nexus_archive::targets_by_source);
+            super::nexus_space::ensure(&destination, super::nexus_archive::extracted_size(&mut zip)?)?;
             let entries = (0..zip.len()).map(|index| zip.by_index(index)
                 .map(|entry| entry.name().replace('\\', "/")).map_err(|error| error.to_string()))
                 .collect::<Result<Vec<_>, _>>()?;
+            let package = super::nexus_modules::Package::new(&entries);
             let mut recognized = false;
             for index in 0..zip.len() {
                 let entry = zip.by_index(index).map_err(|e| e.to_string())?;
@@ -167,20 +166,11 @@ pub(super) fn build(game: &NexusGame) -> Result<String, String> {
                     continue;
                 }
                 drop(entry);
-                let outputs = if let Some(selected) = &selected {selected.iter().filter(|(source,_)|source == &name).map(|(_,target)|target.clone()).collect::<Vec<_>>()} else {definition.route_package(&name,&item.id,&entries)?.into_iter().collect()};
+                let outputs = if let Some(selected) = &selected {selected.get(&name).cloned().unwrap_or_default()} else {definition.route_file(&name,&item.id,&package)?.into_iter().collect()};
                 for output in outputs {
                 let entry = zip.by_index(index).map_err(|e|e.to_string())?;
                 if output.ends_with(".dll") || output.ends_with(".so") {
                     recognized = true;
-                }
-                total = total
-                    .checked_add(entry.size())
-                    .ok_or("Arquivo grande demais.")?;
-                if entry.size() > super::nexus_archive::FILE_LIMIT {
-                    return Err(format!("{output} excede o limite de 512 MB por arquivo."));
-                }
-                if total > super::nexus_archive::TOTAL_LIMIT {
-                    return Err("O perfil excede o limite de extração de 2 GB.".into());
                 }
                 if !written.insert(output.clone()) {
                     return Err(format!(

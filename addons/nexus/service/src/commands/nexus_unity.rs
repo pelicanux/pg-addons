@@ -141,9 +141,10 @@ pub(super) fn plan_package(
     mod_id: &str,
     game_root: &Path,
 ) -> Result<Vec<(String, String)>, String> {
+    let package = super::nexus_modules::Package::new(entries);
     let mut files = Vec::new();
     for entry in entries.iter().filter(|e| !e.ends_with('/')) {
-        if let Some(target) = module.route_package(entry, mod_id, entries)? {
+        if let Some(target) = module.route_file(entry, mod_id, &package)? {
             files.push((entry.clone(), target));
         }
     }

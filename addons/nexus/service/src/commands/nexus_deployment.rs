@@ -4,6 +4,7 @@ use super::{
     nexus_profile::{directory, profile},
 };
 use serde::{Deserialize, Serialize};
+use super::nexus_case_index::CaseIndex;
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -85,9 +86,10 @@ pub(super) fn manual_files(module: &super::nexus_modules::Definition, mod_id: &s
         .filter_map(|e| e.strip_prefix(&prefix).map(|rel| (e, rel.to_string()))).collect();
     if inside.is_empty() { return Err(format!("A pasta escolhida não contém arquivos: {}", if source.is_empty() { "(raiz)" } else { source })); }
     let relative_entries: Vec<String> = inside.iter().map(|(_, rel)| rel.clone()).collect();
+    let package = super::nexus_modules::Package::new(&relative_entries);
     let mut files = Vec::new();
     for (original, rel) in &inside {
-        let target = if root.destination.is_empty() { module.route_package(rel, mod_id, &relative_entries)? } else { Some(module.manual_target(rel, &root.destination, mod_id)?) };
+        let target = if root.destination.is_empty() { module.route_file(rel, mod_id, &package)? } else { Some(module.manual_target(rel, &root.destination, mod_id)?) };
         match target { Some(target) => files.push(((*original).clone(), target)), None => unmapped(module, original)? }
     }
     for entry in entries.iter().filter(|e| !e.ends_with('/') && !e.starts_with(&prefix)) { unmapped(module, entry)?; }
@@ -283,7 +285,7 @@ fn replacer_targets(game: &NexusGame) -> BTreeSet<String> {
 }
 fn verify_targets(game:&NexusGame,old:&Deployment)->Result<(),String>{
     if old.targets.is_empty() { return Ok(()); }
-    let destination = destinations(game)?;
+    let destination = unchanged_destinations(game)?;
     let profiles = directory(game).unwrap_or_default().join("profiles");
     for(relative,previous)in &old.targets {
         let dest = destination(relative)?;
@@ -335,13 +337,20 @@ pub(super) fn destinations(game: &NexusGame) -> Result<impl Fn(&str) -> Result<P
     let root = fs::canonicalize(game.game["directory"].as_str().ok_or("Pasta inválida.")?).map_err(|e| e.to_string())?;
     Ok(move |path: &str| destination_in(&root, &module, path, &game.compat_data))
 }
+/// `destinations` for loops that do not change the game folders, reading each folder once.
+fn unchanged_destinations(game: &NexusGame) -> Result<impl Fn(&str) -> Result<PathBuf, String> + '_, String> {
+    let module = definition(game).ok_or("Módulo do jogo não identificado.")?;
+    let root = folder(game)?;
+    let names = CaseIndex::default();
+    Ok(move |path: &str| destination_managed(&root, &module, path, &game.compat_data, &BTreeSet::new(), &names))
+}
 fn destination_in(root: &Path, module: &super::nexus_modules::Definition, path: &str, prefix: &str) -> Result<PathBuf, String> {
-    destination_managed(root, module, path, prefix, &BTreeSet::new())
+    destination_managed(root, module, path, prefix, &BTreeSet::new(), &CaseIndex::default())
 }
 /// `managed`: files of the previous deployment, replaced by this one. Only such
 /// an exact file may differ in letter case from the new path (a priority change
 /// between mods spelling the same file differently).
-fn destination_managed(root: &Path, module: &super::nexus_modules::Definition, path: &str, prefix: &str, managed: &BTreeSet<PathBuf>) -> Result<PathBuf, String> {
+fn destination_managed(root: &Path, module: &super::nexus_modules::Definition, path: &str, prefix: &str, managed: &BTreeSet<PathBuf>, names: &CaseIndex) -> Result<PathBuf, String> {
     if !module.allowed(path) {
         return Err(format!("Destino de mod inválido: {path}"));
     }
@@ -350,18 +359,8 @@ fn destination_managed(root: &Path, module: &super::nexus_modules::Definition, p
     // Wine treats names without regard to case; reject ambiguous Linux paths.
     let mut current = folder.clone();
     for component in local.split('/') {
-        if current.is_dir() {
-            for entry in fs::read_dir(&current).map_err(|e| e.to_string())? {
-                let entry = entry.map_err(|e| e.to_string())?;
-                let name = entry.file_name();
-                let name = name.to_string_lossy();
-                if name.eq_ignore_ascii_case(component) && name != component && !(entry.file_type().is_ok_and(|t| t.is_file()) && managed.contains(&entry.path())) {
-                    return Err(format!(
-                        "Conflito de maiúsculas/minúsculas; preservado: {}",
-                        entry.path().display()
-                    ));
-                }
-            }
+        if let Some(existing) = names.conflict(&current, component, |path, file| file && managed.contains(path))? {
+            return Err(format!("Conflito de maiúsculas/minúsculas; preservado: {}", existing.display()));
         }
         current.push(component);
     }
@@ -426,7 +425,6 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
         // Lower-case target → (spelling written, owning mod). Mod order is priority:
         // a later mod replaces an earlier mod's file, as in MO2.
         let mut written: BTreeMap<String, (String, String)> = BTreeMap::new();
-        let mut total = 0u64;
         let mut patches = super::nexus_patches::Planner::new(game, &module)?;
         // The UE4SS layout follows the loader that will be active (also for mods
         // installed earlier), so replacing the loader moves the scripts with it.
@@ -452,6 +450,8 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 resolution.files
             };
             let entries = (0..zip.len()).map(|i| zip.by_index(i).map(|entry| entry.name().replace('\\', "/")).map_err(|e| e.to_string())).collect::<Result<Vec<_>, _>>()?;
+            let selected = selected.map(super::nexus_archive::targets_by_source);
+            super::nexus_space::ensure(&dir, super::nexus_archive::extracted_size(&mut zip)?)?;
             let patch_map = patches.map(&entries)?;
             // Manual roots and Unity packages are planned as a whole (DLL contents decide the loader folder).
             let unity_targets: Option<BTreeMap<String, String>> = match (&item.manual_root, module.unity()) {
@@ -463,6 +463,7 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 (None, Some(layout)) if selected.is_none() => Some(super::nexus_unity::plan_package(&module, &layout, &mut zip, &entries, &item.id, &folder(game)?)?.into_iter().collect()),
                 _ => None,
             };
+            let package = super::nexus_modules::Package::new(&entries);
             let mut recognized = false;
             let mut progress = super::nexus_progress::Reporter::new("extract", zip.len());
             for i in 0..zip.len() {
@@ -471,7 +472,7 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 let name = entry.name().replace('\\', "/");
                 if entry.is_dir() {continue;}
                 drop(entry);
-                let targets = if let Some(selected) = &selected { selected.iter().filter(|(source,_)|source == &name).map(|(_,target)|target.clone()).collect::<Vec<_>>() } else if let Some(planned) = &unity_targets { planned.get(&name).cloned().into_iter().collect() } else {module.route_package(&name,&item.id,&entries)?.into_iter().collect()};
+                let targets = if let Some(selected) = &selected { selected.get(&name).cloned().unwrap_or_default() } else if let Some(planned) = &unity_targets { planned.get(&name).cloned().into_iter().collect() } else {module.route_file(&name,&item.id,&package)?.into_iter().collect()};
                 if targets.is_empty() && selected.is_none() {unmapped(&module, &name)?;}
                 if module.domain == "crimsondesert" && !targets.is_empty() {
                     module.route_package(&name,&item.id,&entries)?;
@@ -481,15 +482,6 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 let target = if module.domain == "helldivers2" {patch_map.get(&name).cloned().unwrap_or(target)} else {target};
                 let target = ordered_target(&module, position, &item.id, target);
                 let entry = zip.by_index(i).map_err(|e|e.to_string())?;
-                total = total
-                    .checked_add(entry.size())
-                    .ok_or("Arquivo grande demais.")?;
-                if entry.size() > super::nexus_archive::FILE_LIMIT {
-                    return Err(format!("{target} excede o limite de 512 MB por arquivo."));
-                }
-                if total > super::nexus_archive::TOTAL_LIMIT {
-                    return Err("O perfil excede o limite de extração de 2 GB.".into());
-                }
                 if let Some((previous, owner)) = written.get(&target.to_lowercase()).cloned() {
                     // The same package mapping two files to one place is ambiguous, not a priority.
                     if owner == item.id { return Err(format!("Conflito de arquivos dentro do mesmo pacote: {target}")); }
@@ -534,7 +526,7 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
         validate_companions(&files.iter().map(|target| (target.clone(), target.clone())).collect::<Vec<_>>())?;
         let missing = missing_frameworks(&module, &folder(game)?, &files, Some(&dir), &old.files);
         if require_dependencies && !missing.is_empty() { return Err(format!("Instale as dependências do módulo antes deste mod: {}", missing.iter().map(|item| item.name.as_str()).collect::<Vec<_>>().join(", "))); }
-        let resolve = destinations(game)?;
+        let resolve = unchanged_destinations(game)?;
         for path in old.files.keys().filter(|p| config(&module, p)) {
             let source = if old.method == super::nexus_deploy_methods::Method::Vfs {
                 super::nexus_deploy_methods::view(game)?.map(|view| view.join(path)).unwrap_or(resolve(path)?)
@@ -617,9 +609,10 @@ impl Transaction {
         // Removing a mod must not leave its empty folders (SMAPI even reports them as
         // invalid mods). Only parents of managed files are pruned, after the library
         // commit makes rollback unnecessary, and never the module's destination folders.
+        let (managed, names) = (BTreeSet::new(), CaseIndex::default());
         for path in &self.paths {
             let Some(folder) = self.module.destinations.iter().filter(|folder| path.starts_with(&format!("{folder}/"))).max_by_key(|folder| folder.len()) else { continue };
-            let Ok(dest) = destination_in(&self.root, &self.module, path, &self.game.compat_data) else { continue };
+            let Ok(dest) = destination_managed(&self.root, &self.module, path, &self.game.compat_data, &managed, &names) else { continue };
             // The destination folder is the ancestor as many levels up as the path below it.
             let levels = path[folder.len() + 1..].split('/').count();
             if let Some(boundary) = dest.ancestors().nth(levels) { prune_empty_mod_parents(boundary, &dest); }
@@ -645,13 +638,15 @@ impl Drop for Transaction {
         if self.committed {
             return;
         }
+        let (managed, names) = (BTreeSet::new(), CaseIndex::default());
         for path in self.paths.iter().rev() {
-            if let Ok(dest) = destination_in(&self.root, &self.module, path, &self.game.compat_data) {
+            if let Ok(dest) = destination_managed(&self.root, &self.module, path, &self.game.compat_data, &managed, &names) {
                 let _ = fs::remove_file(&dest);
                 let old = self.backup.join(path);
                 if fs::symlink_metadata(&old).is_ok() {
                     let _ = super::nexus_deploy_methods::backup(&old, &dest);
                 }
+                names.refresh(&dest);
             }
         }
         if let Ok(m) = manifest(&self.game) {
@@ -675,6 +670,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     super::nexus_deploy_methods::unmount(game)?;
     let mut next = Deployment { method: game.deploy_method, ..Default::default() };
     let managed: BTreeSet<PathBuf> = if old.method == super::nexus_deploy_methods::Method::Vfs { BTreeSet::new() } else { old.targets.values().map(PathBuf::from).collect() };
+    let names = CaseIndex::default();
     for entry in walkdir::WalkDir::new(&runtime) {
         let entry = entry.map_err(|e| e.to_string())?;
         if !entry.file_type().is_file() {
@@ -686,7 +682,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
             .map_err(|e| e.to_string())?
             .to_string_lossy()
             .to_string();
-        let target=destination_managed(&root, &module, &path, &game.compat_data, &managed)?;
+        let target=destination_managed(&root, &module, &path, &game.compat_data, &managed, &names)?;
         if game.deploy_method == super::nexus_deploy_methods::Method::Vfs && path.starts_with('@') {
             return Err("VFS ainda não suporta destinos de mods dentro do prefixo. Selecione cópia ou links para este jogo.".into());
         }
@@ -703,7 +699,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     // (update or file verification): the game's file becomes the new original.
     let (mut replace, mut refresh) = (BTreeSet::new(), BTreeSet::new());
     for path in &all {
-        let dest = destination_managed(&root, &module, path, &game.compat_data, &managed)?;
+        let dest = destination_managed(&root, &module, path, &game.compat_data, &managed, &names)?;
         if fs::symlink_metadata(&dest).is_err() {
             continue;
         }
@@ -746,7 +742,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     for (index, path) in all.into_iter().enumerate() {
         progress.completed(index);
         if game.deploy_method == super::nexus_deploy_methods::Method::Vfs && !old_physical.contains(&path) {continue;}
-        let dest = destination_managed(&root, &module, &path, &game.compat_data, &managed)?;
+        let dest = destination_managed(&root, &module, &path, &game.compat_data, &managed, &names)?;
         // The game's own file is back and no mod replaces it any more: keep it.
         if refresh.contains(&path) && !next.files.contains_key(&path) { continue; }
         let stored = stored_originals.join(&path);
@@ -782,6 +778,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
             fs::copy(&stored, &dest).map_err(|e| format!("Falha ao restaurar o arquivo original {path}: {e}"))?;
             tx.restored.push(stored);
         }
+        names.refresh(&dest);
     }
     progress.completed(total);
     if game.deploy_method != super::nexus_deploy_methods::Method::Vfs {super::nexus_activation::timestamps(game, &module, &runtime)?;}
@@ -818,7 +815,7 @@ fn launch_with(game: &NexusGame, tool: Option<&super::nexus_modules::GameTool>) 
         Some(super::nexus_deploy_methods::mount(game, &profile(game)?, &dir)?)
     } else {None};
     let visible = virtual_view.as_deref().unwrap_or(&dir);
-    let resolve = destinations(game)?;
+    let resolve = unchanged_destinations(game)?;
     for (path, hash) in &installed.files {
         if !config(&module, path) && checksum(&if virtual_view.is_some() {visible.join(path)} else {resolve(path)?})? != *hash {
             return Err(format!(
@@ -946,12 +943,13 @@ pub(super) fn plan(game: &NexusGame, mod_id: &str) -> Result<InstallationPlan,St
         for name in entries.iter().filter(|e| !e.ends_with('/') && !planned.contains(e)) { unmapped(&module, name)?; }
         files
     } else {
+        let package = super::nexus_modules::Package::new(&entries);
         let mut files = Vec::new();
         for index in 0..archive.len() {
             let entry = archive.by_index(index).map_err(|error|error.to_string())?;
             if entry.is_dir() {continue;}
             let name = entry.name().replace('\\', "/");
-            if let Some(target) = module.route_package(&name,mod_id,&entries)? {files.push((name,target));} else {unmapped(&module, &name)?;}
+            if let Some(target) = module.route_file(&name,mod_id,&package)? {files.push((name,target));} else {unmapped(&module, &name)?;}
         }
         files
     };
@@ -995,11 +993,12 @@ pub(super) fn plan(game: &NexusGame, mod_id: &str) -> Result<InstallationPlan,St
         }
     }
     let mut resolved_files=Vec::new();
+    let (managed, names) = (BTreeSet::new(), CaseIndex::default());
     // Game files the package would replace (Vortex "Mod looks like a replacer").
     let owned = load_deployment(game)?;
     let mut originals = Vec::new();
     for(source,target)in &files {
-        match destination_in(Path::new(game.game["directory"].as_str().unwrap()),&module,target,&game.compat_data) {
+        match destination_managed(Path::new(game.game["directory"].as_str().unwrap()),&module,target,&game.compat_data,&managed,&names) {
             Ok(path)=>{
                 if fs::symlink_metadata(&path).is_ok_and(|meta| meta.is_file()) && !owned.files.contains_key(target)
                     && !config(&module, target) && !super::nexus_activation::generated_config(&module, target) {
@@ -1591,5 +1590,65 @@ mod launch_timing_tests {
         let resolve = destinations(&game).unwrap();
         for path in &paths { resolve(path).unwrap(); }
         eprintln!("TIMING arquivos={} antigo(estimado)={:.1}s novo={:.2}s", paths.len(), old.as_secs_f64(), start.elapsed().as_secs_f64());
+    }
+}
+
+#[cfg(test)]
+mod large_mod_tests {
+    use super::*;
+    use std::io::Write;
+    /// Voice packs: more files than the former limit, all in folders the game shares.
+    /// `PELIGAMES_TEST_MOD_FILES` and `PELIGAMES_TEST_MOD_BYTES` (per file) time a larger pack.
+    #[test]
+    fn a_voice_pack_with_thousands_of_files_installs_and_leaves() {
+        let setting = |name: &str, default: usize| std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default);
+        let count = setting("PELIGAMES_TEST_MOD_FILES", 12_000);
+        let content = vec![b'v'; setting("PELIGAMES_TEST_MOD_BYTES", 5)];
+        let base = std::env::temp_dir().join(format!("peligames-voices-{}", uuid::Uuid::new_v4()));
+        let root = base.join("Skyrim Special Edition");
+        fs::create_dir_all(root.join("Data")).unwrap();
+        fs::write(root.join("SkyrimSE.exe"), b"MZ").unwrap();
+        fs::create_dir_all(base.join("prefix/pfx/drive_c/users/steamuser/AppData/Local")).unwrap();
+        fs::write(base.join("prefix/pfx/system.reg"), b"fixture").unwrap();
+        let settings = base.join("prefix/pfx/drive_c/users/steamuser/Documents/My Games/Skyrim Special Edition");
+        fs::create_dir_all(&settings).unwrap();
+        fs::write(settings.join("Skyrim.ini"), b"[General]\r\n").unwrap();
+        let id = uuid::Uuid::new_v4().to_string();
+        let mut game: NexusGame = serde_json::from_value(serde_json::json!({
+            "id": uuid::Uuid::new_v4().to_string(), "game": {"directory": root, "name": "Skyrim Special Edition", "path": root.join("SkyrimSE.exe")},
+            "platform": "proton", "deploy_method": "symlink", "compat_data": base.join("prefix"),
+            "mods": [{"id": id, "name": "Voices", "archive": "voices.zip", "size": 1, "installed": true, "enabled": true}]
+        })).unwrap();
+        let archives = directory(&game).unwrap().join("archives");
+        fs::create_dir_all(&archives).unwrap();
+        let mut writer = zip::ZipWriter::new(fs::File::create(archives.join("voices.zip")).unwrap());
+        for index in 0..count {
+            writer.start_file(format!("sound/voice/skyrim.esm/type{:03}/line_{index:06}.fuz", index % 150), zip::write::FileOptions::default()).unwrap();
+            writer.write_all(&content).unwrap();
+        }
+        writer.finish().unwrap();
+        game.mods[0].archive = archives.join("voices.zip").to_string_lossy().into_owned();
+
+        let mut start = std::time::Instant::now();
+        let mut step = |name: &str| { eprintln!("TIMING {name}: {:.1}s", start.elapsed().as_secs_f64()); start = std::time::Instant::now(); };
+        let planned = plan(&game, &id).unwrap();
+        assert!(planned.issues.is_empty() && planned.files.len() == count);
+        step("plano");
+        game.mods[0].installed_files = Some(planned.files);
+        game.profile = Some(build(&game).unwrap());
+        step("extração");
+        apply(&game).unwrap().commit();
+        step("aplicação");
+        let voice = root.join("Data/sound/voice/skyrim.esm/type007/line_000007.fuz");
+        assert_eq!(fs::metadata(&voice).unwrap().len(), content.len() as u64);
+        verify_targets(&game, &load_deployment(&game).unwrap()).unwrap();
+        step("conferência");
+        game.mods[0].enabled = false;
+        game.profile = Some(build(&game).unwrap());
+        apply(&game).unwrap().commit();
+        step("remoção");
+        assert!(!root.join("Data/sound/voice").exists());
+        fs::remove_dir_all(directory(&game).unwrap()).unwrap();
+        fs::remove_dir_all(base).unwrap();
     }
 }

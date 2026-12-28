@@ -1095,6 +1095,11 @@ impl Definition {
         Ok(Some(target))
     }
     pub(super) fn route_package(&self, source: &str, mod_id: &str, entries: &[String]) -> Result<Option<String>, String> {
+        self.route_file(source, mod_id, &Package::new(entries))
+    }
+    /// `route_package` for every file of one package: facts about the whole package are found once.
+    pub(super) fn route_file(&self, source: &str, mod_id: &str, package: &Package) -> Result<Option<String>, String> {
+        let entries = package.entries;
         if self.ignores(source) { return Ok(None); }
         // Extras shipped beside the real mod are skipped, as Vortex leaves them unused:
         // the Xbox build next to the Steam one, and the author's source code.
@@ -1107,9 +1112,7 @@ impl Definition {
             return Ok(Some(target));
         }
         // ENB/dinput packages: the files beside the marker go to the game folder.
-        for rule in &self.root_packages {
-            let bases: std::collections::BTreeSet<String> = entries.iter().filter(|entry| entry.rsplit('/').next().is_some_and(|name| name.eq_ignore_ascii_case(&rule.marker)))
-                .map(|entry| entry.rsplit_once('/').map(|(parent, _)| format!("{parent}/")).unwrap_or_default()).collect();
+        for (rule, bases) in self.root_packages.iter().zip(package.marker_folders(self)) {
             if bases.len() > 1 { return Err(format!("O pacote traz mais de um {}; escolha uma variante.", rule.marker)); }
             if let Some(base) = bases.first() {
                 let Some(rest) = source.strip_prefix(base.as_str()) else { return Ok(None); };
@@ -1139,7 +1142,7 @@ impl Definition {
         // An ASI plugin's settings (`Fix.ini` beside `Fix.asi`) follow the plugin.
         if let Some(stem) = source.strip_suffix(".ini").or_else(|| source.strip_suffix(".INI")) {
             if let Some(plugin) = entries.iter().find(|entry| entry.len() == stem.len() + 4 && entry.starts_with(stem) && entry.to_ascii_lowercase().ends_with(".asi")) {
-                if let Some(target) = self.route_package(plugin, mod_id, entries)? {
+                if let Some(target) = self.route_file(plugin, mod_id, package)? {
                     let target = format!("{}.ini", &target[..target.len() - 4]);
                     if !self.allowed(&target) { return Err(format!("Destino fora das regras do módulo: {target}")); }
                     return Ok(Some(target));
@@ -1166,15 +1169,15 @@ impl Definition {
             if let Some(target) = super::nexus_rdr2::target(source, entries) { return Ok(Some(target)); }
         }
         if self.unwrap_common_root {
-            for prefix in common_package_roots(entries)? {
-                if let Some(relative) = source.strip_prefix(&prefix) {
+            for prefix in package.common_roots()? {
+                if let Some(relative) = source.strip_prefix(prefix.as_str()) {
                     if let Some(target) = self.route(relative, mod_id)? { return Ok(Some(target)); }
                 }
             }
         }
         if self.bundle_plugin_resources {
             let mut roots = vec![String::new()];
-            roots.extend(common_package_roots(entries)?);
+            roots.extend_from_slice(package.common_roots()?);
             for root in roots {
                 let plugins: Vec<_> = entries.iter().filter_map(|entry| entry.strip_prefix(&root))
                     .filter(|entry| !entry.contains('/') && entry.to_ascii_lowercase().ends_with(".dll")).collect();
@@ -1221,6 +1224,26 @@ impl Definition {
 
 // A wrapper is removed as a package-wide decision, never separately per file.
 // Sibling variant folders therefore remain distinct and cannot be flattened together.
+/// The files of one package, with what the routing rules derive from all of them.
+pub(super) struct Package<'a> {
+    entries: &'a [String],
+    marker_folders: std::cell::OnceCell<Vec<std::collections::BTreeSet<String>>>,
+    common_roots: std::cell::OnceCell<Result<Vec<String>, String>>,
+}
+impl<'a> Package<'a> {
+    pub(super) fn new(entries: &'a [String]) -> Self {
+        Self { entries, marker_folders: Default::default(), common_roots: Default::default() }
+    }
+    /// Folders holding the marker of each `root_packages` rule, in the order of the rules.
+    fn marker_folders(&self, module: &Definition) -> &[std::collections::BTreeSet<String>] {
+        self.marker_folders.get_or_init(|| module.root_packages.iter().map(|rule| self.entries.iter()
+            .filter(|entry| entry.rsplit('/').next().is_some_and(|name| name.eq_ignore_ascii_case(&rule.marker)))
+            .map(|entry| entry.rsplit_once('/').map(|(parent, _)| format!("{parent}/")).unwrap_or_default()).collect()).collect())
+    }
+    fn common_roots(&self) -> Result<&[String], String> {
+        self.common_roots.get_or_init(|| common_package_roots(self.entries)).as_deref().map_err(Clone::clone)
+    }
+}
 fn common_package_roots(entries: &[String]) -> Result<Vec<String>, String> {
     let files: Vec<_> = entries.iter().filter(|entry| !entry.ends_with('/')).collect();
     if files.iter().any(|entry| !relative(entry)) { return Err("Caminho inseguro no pacote.".into()); }
