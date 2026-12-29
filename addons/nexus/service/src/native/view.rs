@@ -267,6 +267,6 @@ fn collect_downloads_and_refresh(
     let downloads = api::list_downloads().unwrap_or_default();
     let changing = account.pending
         || api::is_watch_running()
-        || downloads.iter().any(|download| downloads_tab::is_active_status(&download.status));
+        || downloads.iter().any(|download| crate::commands::nexus_downloads::is_active(&download.status));
     (downloads, changing.then_some(900))
 }

@@ -88,6 +88,7 @@ pub fn list_downloads() -> Result<Vec<super::super::nexus_downloads::Download>, 
 }
 
 pub fn claim_waiting_downloads(game_id: &str, domain: &str) {
+    super::super::nexus_downloads::restore_stopped(&tauri::app_handle(), game_id);
     super::super::nexus_downloads::claim_waiting_for_game(&tauri::app_handle(), game_id, domain);
 }
 

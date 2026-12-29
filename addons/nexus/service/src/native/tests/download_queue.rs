@@ -190,6 +190,37 @@ fn per_game_downloads_claim_waiting_and_hide_history() {
     assert!(!hist_json.contains("Mod 42"));
     assert!(!hist_json.contains("Mod 99"));
 
+    // What an earlier session left halfway comes back, and leaves the disk with its card.
+    let folder = crate::commands::nexus_downloads::leave_partial_for_test(&gid, "valheim", 55, 66);
+    let stopped = shown(&call_view(&mut svc, &host, &ctx), "downloads");
+    assert!(stopped.contains("Parado · 1,0 MB / 4,0 MB") && stopped.contains("Continuar"), "{stopped}");
+    assert!(stopped.contains("Isto apaga a parte que já foi baixada."));
+    let mut left = api::list_downloads().unwrap();
+    assert_eq!((left.len(), left[0].status.as_str(), left[0].received), (1, "paused", 1 << 20));
+    let left = left.remove(0);
+    // Asking for it again on the site goes on with the same card.
+    // The runtime that the program keeps may belong to a test that is over: this one has its own.
+    let runtime = svc.rt.handle().clone();
+    let entered = runtime.enter();
+    api::receive_nxm("nxm://valheim/mods/55/files/66?key=k3&expires=9999999999").unwrap();
+    let again = api::list_downloads().unwrap();
+    assert_eq!((again.len(), &again[0].id, again[0].received), (1, &left.id, 1 << 20));
+    // Stopping it keeps what has arrived, also for the next session.
+    api::cancel_download(&left.id).unwrap();
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    while api::list_downloads().unwrap()[0].status == "pausing" && std::time::Instant::now() < until {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    assert_eq!(api::list_downloads().unwrap()[0].status, "paused");
+    drop(entered);
+    crate::commands::nexus_downloads::clear_for_test();
+    assert!(folder.is_dir());
+    let _ = call_view(&mut svc, &host, &ctx);
+    let last = api::list_downloads().unwrap();
+    assert_eq!((last.len(), last[0].status.as_str()), (1, "paused"));
+    api::cancel_download(&last[0].id).unwrap();
+    assert!(!folder.exists());
+
     crate::commands::nexus_downloads::clear_for_test();
     #[allow(unused_unsafe)]
     unsafe {

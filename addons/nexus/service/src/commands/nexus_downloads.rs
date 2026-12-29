@@ -2,12 +2,15 @@ use crate::core::nxm;
 use serde::{Deserialize, Serialize};
 use std::{
     fs,
-    io::Write,
     sync::{
         atomic::{AtomicBool, Ordering},
         Arc, Mutex,
     },
     time::{Duration, Instant},
+};
+use super::{
+    nexus_fetch::{fetch, Event, Failure, Source, WAITS},
+    nexus_partial::{About, Partial},
 };
 use crate::tauri::{Emitter, Manager};
 #[derive(Clone, Serialize)]
@@ -181,16 +184,38 @@ fn game_host_target(g: &super::nexus_local::NexusGame) -> Option<(String, Option
     Some((dir.to_string(), host_id))
 }
 
+/// Still on its way, as opposed to finished or stopped.
+pub(crate) fn is_active(status: &str) -> bool {
+    matches!(
+        status,
+        "preparing" | "queued" | "authorizing" | "verifying" | "waiting" | "downloading" | "pausing" | "importing" | "installing"
+    )
+}
+
+/// Stopped before the end: it can go on, with what has arrived if there is something.
+fn is_stopped(info: &Download) -> bool {
+    matches!(info.status.as_str(), "paused" | "error") && info.file_id > 0 && info.mod_entry_id.is_none()
+}
+
+fn same_file(info: &Download, domain: &str, mod_id: u64, file_id: u64) -> bool {
+    info.domain == domain && info.mod_id == mod_id && info.file_id == file_id
+}
+
+fn downloads_folder(game_id: &str) -> Result<std::path::PathBuf, String> {
+    let game = super::nexus_local::diagnostic_game(game_id)?;
+    Ok(super::nexus_profile::directory(&game)?.join("downloads"))
+}
+
 #[derive(Default)]
 pub struct Downloads(Mutex<Vec<Job>>);
-fn cancelled(flag: &AtomicBool) -> Result<(), String> {
+pub(super) fn cancelled(flag: &AtomicBool) -> Result<(), String> {
     if flag.load(Ordering::Relaxed) {
         Err("Download cancelado.".into())
     } else {
         Ok(())
     }
 }
-async fn responsive<T>(
+pub(super) async fn responsive<T>(
     future: impl std::future::Future<Output = Result<T, String>>,
     cancel: &AtomicBool,
 ) -> Result<T, String> {
@@ -302,10 +327,8 @@ fn receive_inner(app: &crate::tauri::AppHandle, value: &str) -> Result<(), Strin
     let mut jobs = state.0.lock().map_err(|_| "Fila Nexus indisponível.")?;
     // Match only the exact file the user selected, preserving their chosen installation.
     if let Some(job) = jobs.iter_mut().find(|j| {
-        j.info.status == "authorizing"
-            && j.info.domain == request.domain
-            && j.info.mod_id == request.mod_id
-            && j.info.file_id == request.file_id
+        (j.info.status == "authorizing" || is_stopped(&j.info) && j.info.game_id.is_some())
+            && same_file(&j.info, &request.domain, request.mod_id, request.file_id)
     }) {
         let id = job.info.id.clone();
         let game_id = job
@@ -316,6 +339,7 @@ fn receive_inner(app: &crate::tauri::AppHandle, value: &str) -> Result<(), Strin
         let domain = request.domain.clone();
         job.request = Some(request);
         job.info.status = "waiting".into();
+        job.info.error = None;
         drop(jobs);
         let auth_nav = workspace
             .games
@@ -337,17 +361,7 @@ fn receive_inner(app: &crate::tauri::AppHandle, value: &str) -> Result<(), Strin
         j.info.domain == request.domain
             && j.info.mod_id == request.mod_id
             && j.info.file_id == request.file_id
-            && [
-                "preparing",
-                "queued",
-                "authorizing",
-                "verifying",
-                "waiting",
-                "downloading",
-                "importing",
-                "installing",
-            ]
-            .contains(&j.info.status.as_str())
+            && is_active(&j.info.status)
     }) {
         let owner = existing.info.game_id.clone().or(game_id);
         drop(jobs);
@@ -422,10 +436,12 @@ fn begin(app: crate::tauri::AppHandle, id: String, game_id: String) -> Result<()
     if !game_matches_domain(game, &job.info.domain) {
         return Err("O arquivo pertence a outro jogo Nexus.".into());
     }
+    // Kept, so that a download the person stopped goes on without another visit to the site.
     let request = job
         .request
-        .take()
+        .clone()
         .ok_or("Autorização de download indisponível.")?;
+    job.cancel = Arc::new(AtomicBool::new(false));
     job.info.game_id = Some(game_id.clone());
     job.info.status = "downloading".into();
     let cancel = job.cancel.clone();
@@ -436,35 +452,28 @@ fn begin(app: crate::tauri::AppHandle, id: String, game_id: String) -> Result<()
     advance_after_capture(&app);
     crate::tauri::async_runtime::spawn(async move {
         let result = transfer(&app, &id, &game_id, request, &cancel).await;
-        update(&app, &id, |info| match result {
-            Ok(()) => {
-                info.status = if info.auto_install {
-                    "installed"
-                } else {
-                    "imported"
-                }
-                .into()
+        if result.is_err() && !cancel.load(Ordering::Relaxed) {
+            // The next attempt asks for a new authorization.
+            if let Ok(mut jobs) = app.state::<Downloads>().0.lock() {
+                jobs.iter_mut().filter(|job| job.info.id == id).for_each(|job| job.request = None);
             }
-            Err(error) => {
-                info.status = if cancel.load(Ordering::Relaxed) {
-                    "cancelled"
-                } else {
-                    "error"
+        }
+        update(&app, &id, |info| {
+            info.speed = None;
+            match result {
+                Ok(()) => info.status = if info.auto_install { "installed" } else { "imported" }.into(),
+                Err(_) if cancel.load(Ordering::Relaxed) => {
+                    info.status = if info.received > 0 { "paused" } else { "cancelled" }.into();
                 }
-                .into();
-                info.error = Some(error);
+                Err(error) => {
+                    info.status = "error".into();
+                    info.error = Some(error);
+                }
             }
         });
         let _ = app.emit("nexus-download-updated", ());
     });
     Ok(())
-}
-// A private temporary directory is deleted on every error, cancellation and success.
-struct Temporary(std::path::PathBuf);
-impl Drop for Temporary {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.0);
-    }
 }
 async fn transfer(
     app: &crate::tauri::AppHandle,
@@ -513,21 +522,7 @@ async fn transfer(
     let expected_size = file["size_in_bytes"].as_u64().filter(|size| *size > 0);
     cancelled(cancel)?;
     request.check_expiry()?;
-    let links = responsive(
-        super::nexus_account::metadata(&request.download_endpoint()),
-        cancel,
-    )
-    .await?;
-    let url = links
-        .as_array()
-        .and_then(|items| {
-            items
-                .iter()
-                .filter_map(|i| i["URI"].as_str())
-                .filter_map(|s| reqwest::Url::parse(s).ok())
-                .find(nxm::trusted_download)
-        })
-        .ok_or("O Nexus não forneceu um endereço HTTPS de download compatível.")?;
+    let url = file_address(&request, cancel).await?;
     // This client has no API-key headers. Redirects remain on Nexus HTTPS hosts.
     let client = reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(30))
@@ -542,90 +537,31 @@ async fn transfer(
         }))
         .build()
         .map_err(|_| "Falha ao iniciar download.")?;
-    let mut response = responsive(
-        async {
-            client
-                .get(url)
-                .send()
-                .await
-                .map_err(|_| "Falha ao conectar ao servidor de download Nexus.".to_string())
-        },
-        cancel,
-    )
-    .await?;
-    if response.status().as_u16() != 200 {
-        return Err("Download recusado pelo servidor. Gere um novo link pelo site.".into());
-    }
-    if response
-        .headers()
-        .get(reqwest::header::CONTENT_TYPE)
-        .and_then(|h| h.to_str().ok())
-        .is_some_and(|t| t.contains("text/html") || t.contains("application/json"))
-    {
-        return Err("O servidor retornou uma página em vez do arquivo.".into());
-    }
-    let total = response.content_length().or(expected_size);
-    let game = super::nexus_local::diagnostic_game(game_id)?;
-    let directory = super::nexus_profile::directory(&game)?.join("downloads").join(id);
-    fs::create_dir_all(directory.parent().ok_or("Pasta de download inválida.")?)
-        .map_err(|_| "Não foi possível criar a pasta de download.")?;
+    let mut auto_install = false;
+    update(app, id, |info| auto_install = info.auto_install);
+    let partial = Partial::prepare(&downloads_folder(game_id)?, About {
+        domain: request.domain.clone(),
+        mod_id: request.mod_id,
+        file_id: request.file_id,
+        name: filename.into(),
+        total: expected_size,
+        auto_install,
+    })?;
+    let mut output = partial.open()?;
+    let kept = partial.received();
+    let path = partial.path();
     // The import copies the package into the mod library before this download is removed.
-    super::nexus_space::ensure(&directory, total.unwrap_or(0).saturating_mul(2))?;
-    fs::create_dir(&directory).map_err(|_| "Não foi possível criar o download temporário.")?;
-    let temporary = Temporary(directory);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(&temporary.0, fs::Permissions::from_mode(0o700))
-            .map_err(|_| "Falha ao proteger o download.")?;
-    }
-    let path = temporary.0.join(filename);
-    let mut output = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&path)
-        .map_err(|_| "Não foi possível salvar o download.")?;
+    super::nexus_space::ensure(&path, expected_size.unwrap_or(0).saturating_mul(2).saturating_sub(kept))?;
     update(app, id, |info| {
         info.name = filename.into();
-        info.total = total;
+        info.total = expected_size;
+        info.received = kept;
     });
-    let mut received = 0u64;
-    let mut reported = Instant::now();
-    let mut meter = super::nexus_speed::Meter::default();
-    meter.record(0, reported);
-    while let Some(chunk) = responsive(
-        async {
-            response
-                .chunk()
-                .await
-                .map_err(|_| "Download interrompido. Tente novamente pelo site.".to_string())
-        },
-        cancel,
-    )
-    .await?
-    {
-        cancelled(cancel)?;
-        received += chunk.len() as u64;
-        output
-            .write_all(&chunk)
-            .map_err(|_| "Não foi possível salvar o arquivo. Verifique o espaço disponível.")?;
-        if reported.elapsed() > Duration::from_millis(200) {
-            reported = Instant::now();
-            let speed = meter.record(received, reported);
-            update(app, id, |info| (info.received, info.speed) = (received, speed));
-        }
-    }
-    if received == 0
-        || total.is_some_and(|n| n != received)
-        || expected_size.is_some_and(|n| n != received)
-    {
-        return Err("Download incompleto.".into());
-    }
+    let received = receive_file(app, id, &client, url, &request, &mut output, cancel).await?;
     output
         .sync_all()
         .map_err(|_| "Não foi possível concluir o arquivo.")?;
     drop(output);
-    cancelled(cancel)?;
     {
         let state = app.state::<Downloads>();
         let mut jobs = state.0.lock().map_err(|_| "Fila Nexus indisponível.")?;
@@ -635,7 +571,16 @@ async fn transfer(
             .find(|j| j.info.id == id)
             .ok_or("Download não encontrado.")?;
         job.info.received = received;
+        job.info.speed = None;
         job.info.status = "importing".into();
+    }
+    // Parts of different moments, and maybe servers: the whole is checked. When the site cannot
+    // answer, the package still has its own checks.
+    let matches = super::nexus_download_watch::matches_md5(&path, &request.domain, request.mod_id, request.file_id);
+    if kept > 0 && matches!(matches.await, Ok(false)) {
+        discard_partial(game_id, &request.domain, request.mod_id, request.file_id);
+        update(app, id, |info| info.received = 0);
+        return Err("O arquivo recebido não corresponde ao do Nexus. Baixe de novo.".into());
     }
     let source = super::nexus_local::NexusSource {
         name: mod_info["name"].as_str().unwrap_or_default().into(),
@@ -648,6 +593,94 @@ async fn transfer(
     finish_import(app, id, game_id, &path, source).await?;
     Ok(())
 }
+/// The address that the site gives for an authorized file.
+async fn file_address(request: &nxm::Request, cancel: &AtomicBool) -> Result<reqwest::Url, String> {
+    let links = responsive(super::nexus_account::metadata(&request.download_endpoint()), cancel).await?;
+    let addresses = links.as_array().into_iter().flatten().filter_map(|item| item["URI"].as_str());
+    addresses
+        .filter_map(|address| reqwest::Url::parse(address).ok())
+        .find(nxm::trusted_download)
+        .ok_or_else(|| "O Nexus não forneceu um endereço HTTPS de download compatível.".into())
+}
+
+/// The addresses of the servers expire before the authorization of a long download: each one that
+/// brought something is followed by another.
+async fn receive_file(
+    app: &crate::tauri::AppHandle,
+    id: &str,
+    client: &reqwest::Client,
+    mut url: reqwest::Url,
+    request: &nxm::Request,
+    output: &mut fs::File,
+    cancel: &AtomicBool,
+) -> Result<u64, String> {
+    let length = |output: &fs::File| output.metadata().map_or(0, |data| data.len());
+    let mut total = None;
+    update(app, id, |info| total = info.total);
+    let mut renewed = None;
+    loop {
+        let mut meter = super::nexus_speed::Meter::default();
+        let mut reported = Instant::now();
+        meter.record(length(output), reported);
+        let source = Source { client, url: url.clone(), total };
+        let result = fetch(source, output, &WAITS, cancel, |event| match event {
+            Event::Received(received) if reported.elapsed() > Duration::from_millis(200) => {
+                reported = Instant::now();
+                let speed = meter.record(received, reported);
+                update(app, id, |info| (info.received, info.speed) = (received, speed));
+            }
+            Event::Received(_) => {}
+            Event::Reconnecting => {
+                meter = Default::default();
+                update(app, id, |info| info.speed = None);
+            }
+        })
+        .await;
+        let received = length(output);
+        update(app, id, |info| info.received = received);
+        match result {
+            Ok(received) => return Ok(received),
+            Err(Failure::Other(error)) => return Err(error),
+            Err(Failure::Refused) if renewed != Some(received) && request.check_expiry().is_ok() => {
+                renewed = Some(received);
+                url = file_address(request, cancel).await?;
+            }
+            Err(Failure::Refused) => return Err("O link deste download venceu. Autorize o arquivo de novo.".into()),
+        }
+    }
+}
+
+fn discard_partial(game_id: &str, domain: &str, mod_id: u64, file_id: u64) {
+    if let Ok(downloads) = downloads_folder(game_id) {
+        Partial::discard(&downloads, domain, mod_id, file_id);
+    }
+}
+
+/// Puts back in the queue what an earlier session of the program left halfway.
+pub fn restore_stopped(app: &crate::tauri::AppHandle, game_id: &str) {
+    let partials = downloads_folder(game_id).map(|folder| Partial::list(&folder)).unwrap_or_default();
+    let state = app.state::<Downloads>();
+    let Ok(mut jobs) = state.0.lock() else { return };
+    for partial in partials {
+        let (received, about) = (partial.received(), partial.about);
+        if jobs.iter().any(|job| same_file(&job.info, &about.domain, about.mod_id, about.file_id)) { continue; }
+        jobs.push(Job {
+            info: Download {
+                id: uuid::Uuid::new_v4().to_string(),
+                domain: about.domain, mod_id: about.mod_id, file_id: about.file_id,
+                game_id: Some(game_id.into()),
+                name: about.name,
+                status: "paused".into(), received, speed: None, total: about.total, error: None, requirements: None,
+                auto_install: about.auto_install, mod_entry_id: None, collection: None,
+            },
+            request: None,
+            cancel: Arc::new(AtomicBool::new(false)),
+            batch: None,
+            collection: None,
+        });
+    }
+}
+
 pub async fn request_nexus_dependency(
     app: crate::tauri::AppHandle,
     game_id: String,
@@ -713,20 +746,11 @@ async fn prepare_download(
             j.info.domain == game_domain
                 && j.info.mod_id == mod_id
                 && j.info.file_id == file_id
-                && [
-                    "preparing",
-                    "queued",
-                    "authorizing",
-                    "verifying",
-                    "waiting",
-                    "downloading",
-                    "importing",
-                    "installing",
-                ]
-                .contains(&j.info.status.as_str())
+                && is_active(&j.info.status)
         }) {
             return Err("Esta dependência já está na fila de instalação.".into());
         }
+        jobs.retain(|j| !(is_stopped(&j.info) && same_file(&j.info, &game_domain, mod_id, file_id)));
         if jobs.len() >= 32 {
             prune_jobs(&mut jobs);
         }
@@ -798,6 +822,11 @@ async fn finish_import(app: &crate::tauri::AppHandle, id: &str, game_id: &str, p
         .ok_or("Mod importado não encontrado.")?
         .id
         .clone();
+    let mut file = None;
+    update(app, id, |info| file = Some((info.domain.clone(), info.mod_id, info.file_id)));
+    if let Some((domain, mod_id, file_id)) = file {
+        discard_partial(game_id, &domain, mod_id, file_id);
+    }
     let mut auto_install = false;
     update(app, id, |info| {
         info.mod_entry_id = Some(mod_id.clone());
@@ -884,7 +913,7 @@ pub(super) async fn queue_collection(app: &crate::tauri::AppHandle, game_id: &st
         if jobs.len() + items.len() > 5000 { return Err("Fila Nexus cheia.".into()); }
         for (item, link) in items {
             let active = jobs.iter().any(|j| j.info.domain == domain && j.info.mod_id == item.mod_id && j.info.file_id == item.file_id
-                && ["preparing", "queued", "authorizing", "verifying", "waiting", "downloading", "importing", "installing"].contains(&j.info.status.as_str()));
+                && is_active(&j.info.status));
             if active || (!item.file_name.is_empty() && !super::nexus_archive::supported_filename(&item.file_name)) { continue; }
             jobs.push(Job {
                 info: Download {
@@ -1060,17 +1089,8 @@ fn prune_jobs(jobs: &mut Vec<Job>) {
         .filter_map(|j| j.batch.clone())
         .collect();
     jobs.retain(|j| {
-        [
-            "preparing",
-            "queued",
-            "authorizing",
-            "verifying",
-            "waiting",
-            "downloading",
-            "importing",
-            "installing",
-        ]
-        .contains(&j.info.status.as_str())
+        is_active(&j.info.status)
+            || j.info.status == "paused"
             || j.info.status == "error"
                 && j.batch
                     .as_ref()
@@ -1172,26 +1192,52 @@ pub fn start_nexus_download(
     begin(app, download_id, game_id)
 }
 
+/// Opens the page of a file that waits for its authorization, or makes a stopped one go on:
+/// only a free account with an expired link has to visit the site again.
 pub async fn retry_nexus_download(app: crate::tauri::AppHandle, download_id: String) -> Result<(), String> {
-    let url = {
+    let find = |jobs: &[Job]| jobs.iter().position(|j| j.info.id == download_id).ok_or("Download não encontrado.");
+    let (info, authorized) = {
         let state = app.state::<Downloads>();
-        let mut jobs = state.0.lock().map_err(|_| "Fila Nexus indisponível.")?;
-        if jobs.iter().any(|j| j.info.id != download_id && blocks_next_browser(&j.info)) {
-            return Err("Confirme ou cancele o arquivo atual antes de abrir outro.".into());
-        }
-        let job = jobs.iter_mut().find(|j| j.info.id == download_id).ok_or("Download não encontrado.")?;
-        if !matches!(job.info.status.as_str(), "authorizing" | "error")
-            || job.cancel.load(Ordering::Relaxed) || job.info.received > 0
-            || job.info.mod_entry_id.is_some() || job.info.file_id == 0
-        {
+        let jobs = state.0.lock().map_err(|_| "Fila Nexus indisponível.")?;
+        let job = &jobs[find(&jobs)?];
+        if job.info.status != "authorizing" && !is_stopped(&job.info) {
             return Err("Este download não está aguardando autorização.".into());
         }
-        job.info.status = "authorizing".into();
-        job.info.error = None;
-        file_url(&job.info)
+        (job.info.clone(), job.request.clone().filter(|request| request.check_expiry().is_ok()))
     };
-    let _ = register_for_external_browser().await;
-    let result = open_authorizing(&app, &download_id, &url);
+    let request = match authorized {
+        Some(request) => Some(request),
+        None if is_stopped(&info) => {
+            let account = super::nexus_account::load_nexus_account().await?.ok_or("Conecte sua conta Nexus.")?;
+            let address = format!("nxm://{}/mods/{}/files/{}", info.domain, info.mod_id, info.file_id);
+            account.is_premium.then(|| nxm::parse(&address)).transpose()?
+        }
+        None => None,
+    };
+    let game_id = info.game_id.clone().filter(|_| request.is_some());
+    {
+        let state = app.state::<Downloads>();
+        let mut jobs = state.0.lock().map_err(|_| "Fila Nexus indisponível.")?;
+        if game_id.is_none() && jobs.iter().any(|j| j.info.id != download_id && blocks_next_browser(&j.info)) {
+            return Err("Confirme ou cancele o arquivo atual antes de abrir outro.".into());
+        }
+        let index = find(&jobs)?;
+        let job = &mut jobs[index];
+        if job.info.status != info.status { return Ok(()); }
+        job.info.status = if game_id.is_some() { "waiting" } else { "authorizing" }.into();
+        job.info.error = None;
+        job.request = request;
+        job.cancel = Arc::new(AtomicBool::new(false));
+    }
+    let result = match game_id {
+        Some(game_id) => begin(app.clone(), download_id.clone(), game_id).inspect_err(|error| {
+            fail(&app, &download_id, error.clone());
+        }),
+        None => {
+            let _ = register_for_external_browser().await;
+            open_authorizing(&app, &download_id, &file_url(&info))
+        }
+    };
     let _ = app.emit("nexus-download-updated", ());
     result
 }
@@ -1237,10 +1283,23 @@ pub fn cancel_nexus_download(
 ) -> Result<(), String> {
     let mut jobs = state.0.lock().map_err(|_| "Fila Nexus indisponível.")?;
     let job = jobs.iter_mut().find(|job| job.info.id == download_id).ok_or("Download não encontrado.")?;
-    if !matches!(job.info.status.as_str(), "queued" | "authorizing" | "waiting" | "downloading" | "error") { return Ok(()); }
+    let status = job.info.status.as_str();
+    if !matches!(status, "queued" | "authorizing" | "waiting" | "downloading" | "paused" | "error") { return Ok(()); }
     job.cancel.store(true, Ordering::Relaxed);
+    if job.info.received > 0 && !is_stopped(&job.info) && status != "error" {
+        // What has arrived stays until the person takes the download off the list.
+        job.info.status = if status == "downloading" { "pausing" } else { "paused" }.into();
+        job.info.speed = None;
+        drop(jobs);
+        advance_after_capture(&app);
+        let _ = app.emit("nexus-download-updated", ());
+        return Ok(());
+    }
     job.request = None;
     job.info.status = "cancelled".into();
+    if let Some(game_id) = job.info.game_id.as_deref().filter(|_| job.info.mod_entry_id.is_none()) {
+        discard_partial(game_id, &job.info.domain, job.info.mod_id, job.info.file_id);
+    }
     let diagnostic = job.info.clone();
     drop(jobs);
     record_download(&diagnostic);
@@ -1303,6 +1362,16 @@ pub async fn register_nexus_handler() -> Result<(), String> {
         let _ = std::process::Command::new("update-desktop-database").env_remove("LD_LIBRARY_PATH").env_remove("LD_PRELOAD").arg(&directory).output();
         Ok(())
     }).await.map_err(|_| "Falha ao registrar links Nexus.")?
+}
+
+/// A download that an earlier session of the program left halfway. Gives its folder.
+#[cfg(test)]
+pub(crate) fn leave_partial_for_test(game_id: &str, domain: &str, mod_id: u64, file_id: u64) -> std::path::PathBuf {
+    use std::io::Write;
+    let about = About { domain: domain.into(), mod_id, file_id, name: "sound.zip".into(), total: Some(4 << 20), auto_install: false };
+    let partial = Partial::prepare(&downloads_folder(game_id).unwrap(), about).unwrap();
+    partial.open().unwrap().write_all(&vec![0; 1 << 20]).unwrap();
+    partial.path().parent().unwrap().into()
 }
 
 #[cfg(test)]

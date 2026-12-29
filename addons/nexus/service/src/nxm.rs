@@ -1,4 +1,5 @@
 //! NXM tokens stay in memory; only public identifiers are exposed to the UI.
+#[derive(Clone)]
 pub struct Request {
     pub domain: String,
     pub mod_id: u64,

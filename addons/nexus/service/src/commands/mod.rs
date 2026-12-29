@@ -42,6 +42,8 @@ pub mod nexus_scan;
 pub mod nexus_smapi;
 mod nexus_space;
 mod nexus_speed;
+mod nexus_fetch;
+mod nexus_partial;
 pub mod nexus_storage;
 pub mod nexus_targets;
 pub mod nexus_unity;

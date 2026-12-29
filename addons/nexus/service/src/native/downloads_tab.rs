@@ -7,7 +7,7 @@ use super::{
 };
 use crate::commands::{
     api::{self, GameView},
-    nexus_downloads::Download,
+    nexus_downloads::{is_active, Download},
 };
 pub(super) use actions::handle_action;
 use peligames_addon_kit::native_ui::{Category, Choice, Control, Section, StatusTone, Subpage as UiSubpage};
@@ -30,25 +30,13 @@ pub(super) fn filter_game_downloads<'a>(downloads: &'a [Download], game: &GameVi
         .collect()
 }
 
-pub(super) fn is_active_status(status: &str) -> bool {
-    matches!(
-        status,
-        "preparing"
-            | "queued"
-            | "downloading"
-            | "importing"
-            | "installing"
-            | "authorizing"
-            | "verifying"
-            | "waiting"
-    )
-}
-
 fn status_label(t: &UiText, status: &str) -> &'static str {
     match status {
         "preparing" => t.pick("Preparando", "Preparing"),
         "queued" => t.pick("Na fila", "Queued"),
         "downloading" => t.pick("Baixando", "Downloading"),
+        "pausing" => t.pick("Parando", "Stopping"),
+        "paused" => t.pick("Parado", "Stopped"),
         "authorizing" => t.pick("Aguardando navegador", "Waiting for browser"),
         "waiting" => t.pick("Aguardando arquivo", "Waiting for file"),
         "verifying" => t.pick("Verificando arquivo", "Verifying archive"),
@@ -85,7 +73,7 @@ fn bounded_action_id(prefix: &str, sid: &str, msid: Option<&str>) -> String {
 
 pub(super) fn category(t: &UiText, game: &GameView, downloads: &[Download]) -> Category {
     let downloads = filter_game_downloads(downloads, game);
-    let active = downloads.iter().filter(|download| is_active_status(&download.status)).count();
+    let active = downloads.iter().filter(|download| is_active(&download.status)).count();
     let mut queue: Vec<Control> = downloads.iter().take(SHOWN).map(|download| card(t, game, download)).collect();
     if queue.is_empty() {
         queue.push(Control::Callout {
@@ -153,6 +141,10 @@ fn card(t: &UiText, game: &GameView, download: &Download) -> Control {
         _ => ("download", StatusTone::Accent),
     };
     let name = truncate_chars(&download.name, 160);
+    let mut subtitle = status_label(t, status).to_string();
+    if is_kept(download) {
+        subtitle = format!("{subtitle} · {}", amount(t, download));
+    }
     let mut body = Vec::new();
     if is_working(&download.status) {
         body.push(progress(t, download));
@@ -167,7 +159,7 @@ fn card(t: &UiText, game: &GameView, download: &Download) -> Control {
             Some(collection) => format!("{name} · {}", truncate_chars(collection, 60)),
             None => name,
         },
-        subtitle: status_label(t, status).into(),
+        subtitle,
         body,
         actions: card_actions(t, game, download),
     }
@@ -175,7 +167,26 @@ fn card(t: &UiText, game: &GameView, download: &Download) -> Control {
 
 /// Something is happening now, as opposed to waiting for its turn or for the person.
 fn is_working(status: &str) -> bool {
-    matches!(status, "preparing" | "downloading" | "verifying" | "importing" | "installing")
+    matches!(status, "preparing" | "downloading" | "pausing" | "verifying" | "importing" | "installing")
+}
+
+/// Stopped with part of the file on the disk.
+fn is_kept(download: &Download) -> bool {
+    matches!(download.status.as_str(), "paused" | "error" | "authorizing")
+        && download.received > 0
+        && download.mod_entry_id.is_none()
+}
+
+fn localized_size(t: &UiText, bytes: u64) -> String {
+    format_bytes(bytes).replace('.', t.pick(",", "."))
+}
+
+fn amount(t: &UiText, download: &Download) -> String {
+    let received = localized_size(t, download.received);
+    match download.total {
+        Some(total) => format!("{received} / {}", localized_size(t, total)),
+        None => received,
+    }
 }
 
 /// How much has arrived, and the percentage with the speed. Only a download has them.
@@ -183,13 +194,11 @@ fn progress(t: &UiText, download: &Download) -> Control {
     if download.status != "downloading" {
         return Control::Progress { label: String::new(), detail: String::new(), current: 0, total: 0 };
     }
-    let size = |bytes| format_bytes(bytes).replace('.', t.pick(",", "."));
     let (current, total) = (download.received, download.total.unwrap_or_default());
-    let label = if total > 0 { format!("{} / {}", size(current), size(total)) } else { size(current) };
     let percent = (total > 0).then(|| format!("{}%", current.min(total) * 100 / total));
-    let speed = download.speed.map(|speed| format!("{}/s", size(speed)));
+    let speed = download.speed.map(|speed| format!("{}/s", localized_size(t, speed)));
     let detail = percent.into_iter().chain(speed).collect::<Vec<_>>().join(" · ");
-    Control::Progress { label, detail, current, total }
+    Control::Progress { label: amount(t, download), detail, current, total }
 }
 
 fn card_actions(t: &UiText, game: &GameView, download: &Download) -> Vec<Control> {
@@ -203,6 +212,10 @@ fn card_actions(t: &UiText, game: &GameView, download: &Download) -> Vec<Control
     }
     let never_started =
         status == "error" && download.file_id > 0 && download.received == 0 && download.mod_entry_id.is_none();
+    let kept = is_kept(download);
+    if kept && status != "authorizing" {
+        actions.push(button(&id("resume", None), t.pick("Continuar", "Resume"), true));
+    }
     if status == "authorizing" || never_started {
         actions.push(button(&id("open_browser", None), t.pick("Abrir no navegador", "Open in browser"), true));
     }
@@ -231,14 +244,16 @@ fn card_actions(t: &UiText, game: &GameView, download: &Download) -> Vec<Control
         }
         actions.push(button(&id("view_mod", Some(&target)), t.pick("Ver mod", "View mod"), true));
     }
-    if matches!(status, "queued" | "authorizing" | "waiting" | "downloading" | "error") {
-        let failed = status == "error";
+    if matches!(status, "queued" | "authorizing" | "waiting" | "downloading" | "paused" | "error") {
+        let stopped = matches!(status, "paused" | "error");
         actions.push(Control::Button {
             id: id("cancel", None),
-            label: if failed { t.pick("Tirar da lista", "Remove from list") } else { t.pick("Cancelar", "Cancel") }.into(),
+            label: if stopped { t.pick("Tirar da lista", "Remove from list") } else { t.pick("Cancelar", "Cancel") }.into(),
             enabled: true,
-            danger: !failed,
-            confirmation: None,
+            danger: !stopped,
+            confirmation: (stopped && kept).then(|| {
+                t.pick("Isto apaga a parte que já foi baixada.", "This deletes the part already downloaded.").into()
+            }),
         });
     }
     actions

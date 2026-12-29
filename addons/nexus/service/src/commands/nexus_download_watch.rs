@@ -101,13 +101,17 @@ pub(super) fn ensure(app: &crate::tauri::AppHandle) {
     });
 }
 
-/// Confirms by content that `path` is the Nexus file `(mod_id, file_id)`.
-pub(super) async fn confirm_md5(path: &Path, domain: &str, mod_id: u64, file_id: u64) -> Result<(), String> {
+/// Whether the content of `path` is the Nexus file `(mod_id, file_id)`.
+pub(super) async fn matches_md5(path: &Path, domain: &str, mod_id: u64, file_id: u64) -> Result<bool, String> {
     let owned = path.to_path_buf();
     let hash = crate::tauri::async_runtime::spawn_blocking(move || super::nexus_local::archive_md5(&owned)).await.map_err(|e| e.to_string())??;
     let result = super::nexus_account::metadata(&format!("games/{domain}/mods/md5_search/{hash}.json")).await
         .map_err(|_| "Não foi possível confirmar o arquivo baixado no Nexus.".to_string())?;
-    if super::nexus_local::md5_lists_file(&result, domain, mod_id, file_id) { Ok(()) }
+    Ok(super::nexus_local::md5_lists_file(&result, domain, mod_id, file_id))
+}
+
+pub(super) async fn confirm_md5(path: &Path, domain: &str, mod_id: u64, file_id: u64) -> Result<(), String> {
+    if matches_md5(path, domain, mod_id, file_id).await? { Ok(()) }
     else { Err("O arquivo da pasta Downloads tem o nome esperado, mas o conteúdo não corresponde ao arquivo do Nexus. Nada foi importado.".into()) }
 }
 

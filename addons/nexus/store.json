@@ -40,13 +40,15 @@
           "Mods maiores que 2 GB podem ser baixados e instalados; o limite agora é o espaço livre no disco.",
           "Downloads longos não são mais interrompidos depois de 15 minutos.",
           "Pacotes com dezenas de milhares de arquivos, como dublagens, instalam bem mais rápido.",
-          "A fila de downloads mostra a porcentagem e a velocidade."
+          "A fila de downloads mostra a porcentagem e a velocidade.",
+          "Downloads que param no meio continuam de onde estavam, mesmo depois de fechar o programa."
         ],
         "en": [
           "Mods larger than 2 GB can be downloaded and installed; the limit is now the free disk space.",
           "Long downloads are no longer stopped after 15 minutes.",
           "Packages with tens of thousands of files, such as voice packs, install much faster.",
-          "The download queue shows the percentage and the speed."
+          "The download queue shows the percentage and the speed.",
+          "Downloads that stop halfway go on from where they were, even after closing the program."
         ]
       }
     },

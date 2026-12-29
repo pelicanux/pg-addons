@@ -60,7 +60,7 @@ pub(in crate::native) fn handle_action(
         }
         return Ok(Some(json!({ "ok": true })));
     }
-    if let Some(sid) = id.strip_prefix("dl.open_browser.") {
+    if let Some(sid) = id.strip_prefix("dl.open_browser.").or_else(|| id.strip_prefix("dl.resume.")) {
         let did = resolve_live_download_id(sid);
         svc.rt
             .block_on(api::retry_download(&did))
