@@ -3,7 +3,7 @@ use crate::commands::api::{self, GameView};
 use crate::native::{controls::button, install_sequence, rpc_err, safe_id, state::Subpage, Service, UiText};
 use peligames_addon_kit::native_ui::{Control, Section, StatusTone};
 use serde_json::{json, Value};
-use std::path::Path;
+use std::{future::Future, path::Path};
 
 const SHOW_ALL: &str = "checks.show_all";
 
@@ -283,11 +283,11 @@ pub(crate) fn handle_action(
         return Ok(Some(json!({ "ok": true })));
     }
     if id == "checks.dl_default" {
-        return install_sequence::bring_and_start(svc, game_id, t, api::download_loader(game_id, None));
+        return install_sequence::bring_and_start(svc, game_id, t, download_loader(game_id, None));
     }
     if let Some(sid) = id.strip_prefix("checks.dl_loader.") {
         let name = find_check_path(svc, game_id, sid);
-        return install_sequence::bring_and_start(svc, game_id, t, api::download_loader(game_id, name));
+        return install_sequence::bring_and_start(svc, game_id, t, download_loader(game_id, name));
     }
     if let Some(rest) = id.strip_prefix("checks.aside.") {
         if let Some((flag, sid)) = rest.split_once('.') {
@@ -377,4 +377,9 @@ fn find_check_path(svc: &Service, game_id: &str, sid: &str) -> Option<String> {
             .filter(|p| safe_id(p) == sid)
             .map(str::to_string)
     })
+}
+
+fn download_loader(game_id: &str, name: Option<String>) -> impl Future<Output = Result<(), String>> + Send + 'static {
+    let game_id = game_id.to_owned();
+    async move { api::download_loader(&game_id, name).await }
 }

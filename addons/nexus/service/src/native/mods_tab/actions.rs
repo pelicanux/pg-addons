@@ -49,7 +49,10 @@ pub(in crate::native) fn handle_action(
         return Ok(Some(json!({ "ok": true })));
     }
     if id == "mods.import" {
-        return install_sequence::bring_and_start(svc, game_id, t, api::import_archive(game_id, val));
+        return install_sequence::bring_and_start(svc, game_id, t, {
+            let (game_id, file) = (game_id.to_owned(), val.to_owned());
+            async move { api::import_archive(&game_id, &file).await }
+        });
     }
     if id == "mods.batch.toggle" {
         svc.state.selecting_mods = !svc.state.selecting_mods;
@@ -70,18 +73,20 @@ pub(in crate::native) fn handle_action(
     }
     if matches!(id, "mods.batch.enable" | "mods.batch.disable" | "mods.batch.remove") {
         let targets: Vec<String> = svc.state.selected_mods.iter().cloned().collect();
-        for mid in targets {
-            if id == "mods.batch.remove" {
-                svc.rt.block_on(api::remove_mod(game_id, &mid)).map_err(|e| rpc_err(&e))?;
-            } else {
-                svc.rt
-                    .block_on(api::set_mod_enabled(game_id, &mid, id == "mods.batch.enable"))
-                    .map_err(|e| rpc_err(&e))?;
+        let (game_id, remove, enable) = (game_id.to_owned(), id == "mods.batch.remove", id == "mods.batch.enable");
+        let started = deployment_job::start(svc, false, async move {
+            for mid in targets {
+                if remove {
+                    api::remove_mod(&game_id, &mid).await?;
+                } else {
+                    api::set_mod_enabled(&game_id, &mid, enable).await?;
+                }
             }
-        }
+            Ok(())
+        })?;
         svc.state.selected_mods.clear();
         svc.state.selecting_mods = false;
-        return Ok(Some(json!({ "ok": true })));
+        return Ok(started);
     }
     if let Some(sid) = id.strip_prefix("mods.pick.") {
         if let Some(g) = svc.rt.block_on(api::get_game(game_id)).map_err(|e| rpc_err(&e))? {
@@ -115,7 +120,8 @@ pub(in crate::native) fn handle_action(
     }
     if let Some(sid) = id.strip_prefix("mods.enable_req.") {
         if let Some(mid) = resolve_mod_id(svc, game_id, sid) {
-            svc.rt.block_on(api::set_mod_enabled(game_id, &mid, true)).map_err(|e| rpc_err(&e))?;
+            let game_id = game_id.to_owned();
+            return deployment_job::start(svc, false, async move { api::set_mod_enabled(&game_id, &mid, true).await });
         }
         return Ok(Some(json!({ "ok": true })));
     }
@@ -139,10 +145,11 @@ pub(in crate::native) fn handle_action(
     }
     if let Some(sid) = id.strip_prefix("mods.remove.") {
         if let Some(mid) = resolve_mod_id(svc, game_id, sid) {
-            svc.rt.block_on(api::remove_mod(game_id, &mid)).map_err(|e| rpc_err(&e))?;
             if matches!(&svc.state.subpage, Some(Subpage::ModInspector { mod_id }) if mod_id == &mid) {
                 svc.state.subpage = None;
             }
+            let game_id = game_id.to_owned();
+            return deployment_job::start(svc, false, async move { api::remove_mod(&game_id, &mid).await });
         }
         return Ok(Some(json!({ "ok": true })));
     }

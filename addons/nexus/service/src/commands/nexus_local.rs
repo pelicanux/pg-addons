@@ -1159,19 +1159,13 @@ pub(super) async fn import_archive(game_id: String, source: String, nexus_source
     if let Some(game)=&game {super::nexus_reports::outcome(game,"importar",&result);}
     result
 }
+/// Puts a package in the library. The storage stays free while the file is copied.
 async fn import_archive_inner(
     game_id: String,
     source: String,
     nexus_source: Option<NexusSource>,
 ) -> Result<Workspace, String> {
     crate::tauri::async_runtime::spawn_blocking(move || {
-        let _lock = STORAGE.lock().map_err(|e| e.to_string())?;
-        let mut data = load()?;
-        let game = data
-            .games
-            .iter_mut()
-            .find(|g| g.id == game_id)
-            .ok_or("Jogo não encontrado.")?;
         let path = Path::new(&source);
         let extension = path
             .extension()
@@ -1185,12 +1179,11 @@ async fn import_archive_inner(
         if !metadata.is_file() {
             return Err("Selecione um pacote ou arquivo de mod reconhecido.".into());
         }
-        let id = uuid::Uuid::new_v4().to_string();
         // IDs in persisted metadata must never become arbitrary filesystem paths.
-        uuid::Uuid::parse_str(&game.id).map_err(|_| "Identificador inválido.")?;
-        let directory = super::nexus_profile::directory(game)?.join("archives");
+        uuid::Uuid::parse_str(&game_id).map_err(|_| "Identificador inválido.")?;
+        let library = super::nexus_profile::directory(&diagnostic_game(&game_id)?)?;
+        let directory = library.join("archives");
         fs::create_dir_all(&directory).map_err(|e| e.to_string())?;
-        super::nexus_space::ensure(&directory, metadata.len())?;
         let package = package_identity(path);
         let name = nexus_source.as_ref().filter(|s| !s.name.trim().is_empty()).map(|s| s.name.clone()).or_else(|| package.as_ref().map(|(name,_)|name.clone())).unwrap_or_else(|| path
             .file_stem()
@@ -1199,12 +1192,18 @@ async fn import_archive_inner(
             .to_string());
         let version = nexus_source.as_ref().map(|s| s.version.clone()).or_else(||package.as_ref().map(|(_,version)|version.clone())).unwrap_or_default();
         let destination = super::nexus_archive::reserve_package(&directory, &name, &version, &extension)?;
-        if let Err(error) = fs::copy(path, &destination) {
-            let _ = fs::remove_file(&destination);
-            return Err(error.to_string());
-        }
-        game.mods.push(LocalMod {
-            id,
+        // What this add-on downloaded is moved; a file of the person is always copied.
+        let moved = path.starts_with(library.join("downloads")) && fs::rename(path, &destination).is_ok();
+        let copied = || {
+            super::nexus_space::ensure(&directory, metadata.len())?;
+            fs::copy(path, &destination).map(drop).map_err(|e| e.to_string())
+        };
+        let undo = || {
+            if !moved || fs::rename(&destination, path).is_err() { let _ = fs::remove_file(&destination); }
+        };
+        if !moved { copied().inspect_err(|_| undo())?; }
+        let item = LocalMod {
+            id: uuid::Uuid::new_v4().to_string(),
             identification_note: None,
             name,
             version,
@@ -1218,16 +1217,20 @@ async fn import_archive_inner(
             installed_files: None,
             manual_root: None,
             replace_originals: false,
-        });
-        dependency_order(game);
-        if let Err(error) = save(&data) {
-            let _ = fs::remove_file(&destination);
-            return Err(error);
-        }
-        Ok(data)
+        };
+        add_mod(&game_id, item).inspect_err(|_| undo())
     })
     .await
     .map_err(|e| e.to_string())?
+}
+fn add_mod(game_id: &str, item: LocalMod) -> Result<Workspace, String> {
+    let _lock = STORAGE.lock().map_err(|e| e.to_string())?;
+    let mut data = load()?;
+    let game = data.games.iter_mut().find(|g| g.id == game_id).ok_or("Jogo não encontrado.")?;
+    game.mods.push(item);
+    dependency_order(game);
+    save(&data)?;
+    Ok(data)
 }
 // Save the new revision before discarding any previously installed files.
 fn change_mod(game_id: String, mod_id: String, operation: &str, enabled: bool, selection: Option<Vec<String>>) -> Result<Workspace,String> {

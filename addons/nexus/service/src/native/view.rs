@@ -11,6 +11,19 @@ pub(crate) struct CachedPage {
     refresh_ms: Option<u64>,
 }
 
+/// What is on screen, to show again while a large mod occupies the library.
+pub(crate) struct LastView {
+    place: Place,
+    game: Option<api::GameView>,
+    view: View,
+}
+
+type Place = (Option<std::path::PathBuf>, Option<String>);
+
+fn place(context: &ui::Context) -> Place {
+    (context.directory.clone(), context.game_id.clone())
+}
+
 /// What the pages of a game show besides the game itself.
 #[derive(Default)]
 struct GameData {
@@ -74,6 +87,32 @@ impl Service {
             view.notice = Some(format!("{} {error}", t.pick("Aviso:", "Notice:")));
         } else if let Some(note) = self.state.note.take() {
             view.notice = Some(note);
+        }
+        let game = self.state.shown_game.take();
+        // What appears once is not repeated.
+        let kept = View { notice: None, select_category: None, ..view.clone() };
+        self.state.last_view = Some(LastView { place: place(&req.context), game, view: kept });
+        finish(view)
+    }
+
+    /// The page as it was, with the download list of now: nothing here waits for the library.
+    pub(super) fn busy_view(&self, context: &ui::Context) -> Result<Value, RpcError> {
+        let t = UiText::from_lang(&context.language);
+        let Some(last) = self.state.last_view.as_ref().filter(|last| last.place == place(context)) else {
+            let wait = Control::Callout {
+                icon: "download".into(),
+                title: t.pick("Preparando um mod", "Preparing a mod").into(),
+                subtitle: t.pick("Esta página abre assim que ele terminar.", "This page opens as soon as it finishes.").into(),
+                items: Vec::new(),
+                actions: Vec::new(),
+            };
+            let category = controls::category("mods", "Mods", "download", "", vec![controls::section("", vec![wait])]);
+            return finish(page(vec![category], Some(900)));
+        };
+        let mut view = View { refresh_ms: Some(900), ..last.view.clone() };
+        let shown = view.categories.iter_mut().find(|category| category.id == "downloads");
+        if let (Some(shown), Some(game)) = (shown, &last.game) {
+            *shown = downloads_tab::category(&t, game, &api::list_downloads().unwrap_or_default());
         }
         finish(view)
     }
@@ -148,6 +187,7 @@ impl Service {
         game: &api::GameView,
     ) -> View {
         self.sync_active_game(&game.id);
+        self.state.shown_game = Some(game.clone());
         if let Some(reference) = tauri_shim::take_collection_request() {
             self.state.collection.reference = reference;
             self.state.subpage = Some(Subpage::Collection);

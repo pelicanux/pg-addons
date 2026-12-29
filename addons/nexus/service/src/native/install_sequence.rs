@@ -5,13 +5,16 @@ use super::{
     state::{FomodDraft, Subpage},
     Service, UiText,
 };
-use crate::commands::api::{self, GameView, ModView};
+use crate::commands::{api::{self, GameView, ModView}, nexus_busy};
 use peligames_addon_kit::{
     native_ui::{Control, Section, StatusTone},
     protocol::RpcError,
 };
 use serde_json::{json, Value};
-use std::collections::BTreeSet;
+use std::{
+    collections::BTreeSet,
+    sync::{Arc, Mutex},
+};
 
 const MAX_STEPS: usize = 24;
 const CLOSE: &str = "install.review.close";
@@ -22,8 +25,6 @@ pub(super) struct Sequence {
     pub(super) background: Option<Subpage>,
     order: Vec<String>,
     index: usize,
-    /// Nothing was left to decide: the review only shows up if the installation fails.
-    direct: bool,
 }
 impl Sequence {
     fn current(&self) -> &str {
@@ -138,26 +139,83 @@ impl Planner<'_> {
 }
 
 /// Installing is all that is left: no requirement to get, option to choose or game file to replace.
-fn nothing_to_decide(service: &Service, game: &GameView, item: &ModView) -> bool {
+async fn nothing_to_decide(game: &GameView, item: &ModView) -> bool {
     !item.installed
         && item.requirements.complete
         && unmet(game, item).is_empty()
-        && service.rt.block_on(api::plan_mod(&game.id, &item.id, None)).is_ok_and(|plan| {
+        && api::plan_mod(&game.id, &item.id, None).await.is_ok_and(|plan| {
             plan.missing.is_empty() && plan.issues.is_empty() && plan.originals.is_empty() && plan.fomod.is_none()
         })
 }
 
+/// The game and one of its mods, when it can be installed now.
+async fn installable(game_id: &str, mod_id: &str, t: &UiText) -> Result<(GameView, ModView), String> {
+    let game = api::get_game(game_id).await?.ok_or(t.pick("Jogo não encontrado.", "Game not found."))?;
+    if game.running {
+        return Err(t.pick("Feche o jogo antes de instalar mods.", "Close the game before installing mods.").into());
+    }
+    let item = game.mods.iter().find(|item| item.id == mod_id).cloned();
+    let item = item.ok_or(t.pick("Mod não encontrado.", "Mod not found."))?;
+    Ok((game, item))
+}
+
+/// What the pages still have to show when the work in the background ends.
+#[derive(Default)]
+enum Next {
+    #[default]
+    Nothing,
+    Review(String),
+    Tell(String),
+}
+
+/// Reading a large package takes long, so everything up to the installation runs as one job.
+pub(crate) struct Arrival {
+    pub(super) job: u64,
+    game_id: String,
+    t: UiText,
+    next: Arc<Mutex<Next>>,
+}
+
+fn begin<F>(service: &mut Service, game_id: &str, t: &UiText, work: impl FnOnce(Arc<Mutex<Next>>) -> F) -> Result<Option<Value>, RpcError>
+where
+    F: std::future::Future<Output = Result<(), String>> + Send + 'static,
+{
+    let next = Arc::default();
+    let job = super::deployment_job::run(service, work(Arc::clone(&next)))?;
+    service.arrival = Some(Arrival { job, game_id: game_id.into(), t: *t, next });
+    Ok(Some(json!({ "job": job })))
+}
+
+pub(super) fn arrived(service: &mut Service, arrival: Arrival) {
+    let next = arrival.next.lock().map(|mut next| std::mem::take(&mut *next)).unwrap_or_default();
+    service.state.note = match next {
+        Next::Nothing => return,
+        Next::Tell(note) => Some(note),
+        Next::Review(mod_id) => prepare(service, &arrival.game_id, &mod_id, &arrival.t).err().map(|error| only_listed(arrival.t, &error)),
+    };
+}
+
+fn only_listed(t: UiText, reason: &str) -> String {
+    format!("{} {reason}", t.pick("O mod está na lista, mas ainda não foi instalado.", "The mod is in the list, but not installed yet."))
+}
+
+async fn install_or_review(game_id: &str, mod_id: String, t: UiText, next: &Mutex<Next>) -> Result<(), String> {
+    let (game, item) = installable(game_id, &mod_id, &t).await?;
+    if nothing_to_decide(&game, &item).await {
+        return api::install_mod(game_id, &mod_id, None).await;
+    }
+    if let Ok(mut next) = next.lock() {
+        *next = Next::Review(mod_id);
+    }
+    Ok(())
+}
+
 /// Installs a mod of the list, asking for a review only when there is something in it to decide.
 pub(super) fn start(service: &mut Service, game_id: &str, mod_id: &str, t: &UiText) -> Result<Option<Value>, RpcError> {
-    if service.install_job.is_some() {
-        return Err(rpc_err(t.pick("Espere a instalação atual terminar.", "Wait for the current installation to finish.")));
-    }
-    let direct = prepare(service, game_id, mod_id, t).map_err(|e| rpc_err(&e))?;
-    if !direct {
-        return Ok(Some(json!({ "ok": true })));
-    }
-    let (game_id, mod_id) = (game_id.to_owned(), mod_id.to_owned());
-    super::deployment_job::start(service, true, async move { api::install_mod(&game_id, &mod_id, None).await })
+    let (game, mod_id, text) = (game_id.to_owned(), mod_id.to_owned(), *t);
+    begin(service, game_id, t, |next| async move {
+        nexus_busy::long(install_or_review(&game, mod_id, text, &next)).await
+    })
 }
 
 /// Runs what adds a mod to the list and goes on to install it. The mod is already in the list
@@ -166,41 +224,35 @@ pub(super) fn bring_and_start(
     service: &mut Service,
     game_id: &str,
     t: &UiText,
-    bring: impl std::future::Future<Output = Result<(), String>>,
+    bring: impl std::future::Future<Output = Result<(), String>> + Send + 'static,
 ) -> Result<Option<Value>, RpcError> {
-    let known: BTreeSet<String> = mod_ids(service, game_id)?.collect();
-    service.rt.block_on(bring).map_err(|e| rpc_err(&e))?;
-    let added = mod_ids(service, game_id)?.find(|id| !known.contains(id));
-    let Some(id) = added else {
-        service.state.note = Some(t.pick("Esse arquivo já estava na lista de mods.", "That file was already in the mod list.").into());
-        return Ok(Some(json!({ "ok": true })));
-    };
-    start(service, game_id, &id, t).or_else(|error| {
-        let kept = t.pick("O mod está na lista, mas ainda não foi instalado.", "The mod is in the list, but not installed yet.");
-        service.state.note = Some(format!("{kept} {}", error.message));
-        Ok(Some(json!({ "ok": true })))
+    let (game, text) = (game_id.to_owned(), *t);
+    begin(service, game_id, t, |next| async move {
+        let known = mod_ids(&game).await?;
+        bring.await?;
+        let added = mod_ids(&game).await?.into_iter().find(|id| !known.contains(id));
+        let note = match added {
+            None => text.pick("Esse arquivo já estava na lista de mods.", "That file was already in the mod list.").into(),
+            Some(id) => match nexus_busy::long(install_or_review(&game, id, text, &next)).await {
+                Ok(()) => return Ok(()),
+                Err(error) => only_listed(text, &error),
+            },
+        };
+        if let Ok(mut next) = next.lock() {
+            *next = Next::Tell(note);
+        }
+        Ok(())
     })
 }
 
-fn mod_ids(service: &Service, game_id: &str) -> Result<impl Iterator<Item = String>, RpcError> {
-    let game = service.rt.block_on(api::get_game(game_id)).map_err(|e| rpc_err(&e))?;
-    Ok(game.into_iter().flat_map(|game| game.mods).map(|item| item.id))
+async fn mod_ids(game_id: &str) -> Result<BTreeSet<String>, String> {
+    let game = api::get_game(game_id).await?;
+    Ok(game.into_iter().flat_map(|game| game.mods).map(|item| item.id).collect())
 }
 
-/// Works out the steps of the installation; true when they can run without a review.
-fn prepare(service: &mut Service, game_id: &str, mod_id: &str, t: &UiText) -> Result<bool, String> {
-    let game = service
-        .rt
-        .block_on(api::get_game(game_id))?
-        .ok_or(t.pick("Jogo não encontrado.", "Game not found."))?;
-    if game.running {
-        return Err(t.pick("Feche o jogo antes de instalar mods.", "Close the game before installing mods.").into());
-    }
-    let item = game
-        .mods
-        .iter()
-        .find(|item| item.id == mod_id)
-        .ok_or(t.pick("Mod não encontrado.", "Mod not found."))?;
+/// Works out the steps of the installation and opens their review.
+fn prepare(service: &mut Service, game_id: &str, mod_id: &str, t: &UiText) -> Result<(), String> {
+    let (game, item) = service.rt.block_on(installable(game_id, mod_id, t))?;
     let mut planner = Planner {
         t,
         service,
@@ -208,16 +260,14 @@ fn prepare(service: &mut Service, game_id: &str, mod_id: &str, t: &UiText) -> Re
         visiting: BTreeSet::new(),
         order: Vec::new(),
     };
-    planner.visit(item)?;
+    planner.visit(&item)?;
     let order = planner.order;
-    let direct = order.len() == 1 && nothing_to_decide(service, &game, item);
     service.state.install_sequence = Some(Sequence {
         background: service.state.subpage.take(),
         order,
         index: 0,
-        direct,
     });
-    Ok(direct)
+    Ok(())
 }
 
 fn unmet(game: &GameView, item: &ModView) -> Vec<(String, String)> {
@@ -320,8 +370,7 @@ pub(super) fn handle_action(
 }
 
 pub(super) fn dialog_section(t: &UiText, service: &Service, game: &GameView) -> Option<Section> {
-    let running = service.install_job.is_some();
-    let sequence = service.state.install_sequence.as_ref().filter(|sequence| !(sequence.direct && running))?;
+    let sequence = service.state.install_sequence.as_ref()?;
     let mut controls = Vec::new();
     let mut footer = Vec::new();
     let current = game.mods.iter().find(|item| item.id == sequence.current());

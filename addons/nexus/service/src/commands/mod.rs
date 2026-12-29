@@ -42,6 +42,7 @@ pub mod nexus_scan;
 pub mod nexus_smapi;
 mod nexus_space;
 mod nexus_speed;
+pub(crate) mod nexus_busy;
 mod nexus_fetch;
 mod nexus_partial;
 pub mod nexus_storage;

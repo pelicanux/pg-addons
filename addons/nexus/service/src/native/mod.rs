@@ -27,16 +27,18 @@ mod view;
 #[cfg(test)]
 mod tests;
 
-use crate::commands::api;
+use crate::commands::{api, nexus_busy};
 use crate::{compat, nxm_ipc, tauri_shim};
 use peligames_addon_kit::{
     jobs::Jobs,
     native_ui::{self as ui, View},
     protocol::{RpcError, ServiceContext},
 };
+use std::time::Duration;
 use serde_json::{Value, json};
 pub(crate) use state::{CatalogDraft, Subpage, UiState};
 
+#[derive(Clone, Copy)]
 pub(crate) struct UiText {
     pub pt: bool,
 }
@@ -56,6 +58,8 @@ pub struct Service {
     pub(crate) rt: tokio::runtime::Runtime,
     jobs: Jobs,
     install_job: Option<u64>,
+    /// A mod on its way to the list or to its installation.
+    arrival: Option<install_sequence::Arrival>,
     pub(crate) state: UiState,
 }
 
@@ -70,6 +74,7 @@ impl Service {
             rt,
             jobs: Jobs::default(),
             install_job: None,
+            arrival: None,
             state: UiState::default(),
         })
     }
@@ -80,7 +85,11 @@ impl Service {
                 let (host, req) = parse_request(params)?;
                 compat::paths::set_component_directory(&host.component_directory);
                 nxm_ipc::ensure_listener();
+                let Some(_turn) = nexus_busy::turn(Duration::from_secs(1)) else {
+                    return self.busy_view(&req.context);
+                };
                 nxm_ipc::drain_pending();
+                deployment_job::settle_arrival(self);
                 self.build_view(req)
             }
             "native.action" => {
@@ -91,6 +100,18 @@ impl Service {
                 if let Some(id) = self.install_job {
                     let status = self.jobs.status(id)?;
                     deployment_job::settle(self, &status);
+                }
+                // An ordinary installation is worth a wait; the host closes the service after 30 seconds.
+                let turn = nexus_busy::turn(Duration::from_secs(10));
+                if turn.is_none() && !self.only_filters(&req) {
+                    let t = UiText::from_lang(&req.context.language);
+                    return Err(rpc_err(t.pick(
+                        "Um mod está sendo preparado ou instalado. Espere terminar e tente de novo.",
+                        "A mod is being prepared or installed. Wait for it to finish and try again.",
+                    )));
+                }
+                if turn.is_some() {
+                    deployment_job::settle_arrival(self);
                 }
                 self.run_action(req)
             }

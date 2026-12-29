@@ -211,6 +211,9 @@ pub(crate) struct UiState {
     pub last_report_path: Option<String>,
     pub filter_fast_refresh: bool,
     pub(super) cached_page: Option<super::view::CachedPage>,
+    /// The game of the page being built.
+    pub shown_game: Option<crate::commands::api::GameView>,
+    pub(super) last_view: Option<super::view::LastView>,
     pub labels: super::label_refresh::LabelRefresh,
     pub cached_log_view: Option<super::log_refresh::Cached>,
 }
@@ -234,6 +237,8 @@ impl Default for UiState {
             last_report_path: None,
             filter_fast_refresh: false,
             cached_page: None,
+            shown_game: None,
+            last_view: None,
             labels: Default::default(),
             cached_log_view: None,
             pending_select_category: None,

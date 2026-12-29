@@ -550,8 +550,7 @@ async fn transfer(
     let mut output = partial.open()?;
     let kept = partial.received();
     let path = partial.path();
-    // The import copies the package into the mod library before this download is removed.
-    super::nexus_space::ensure(&path, expected_size.unwrap_or(0).saturating_mul(2).saturating_sub(kept))?;
+    super::nexus_space::ensure(&path, expected_size.unwrap_or(0).saturating_sub(kept))?;
     update(app, id, |info| {
         info.name = filename.into();
         info.total = expected_size;
@@ -833,23 +832,38 @@ async fn finish_import(app: &crate::tauri::AppHandle, id: &str, game_id: &str, p
         auto_install = info.auto_install;
     });
     let link = app.state::<Downloads>().0.lock().ok().and_then(|jobs| jobs.iter().find(|job| job.info.id == id).and_then(|job| job.collection.clone()));
+    super::nexus_busy::long(install_imported(app, id, game_id, mod_id, auto_install, link)).await
+}
+
+async fn install_imported(
+    app: &crate::tauri::AppHandle,
+    id: &str,
+    game_id: &str,
+    mod_id: String,
+    auto_install: bool,
+    link: Option<CollectionLink>,
+) -> Result<(), String> {
     if let (true, Some(link)) = (auto_install, link) {
         return install_curated(app, id, game_id, &mod_id, &link).await;
     }
-    if auto_install {
-        let plan =
-            super::nexus_local::plan_nexus_installation(game_id.into(), mod_id.clone(), None)
-                .await?;
-        if plan.fomod.is_some() {
-            // Interactive installers stay imported until the user confirms the choices in Mods.
-            update(app, id, |info| info.auto_install = false);
-            return Ok(());
-        }
-        update(app, id, |info| info.status = "installing".into());
-        super::nexus_local::install_nexus_mod(game_id.into(), mod_id, None)
-            .await
-            .map_err(|e| format!("Arquivo importado, mas a instalação falhou: {e}"))?;
+    if !auto_install {
+        // Converts and reads the package now, so that "Install" answers at once. What is wrong
+        // with it is told there.
+        let _ = super::nexus_local::plan_nexus_installation(game_id.into(), mod_id, None).await;
+        return Ok(());
     }
+    let plan =
+        super::nexus_local::plan_nexus_installation(game_id.into(), mod_id.clone(), None)
+            .await?;
+    if plan.fomod.is_some() {
+        // Interactive installers stay imported until the user confirms the choices in Mods.
+        update(app, id, |info| info.auto_install = false);
+        return Ok(());
+    }
+    update(app, id, |info| info.status = "installing".into());
+    super::nexus_local::install_nexus_mod(game_id.into(), mod_id, None)
+        .await
+        .map_err(|e| format!("Arquivo importado, mas a instalação falhou: {e}"))?;
     Ok(())
 }
 
@@ -1297,11 +1311,11 @@ pub fn cancel_nexus_download(
     }
     job.request = None;
     job.info.status = "cancelled".into();
-    if let Some(game_id) = job.info.game_id.as_deref().filter(|_| job.info.mod_entry_id.is_none()) {
-        discard_partial(game_id, &job.info.domain, job.info.mod_id, job.info.file_id);
-    }
     let diagnostic = job.info.clone();
     drop(jobs);
+    if let Some(game_id) = diagnostic.game_id.as_deref().filter(|_| diagnostic.mod_entry_id.is_none()) {
+        discard_partial(game_id, &diagnostic.domain, diagnostic.mod_id, diagnostic.file_id);
+    }
     record_download(&diagnostic);
     record_history(&diagnostic);
     advance_after_capture(&app);

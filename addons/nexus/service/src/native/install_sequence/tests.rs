@@ -29,10 +29,11 @@ fn a_file_that_cannot_be_installed_stays_in_the_list_with_the_reason() {
     let fixture = Fixture::valheim("kept");
     let mut svc = Service::new().unwrap();
     let archive = fixture.archive("Gama", "document.xyz");
-    call_action(&mut svc, &fixture.host, &fixture.game, "mods.import", Some(&archive));
+    finish_job(&mut svc, &fixture.host, &fixture.game, "mods.import", &archive);
+    let view = call_view(&mut svc, &fixture.host, &fixture.game);
     let game = game(&svc);
     assert!(game.mods.len() == 1 && !game.mods[0].installed);
-    assert!(svc.state.note.as_deref().is_some_and(|note| note.starts_with("O mod está na lista")));
+    assert!(view.notice.as_deref().is_some_and(|note| note.starts_with("O mod está na lista")));
 }
 
 #[test]
@@ -48,7 +49,7 @@ fn whatever_has_to_be_decided_still_opens_the_review() {
         <typeDescriptor><type name=\"Optional\"/></typeDescriptor></plugin>\
         </plugins></group></optionalFileGroups></installStep></installSteps></config>";
     let archive = fixture.archive_with("Beta", &[("fomod/ModuleConfig.xml", installer), ("One.dll", "1"), ("Two.dll", "2")]);
-    call_action(&mut svc, &fixture.host, &fixture.game, "mods.import", Some(&archive));
+    finish_job(&mut svc, &fixture.host, &fixture.game, "mods.import", &archive);
     assert!(review(&call_view(&mut svc, &fixture.host, &fixture.game)), "options to choose");
     call_action(&mut svc, &fixture.host, &fixture.game, CLOSE, None);
 
@@ -56,10 +57,10 @@ fn whatever_has_to_be_decided_still_opens_the_review() {
     let id = add_to_list(&mut svc, &fixture.host, &fixture.game, &archive);
     let game = game(&svc);
     let item = game.mods.iter().find(|item| item.name.contains("Alfa")).unwrap();
-    assert!(nothing_to_decide(&svc, &game, item));
+    assert!(svc.rt.block_on(nothing_to_decide(&game, item)));
     let mut unverified = item.clone();
     unverified.requirements.complete = false;
-    assert!(!nothing_to_decide(&svc, &game, &unverified), "requirements that could not be checked");
+    assert!(!svc.rt.block_on(nothing_to_decide(&game, &unverified)), "requirements that could not be checked");
     let mut needy = item.clone();
     needy.requirements.items.push(
         serde_json::from_value(json!({
@@ -68,15 +69,15 @@ fn whatever_has_to_be_decided_still_opens_the_review() {
         }))
         .unwrap(),
     );
-    assert!(!nothing_to_decide(&svc, &game, &needy), "a missing requirement");
+    assert!(!svc.rt.block_on(nothing_to_decide(&game, &needy)), "a missing requirement");
     let mut disabled = item.clone();
     disabled.installed = true;
-    assert!(!nothing_to_decide(&svc, &game, &disabled), "already installed");
+    assert!(!svc.rt.block_on(nothing_to_decide(&game, &disabled)), "already installed");
 
     // The same path already belongs to the game.
     let plan = svc.rt.block_on(api::plan_mod(&id, &item.id, None)).unwrap();
     let target = std::path::Path::new(&plan.resolved_files[0].1);
     std::fs::create_dir_all(target.parent().unwrap()).unwrap();
     std::fs::write(target, b"original").unwrap();
-    assert!(!nothing_to_decide(&svc, &game, item), "a file of the game would be replaced");
+    assert!(!svc.rt.block_on(nothing_to_decide(&game, item)), "a file of the game would be replaced");
 }

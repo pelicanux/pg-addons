@@ -361,8 +361,9 @@ pub(crate) fn handle_action(
             });
             svc.state.note = Some(plan.issues.join(" · "));
         } else {
-            svc.rt.block_on(api::install_mod(game_id, &mid, None)).map_err(|e| rpc_err(&e))?;
             svc.state.subpage = None;
+            let game_id = game_id.to_owned();
+            return super::deployment_job::start(svc, false, async move { api::install_mod(&game_id, &mid, None).await });
         }
         return Ok(Some(json!({ "ok": true })));
     }
@@ -453,7 +454,10 @@ pub(crate) fn handle_action(
     }
     if let Some(sid) = id.strip_prefix("mods.manual.clear.") {
         if let Some(mid) = resolve_mod_id(svc, game_id, sid) {
-            svc.rt.block_on(api::set_manual_root(game_id, &mid, String::new(), String::new())).map_err(|e| rpc_err(&e))?;
+            let game_id = game_id.to_owned();
+            return super::deployment_job::start(svc, false, async move {
+                api::set_manual_root(&game_id, &mid, String::new(), String::new()).await
+            });
         }
         return Ok(Some(json!({ "ok": true })));
     }

@@ -1,4 +1,5 @@
 //! Tests of the pages, one module per screen.
+mod busy;
 mod catalog_pages;
 mod copies;
 mod download_queue;

@@ -2,6 +2,12 @@
 use super::*;
 
 impl Service {
+    /// The search of the mod list works on the cached page, without the mod library.
+    pub(super) fn only_filters(&self, req: &ui::Request) -> bool {
+        self.state.cached_page.is_some()
+            && req.action.as_ref().is_some_and(|action| matches!(action.id.as_str(), "mods.filter" | "mods.search.toggle"))
+    }
+
     pub(super) fn run_action(&mut self, req: ui::Request) -> Result<Value, RpcError> {
         let Some(action) = req.action.clone() else {
             return Ok(json!({"ok": true}));
@@ -15,7 +21,7 @@ impl Service {
         let t = UiText::from_lang(&req.context.language);
         let val = action.value.clone().unwrap_or_default();
 
-        if matches!(id, "mods.filter" | "mods.search.toggle") && self.state.cached_page.is_some() {
+        if self.only_filters(&req) {
             if id == "mods.filter" {
                 self.state.mod_filter = val;
             } else {

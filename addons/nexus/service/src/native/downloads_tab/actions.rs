@@ -1,7 +1,7 @@
 //! Actions for an individual download in the live queue.
 use super::super::{
     Service, Subpage, UiText,
-    install_sequence,
+    deployment_job, install_sequence,
     mods_tab::resolve_mod_id,
     rpc_err, safe_id,
 };
@@ -70,10 +70,8 @@ pub(in crate::native) fn handle_action(
     if let Some(sid) = id.strip_prefix("dl.import_manual.") {
         let did = resolve_live_download_id(sid);
         let p = std::path::PathBuf::from(val);
-        svc.rt
-            .block_on(api::import_download_file(&did, &p))
-            .map_err(|e| rpc_err(&e))?;
-        return Ok(Some(json!({ "ok": true })));
+        let job = deployment_job::run(svc, async move { api::import_download_file(&did, &p).await })?;
+        return Ok(Some(json!({ "job": job })));
     }
     if let Some(sid) = id.strip_prefix("dl.cancel.") {
         let did = resolve_live_download_id(sid);
