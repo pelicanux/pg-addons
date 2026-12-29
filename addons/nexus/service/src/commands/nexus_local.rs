@@ -1406,7 +1406,7 @@ pub async fn remove_nexus_archive(game_id: String, mod_id: String) -> Result<Wor
         .map_err(|e| e.to_string())?
 }
 pub async fn launch_nexus_game(game_id: String) -> Result<Workspace, String> {
-    crate::tauri::async_runtime::spawn_blocking(move || launch_game_blocking(game_id))
+    crate::tauri::async_runtime::spawn_blocking(super::nexus_progress::with_report(move || launch_game_blocking(game_id)))
         .await.map_err(|error| error.to_string())?
 }
 #[cfg(feature = "native-ui")]

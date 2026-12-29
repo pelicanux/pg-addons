@@ -4,7 +4,7 @@ use super::{
     nexus_profile::{directory, profile},
 };
 use serde::{Deserialize, Serialize};
-use super::nexus_case_index::CaseIndex;
+use super::{nexus_case_index::CaseIndex, nexus_reuse::{Contents, Origin, Stamp, Summing}};
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -268,6 +268,18 @@ struct Deployment {
     /// the original kept in `originals/` (Vortex renames them to `.vortex_backup`).
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     originals: BTreeMap<String, String>,
+    /// How each file was left in the game: while it is the same, it is not read again.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    stamps: BTreeMap<String, Stamp>,
+}
+impl Deployment {
+    /// The checksum of the file in the game, reading it only when it may have changed.
+    fn current(&self, path: &str, dest: &Path) -> Result<String, String> {
+        match (self.files.get(path), self.stamps.get(path)) {
+            (Some(hash), Some(stamp)) if Stamp::of(dest) == Some(*stamp) => Ok(hash.clone()),
+            _ => checksum(dest),
+        }
+    }
 }
 fn originals(game: &NexusGame) -> Result<PathBuf, String> {
     Ok(directory(game)?.join("originals"))
@@ -420,6 +432,9 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
     let revision = revision.unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
     let dir = directory(game)?.join("profiles").join(&revision);
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let previous = profile(game).ok().filter(|previous| *previous != dir).unwrap_or_default();
+    let known = Contents::load(&previous);
+    let mut contents = Contents::default();
     let mut overrides: BTreeMap<String, Override> = BTreeMap::new();
     let result = (|| {
         // Lower-case target → (spelling written, owning mod). Mod order is priority:
@@ -441,6 +456,7 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
         for (position, item) in game.mods.iter().filter(|m| m.enabled).enumerate() {
             uuid::Uuid::parse_str(&item.id).map_err(|_| "Mod inválido.")?;
             let mut zip = super::nexus_archive::open(game,item)?;
+            let package = super::nexus_archive::stored_package(game, item)?.file_name().unwrap_or_default().to_string_lossy().into_owned();
             let selected = if let Some(files) = item.installed_files.as_ref().or(item.fomod_files.as_ref()) {
                 super::nexus_fomod::validate_installation_files(&mut zip,&module,files)?;
                 Some(files.clone())
@@ -463,7 +479,7 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 (None, Some(layout)) if selected.is_none() => Some(super::nexus_unity::plan_package(&module, &layout, &mut zip, &entries, &item.id, &folder(game)?)?.into_iter().collect()),
                 _ => None,
             };
-            let package = super::nexus_modules::Package::new(&entries);
+            let layout = super::nexus_modules::Package::new(&entries);
             let mut recognized = false;
             let mut progress = super::nexus_progress::Reporter::new("extract", zip.len());
             for i in 0..zip.len() {
@@ -472,7 +488,7 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 let name = entry.name().replace('\\', "/");
                 if entry.is_dir() {continue;}
                 drop(entry);
-                let targets = if let Some(selected) = &selected { selected.get(&name).cloned().unwrap_or_default() } else if let Some(planned) = &unity_targets { planned.get(&name).cloned().into_iter().collect() } else {module.route_file(&name,&item.id,&package)?.into_iter().collect()};
+                let targets = if let Some(selected) = &selected { selected.get(&name).cloned().unwrap_or_default() } else if let Some(planned) = &unity_targets { planned.get(&name).cloned().into_iter().collect() } else {module.route_file(&name,&item.id,&layout)?.into_iter().collect()};
                 if targets.is_empty() && selected.is_none() {unmapped(&module, &name)?;}
                 if module.domain == "crimsondesert" && !targets.is_empty() {
                     module.route_package(&name,&item.id,&entries)?;
@@ -485,7 +501,9 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 if let Some((previous, owner)) = written.get(&target.to_lowercase()).cloned() {
                     // The same package mapping two files to one place is ambiguous, not a priority.
                     if owner == item.id { return Err(format!("Conflito de arquivos dentro do mesmo pacote: {target}")); }
-                    if previous != target { let _ = fs::remove_file(dir.join(&previous)); }
+                    // Never written over: the file may be shared with the profile in use.
+                    fs::remove_file(dir.join(&previous)).map_err(|e| e.to_string())?;
+                    contents.forget(&previous);
                     let entry = overrides.entry(target.to_lowercase()).or_insert_with(|| Override { target: target.clone(), winner: String::new(), overridden: Vec::new() });
                     entry.overridden.push(owner);
                     entry.winner = item.id.clone();
@@ -497,14 +515,14 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
                 fs::create_dir_all(path.parent().ok_or("Caminho inválido.")?)
                     .map_err(|e| e.to_string())?;
                 let declared = entry.size();
-                let copied = std::io::copy(
-                    &mut entry.take(declared + 1),
-                    &mut fs::File::create(&path).map_err(|e| e.to_string())?,
-                )
-                .map_err(|e| e.to_string())?;
+                let origin = Origin { package: package.clone(), size: declared, crc: entry.crc32() };
+                if !config(&module, &target) && contents.keep(&known, &previous, &dir, &target, &origin) { continue; }
+                let mut output = Summing::new(fs::File::create(&path).map_err(|e| e.to_string())?);
+                let copied = std::io::copy(&mut entry.take(declared + 1), &mut output).map_err(|e| e.to_string())?;
                 if copied != declared {
                     return Err("Tamanho inválido no ZIP.".into());
                 }
+                contents.written(&target, &path, output.finish().map_err(|e| e.to_string())?, origin);
                 if module.domain == "crimsondesert" && crimson_plugin(&target) {
                     crimson_plugin_header(fs::File::open(&path).map_err(|e|e.to_string())?, &name)?;
                 }
@@ -559,9 +577,11 @@ fn build_inner(game: &NexusGame, require_dependencies: bool, revision: Option<St
     if result.is_ok() {
         // Recorded beside (never inside) the profile so it is not deployed to the game.
         save_overrides(game, overrides.into_values().collect())?;
+        contents.save(&dir)?;
     }
     if let Err(e) = result {
         let _ = fs::remove_dir_all(&dir);
+        let _ = fs::remove_file(super::nexus_reuse::record(&dir));
         return Err(e);
     }
     Ok(revision)
@@ -671,6 +691,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     let mut next = Deployment { method: game.deploy_method, ..Default::default() };
     let managed: BTreeSet<PathBuf> = if old.method == super::nexus_deploy_methods::Method::Vfs { BTreeSet::new() } else { old.targets.values().map(PathBuf::from).collect() };
     let names = CaseIndex::default();
+    let contents = Contents::load(&runtime);
     let entries = walkdir::WalkDir::new(&runtime).into_iter()
         .filter(|entry| entry.as_ref().map_or(true, |entry| entry.file_type().is_file()))
         .collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
@@ -698,7 +719,8 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
         }
         next.sources.insert(path.clone(), entry.path().to_string_lossy().into_owned());
         next.targets.insert(path.clone(),target.to_string_lossy().into_owned());
-        next.files.insert(path, checksum(entry.path())?);
+        let hash = match contents.checksum(&path, entry.path()) { Some(hash) => hash, None => checksum(entry.path())? };
+        next.files.insert(path, hash);
     }
     // Files written by this deployment are managed too while the old spelling is removed.
     let managed: BTreeSet<PathBuf> = managed.into_iter().chain(next.targets.values().map(PathBuf::from)).collect();
@@ -707,6 +729,9 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     // Originals replaced now, and replaced originals the game changed back
     // (update or file verification): the game's file becomes the new original.
     let (mut replace, mut refresh) = (BTreeSet::new(), BTreeSet::new());
+    // Copies that already have the content of the new profile stay where they are.
+    let copies = super::nexus_deploy_methods::Method::Copy;
+    let mut stay = BTreeSet::new();
     for (index, path) in all.iter().enumerate() {
         progress.completed(entries.len() + index);
         let dest = destination_managed(&root, &module, path, &game.compat_data, &managed, &names)?;
@@ -714,7 +739,11 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
             continue;
         }
         if fs::symlink_metadata(&dest).is_ok_and(|m|m.file_type().is_symlink()) && !old_physical.contains(path) { return Err(format!("Link externo preservado: {path}")); }
-        let hash = checksum(&dest)?;
+        let hash = old.current(path, &dest)?;
+        if old.method == copies && game.deploy_method == copies && old_physical.contains(path)
+            && old.files.get(path) == Some(&hash) && next.files.get(path) == Some(&hash) {
+            stay.insert(path.clone());
+        }
         match old.files.get(path).filter(|_| old_physical.contains(path)) {
             Some(expected) if expected != &hash && old.originals.contains_key(path) => { refresh.insert(path.clone()); }
             Some(expected) if expected != &hash && !config(&module, path) => {
@@ -760,6 +789,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
         } else if let Some(hash) = old.originals.get(&path).filter(|_| next.files.contains_key(&path)) {
             next.originals.insert(path.clone(), hash.clone());
         }
+        if stay.contains(&path) { continue; }
         let restore = (!next.files.contains_key(&path)).then(|| old.originals.get(&path)).flatten();
         if let Some(hash) = restore {
             if !stored.is_file() || checksum(&stored)? != *hash { return Err(format!("A cópia do arquivo original de {path} está ausente ou alterada; nada foi mudado. Verifique os arquivos do jogo na loja.")); }
@@ -790,10 +820,13 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     progress.completed(steps);
     if game.deploy_method != super::nexus_deploy_methods::Method::Vfs {super::nexus_activation::timestamps(game, &module, &runtime)?;}
     super::nexus_gamebryo::backdate(&root, &module)?;
+    if game.deploy_method != super::nexus_deploy_methods::Method::Vfs {
+        next.stamps = next.targets.iter().filter_map(|(path, dest)| Some((path.clone(), Stamp::of(Path::new(dest))?))).collect();
+    }
     let temporary = tx.backup.join("manifest.tmp");
     fs::write(
         &temporary,
-        serde_json::to_vec_pretty(&next).map_err(|e| e.to_string())?,
+        serde_json::to_vec(&next).map_err(|e| e.to_string())?,
     )
     .map_err(|e| e.to_string())?;
     fs::rename(temporary, manifest(game)?).map_err(|e| e.to_string())?;
@@ -810,8 +843,9 @@ fn launch_with(game: &NexusGame, tool: Option<&super::nexus_modules::GameTool>) 
     idle(game)?;
     let module = definition(game).ok_or("Módulo do jogo não identificado.")?;
     let dir = folder(game)?;
-    let installed = load_deployment(game)?;
+    let mut installed = load_deployment(game)?;
     verify_targets(game,&installed)?;
+    let _checking = super::nexus_progress::Reporter::new("verifying", 0);
     if tool.is_none() && !installed.files.is_empty() {
         let files = installed.files.keys().cloned().collect::<Vec<_>>();
         let staged = profile(game).ok();
@@ -823,12 +857,26 @@ fn launch_with(game: &NexusGame, tool: Option<&super::nexus_modules::GameTool>) 
     } else {None};
     let visible = virtual_view.as_deref().unwrap_or(&dir);
     let resolve = unchanged_destinations(game)?;
-    for (path, hash) in &installed.files {
-        if !config(&module, path) && checksum(&if virtual_view.is_some() {visible.join(path)} else {resolve(path)?})? != *hash {
+    let mut read = Vec::new();
+    for (path, hash) in installed.files.iter().filter(|(path, _)| !config(&module, path)) {
+        let dest = if virtual_view.is_some() {visible.join(path)} else {resolve(path)?};
+        let stamp = Stamp::of(&dest);
+        if installed.current(path, &dest)? != *hash {
             return Err(format!(
                 "Arquivo do perfil alterado: {path}. Reinstale o mod."
             ));
         }
+        if virtual_view.is_none() && installed.stamps.get(path) != stamp.as_ref() {
+            read.extend(stamp.map(|stamp| (path.clone(), stamp)));
+        }
+    }
+    // Installed by an earlier version: the next start does not read everything again.
+    if !read.is_empty() {
+        installed.stamps.extend(read);
+        let path = manifest(game)?;
+        let temporary = path.with_extension("json.tmp");
+        let bytes = serde_json::to_vec(&installed).map_err(|e| e.to_string())?;
+        fs::write(&temporary, bytes).and_then(|_| fs::rename(&temporary, &path)).map_err(|e| e.to_string())?;
     }
     let ue4ss = module.ue4ss();
     if let Some(layout) = &ue4ss {
@@ -1618,14 +1666,7 @@ mod large_mod_tests {
         assert_eq!(last, total);
         assert!(reports.windows(2).all(|pair| pair[0].0 <= pair[1].0 && pair[1].1 == total));
     }
-    /// Voice packs: more files than the former limit, all in folders the game shares.
-    /// `PELIGAMES_TEST_MOD_FILES` and `PELIGAMES_TEST_MOD_BYTES` (per file) time a larger pack.
-    #[test]
-    fn a_voice_pack_with_thousands_of_files_installs_and_leaves() {
-        let setting = |name: &str, default: usize| std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default);
-        let count = setting("PELIGAMES_TEST_MOD_FILES", 12_000);
-        let content = vec![b'v'; setting("PELIGAMES_TEST_MOD_BYTES", 5)];
-        let base = std::env::temp_dir().join(format!("peligames-voices-{}", uuid::Uuid::new_v4()));
+    fn skyrim(base: &Path, method: &str) -> NexusGame {
         let root = base.join("Skyrim Special Edition");
         fs::create_dir_all(root.join("Data")).unwrap();
         fs::write(root.join("SkyrimSE.exe"), b"MZ").unwrap();
@@ -1634,21 +1675,114 @@ mod large_mod_tests {
         let settings = base.join("prefix/pfx/drive_c/users/steamuser/Documents/My Games/Skyrim Special Edition");
         fs::create_dir_all(&settings).unwrap();
         fs::write(settings.join("Skyrim.ini"), b"[General]\r\n").unwrap();
-        let id = uuid::Uuid::new_v4().to_string();
-        let mut game: NexusGame = serde_json::from_value(serde_json::json!({
+        serde_json::from_value(serde_json::json!({
             "id": uuid::Uuid::new_v4().to_string(), "game": {"directory": root, "name": "Skyrim Special Edition", "path": root.join("SkyrimSE.exe")},
-            "platform": "proton", "deploy_method": "symlink", "compat_data": base.join("prefix"),
-            "mods": [{"id": id, "name": "Voices", "archive": "voices.zip", "size": 1, "installed": true, "enabled": true}]
-        })).unwrap();
-        let archives = directory(&game).unwrap().join("archives");
+            "platform": "proton", "deploy_method": method, "compat_data": base.join("prefix"), "mods": []
+        })).unwrap()
+    }
+    /// Leaves the mod in the list as an installed one and returns its id.
+    fn add<'a>(game: &mut NexusGame, name: &str, files: impl IntoIterator<Item = (String, &'a [u8])>) -> String {
+        let archives = directory(game).unwrap().join("archives");
         fs::create_dir_all(&archives).unwrap();
-        let mut writer = zip::ZipWriter::new(fs::File::create(archives.join("voices.zip")).unwrap());
-        for index in 0..count {
-            writer.start_file(format!("sound/voice/skyrim.esm/type{:03}/line_{index:06}.fuz", index % 150), zip::write::FileOptions::default()).unwrap();
-            writer.write_all(&content).unwrap();
+        let archive = archives.join(format!("{name}.zip"));
+        let mut writer = zip::ZipWriter::new(fs::File::create(&archive).unwrap());
+        for (path, content) in files {
+            writer.start_file(path, zip::write::FileOptions::default()).unwrap();
+            writer.write_all(content).unwrap();
         }
         writer.finish().unwrap();
-        game.mods[0].archive = archives.join("voices.zip").to_string_lossy().into_owned();
+        let id = uuid::Uuid::new_v4().to_string();
+        game.mods.push(serde_json::from_value(serde_json::json!({
+            "id": id, "name": name, "archive": archive, "size": 1, "installed": true, "enabled": true
+        })).unwrap());
+        id
+    }
+    /// Builds and applies like an operation does, and returns the new profile.
+    fn change(game: &mut NexusGame) -> PathBuf {
+        let next = build(game).unwrap();
+        game.profile = Some(next);
+        apply(game).unwrap().commit();
+        profile(game).unwrap()
+    }
+    fn inode(path: &Path) -> u64 {
+        use std::os::unix::fs::MetadataExt;
+        fs::symlink_metadata(path).unwrap().ino()
+    }
+    fn voice(name: &str) -> String { format!("sound/voice/skyrim.esm/a/{name}.fuz") }
+    #[test]
+    fn the_next_profile_keeps_unchanged_files_without_touching_the_previous_one() {
+        for method in ["copy", "hardlink", "symlink"] {
+            let base = std::env::temp_dir().join(format!("peligames-reuse-{method}-{}", uuid::Uuid::new_v4()));
+            let mut game = skyrim(&base, method);
+            let data = folder(&game).unwrap().join("Data");
+            add(&mut game, "base", [(voice("one"), b"first".as_slice()), (voice("two"), b"second"), ("scripts/notes.pex".into(), b"script")]);
+            let first = change(&mut game);
+            let kept = data.join(voice("one"));
+            let (placed, staged) = (inode(&kept), inode(&first.join("Data").join(voice("one"))));
+
+            add(&mut game, "patch", [(voice("two"), b"changed".as_slice()), (voice("three"), b"third")]);
+            let second = change(&mut game);
+            assert_eq!(inode(&second.join("Data").join(voice("one"))), staged, "{method}: not extracted again");
+            assert_ne!(inode(&second.join("Data/scripts/notes.pex")), inode(&first.join("Data/scripts/notes.pex")), "{method}: a script is never shared");
+            assert_eq!(fs::read(first.join("Data").join(voice("two"))).unwrap(), b"second", "{method}: the previous profile is intact");
+            for (name, content) in [("one", b"first".as_slice()), ("two", b"changed"), ("three", b"third")] {
+                assert_eq!(fs::read(data.join(voice(name))).unwrap(), content, "{method}");
+            }
+            if method == "copy" { assert_eq!(inode(&kept), placed, "the copy in the game was not written again"); }
+
+            game.mods[1].enabled = false;
+            change(&mut game);
+            assert_eq!(fs::read(data.join(voice("two"))).unwrap(), b"second", "{method}: the first mod is back");
+            assert!(!data.join(voice("three")).exists());
+            game.mods[0].enabled = false;
+            change(&mut game);
+            assert!(!data.join("sound/voice").exists() && !data.join("scripts/notes.pex").exists(), "{method}");
+            fs::remove_dir_all(directory(&game).unwrap()).unwrap();
+            fs::remove_dir_all(base).unwrap();
+        }
+    }
+    #[test]
+    fn changed_files_are_noticed_and_a_failure_changes_nothing() {
+        let base = std::env::temp_dir().join(format!("peligames-reuse-changed-{}", uuid::Uuid::new_v4()));
+        let mut game = skyrim(&base, "copy");
+        let data = folder(&game).unwrap().join("Data");
+        add(&mut game, "base", [(voice("one"), b"first".as_slice()), (voice("two"), b"second")]);
+        let first = change(&mut game);
+        // A damaged file of the profile is extracted again, not carried on.
+        fs::write(first.join("Data").join(voice("one")), b"FIRST").unwrap();
+        let second = change(&mut game);
+        assert_eq!(fs::read(second.join("Data").join(voice("one"))).unwrap(), b"first");
+        // The same size, so only its time tells it changed.
+        fs::write(data.join(voice("two")), b"SECOND").unwrap();
+        let installed = fs::read(manifest(&game).unwrap()).unwrap();
+        add(&mut game, "patch", [(voice("three"), b"third".as_slice())]);
+        game.profile = Some(build(&game).unwrap());
+        let error = apply(&game).err().unwrap();
+        assert!(error.contains("modificado fora do gerenciador"), "{error}");
+        assert_eq!(fs::read(data.join(voice("two"))).unwrap(), b"SECOND");
+        assert!(!data.join(voice("three")).exists());
+        assert_eq!(fs::read(manifest(&game).unwrap()).unwrap(), installed);
+        // Undone after being applied: the untouched copies stay and the others return.
+        fs::write(data.join(voice("two")), b"second").unwrap();
+        drop(apply(&game).unwrap());
+        assert_eq!(fs::read(data.join(voice("one"))).unwrap(), b"first");
+        assert_eq!(fs::read(data.join(voice("two"))).unwrap(), b"second");
+        assert!(!data.join(voice("three")).exists());
+        assert_eq!(fs::read(manifest(&game).unwrap()).unwrap(), installed);
+        fs::remove_dir_all(directory(&game).unwrap()).unwrap();
+        fs::remove_dir_all(base).unwrap();
+    }
+    /// Voice packs: more files than the former limit, all in folders the game shares.
+    /// `PELIGAMES_TEST_MOD_FILES` and `PELIGAMES_TEST_MOD_BYTES` (per file) time a larger pack.
+    #[test]
+    fn a_voice_pack_with_thousands_of_files_installs_and_leaves() {
+        let setting = |name: &str, default: usize| std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default);
+        let count = setting("PELIGAMES_TEST_MOD_FILES", 12_000);
+        let content = vec![b'v'; setting("PELIGAMES_TEST_MOD_BYTES", 5)];
+        let base = std::env::temp_dir().join(format!("peligames-voices-{}", uuid::Uuid::new_v4()));
+        let mut game = skyrim(&base, "symlink");
+        let root = folder(&game).unwrap();
+        let id = add(&mut game, "voices", (0..count).map(|index| (format!("sound/voice/skyrim.esm/type{:03}/line_{index:06}.fuz", index % 150), content.as_slice())));
 
         let mut start = std::time::Instant::now();
         let mut step = |name: &str| { eprintln!("TIMING {name}: {:.1}s", start.elapsed().as_secs_f64()); start = std::time::Instant::now(); };

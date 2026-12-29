@@ -34,7 +34,7 @@
   ],
   "changes": [
     {
-      "version": "0.2.6",
+      "version": "0.2.7",
       "notes": {
         "pt-BR": [
           "Mods maiores que 2 GB podem ser baixados e instalados; o limite agora é o espaço livre no disco.",
@@ -42,7 +42,9 @@
           "Pacotes com dezenas de milhares de arquivos, como dublagens, instalam bem mais rápido.",
           "A fila de downloads mostra a porcentagem e a velocidade.",
           "Downloads que param no meio continuam de onde estavam, mesmo depois de fechar o programa.",
-          "O programa continua respondendo enquanto um mod grande é importado, instalado ou removido."
+          "O programa continua respondendo enquanto um mod grande é importado, instalado ou removido.",
+          "Ligar, desligar ou instalar um mod reaproveita os arquivos dos que não mudaram.",
+          "Abrir com mods volta a funcionar nos jogos adicionados pelo PeliGames."
         ],
         "en": [
           "Mods larger than 2 GB can be downloaded and installed; the limit is now the free disk space.",
@@ -50,7 +52,9 @@
           "Packages with tens of thousands of files, such as voice packs, install much faster.",
           "The download queue shows the percentage and the speed.",
           "Downloads that stop halfway go on from where they were, even after closing the program.",
-          "The program keeps responding while a large mod is imported, installed or removed."
+          "The program keeps responding while a large mod is imported, installed or removed.",
+          "Turning a mod on or off, or installing one, reuses the files of those that did not change.",
+          "Play with mods works again for games added through PeliGames."
         ]
       }
     },

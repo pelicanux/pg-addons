@@ -8,8 +8,7 @@ pub(super) fn refresh(game: &mut NexusGame) -> Result<bool, String> {
         return Ok(false);
     }
     let entries = installed_library::list(false)?;
-    let path = game.game["path"].as_str().unwrap_or("");
-    let entry = entries.iter().find(|entry| entry.path == path).ok_or(
+    let entry = registered(&entries, &game.game).ok_or(
         "Este jogo não está mais registrado na biblioteca PeliGames. Atualize a biblioteca.",
     )?;
     let changed = game.compat_data != entry.prefix
@@ -19,6 +18,16 @@ pub(super) fn refresh(game: &mut NexusGame) -> Result<bool, String> {
     apply(game, entry);
     Ok(changed)
 }
+/// The entry of the game: by its id, or by its folder when it was added again.
+fn registered<'a>(entries: &'a [installed_library::InstalledEntry], game: &serde_json::Value) -> Option<&'a installed_library::InstalledEntry> {
+    let id = game["path"].as_str().or(game["id"].as_str()).unwrap_or("");
+    entries.iter().find(|entry| entry.path == id).or_else(|| {
+        let folder = fs::canonicalize(game["directory"].as_str()?).ok()?;
+        let mut same = entries.iter().filter(|entry| entry.launcher == "PeliGames"
+            && fs::canonicalize(&entry.directory).is_ok_and(|other| other == folder));
+        same.next().filter(|_| same.next().is_none())
+    })
+}
 fn apply(game: &mut NexusGame, entry: &installed_library::InstalledEntry) {
     game.compat_data = entry.prefix.clone();
     game.proton = entry.proton.clone();
@@ -26,8 +35,9 @@ fn apply(game: &mut NexusGame, entry: &installed_library::InstalledEntry) {
     game.game["proton"] = entry.proton.clone().into();
 }
 pub(super) fn runner(game: &NexusGame) -> Result<(PathBuf, PathBuf), String> {
-    if game.game["launcher"] != "PeliGames" {
-        return super::nexus_deployment::validate_runner(&game.compat_data, &game.proton);
+    let existing = super::nexus_deployment::validate_runner(&game.compat_data, &game.proton);
+    if existing.is_ok() || game.game["launcher"] != "PeliGames" {
+        return existing;
     }
     // Validate both choices before creating the new folder. Wine/UMU initializes it.
     let proton = game_installation::validate_proton(&game.proton)?;
@@ -59,6 +69,37 @@ mod tests {
         assert_eq!(game.proton, "/new-runner");
         assert_eq!(game.game["prefix"], "/new-prefix");
         assert_eq!(game.profile.as_deref(), Some("keep-profile"));
+    }
+    #[test]
+    fn a_game_opened_from_the_launcher_is_found_by_its_id_or_folder() {
+        let folder = std::env::temp_dir();
+        let entry = |path: &str| -> installed_library::InstalledEntry {
+            serde_json::from_value(json!({"name":"Game","path":path,"directory":folder,"executable":"/game/game.exe",
+                "prefix":"/prefix","proton":"/runner","launcher":"PeliGames"})).unwrap()
+        };
+        let entries = [entry("peligames:one"), entry("peligames:two")];
+        let found = |game: serde_json::Value, count: usize| registered(&entries[..count], &game).map(|entry| entry.path.as_str());
+        assert_eq!(found(json!({"id":"peligames:two","directory":folder}), 2), Some("peligames:two"));
+        assert_eq!(found(json!({"path":"peligames:one"}), 2), Some("peligames:one"));
+        assert_eq!(found(json!({"id":"peligames:old","directory":folder}), 1), Some("peligames:one"));
+        assert_eq!(found(json!({"id":"peligames:old","directory":folder}), 2), None, "two games in one folder");
+    }
+    #[test]
+    fn the_prefix_in_use_by_the_game_is_kept() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("peligames-nexus-used-prefix-{}", uuid::Uuid::new_v4()));
+        let (prefix, proton) = (root.join("prefix"), root.join("runner"));
+        fs::create_dir_all(prefix.join("drive_c")).unwrap();
+        fs::write(prefix.join("system.reg"), b"registry").unwrap();
+        std::os::unix::fs::symlink(".", prefix.join("pfx")).unwrap();
+        fs::create_dir_all(&proton).unwrap();
+        fs::write(proton.join("proton"), b"#!/bin/sh\n").unwrap();
+        fs::set_permissions(proton.join("proton"), fs::Permissions::from_mode(0o755)).unwrap();
+        let mut game = game();
+        game.compat_data = prefix.to_string_lossy().into();
+        game.proton = proton.to_string_lossy().into();
+        assert_eq!(runner(&game).unwrap().0, fs::canonicalize(&prefix).unwrap());
+        fs::remove_dir_all(root).unwrap();
     }
     #[test]
     fn registered_launch_creates_only_the_selected_prefix_and_validates_runner_first() {

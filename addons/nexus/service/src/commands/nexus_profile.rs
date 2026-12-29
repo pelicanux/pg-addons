@@ -222,7 +222,9 @@ pub(super) fn build(game: &NexusGame) -> Result<String, String> {
 pub(super) fn discard(game: &NexusGame, revision: &str) {
     if uuid::Uuid::parse_str(revision).is_ok() {
         if let Ok(dir) = directory(game) {
-            let _ = fs::remove_dir_all(dir.join("profiles").join(revision));
+            let profile = dir.join("profiles").join(revision);
+            let _ = fs::remove_file(super::nexus_reuse::record(&profile));
+            let _ = fs::remove_dir_all(profile);
             // Keep VFS writable layers: they can contain game-generated/user files.
         }
     }

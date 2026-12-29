@@ -139,6 +139,16 @@ fn no_request_nears_the_limit_of_the_host_with_a_real_large_mod() {
     let item = svc.rt.block_on(api::get_game(&game_id)).unwrap().unwrap().mods.remove(0);
     assert!(item.installed && item.enabled);
     view(&mut svc, "installed");
+    // What does not change is neither extracted nor written again.
+    let small = library.parent().unwrap().join("downloads/partial/one/small.zip");
+    let mut writer = zip::ZipWriter::new(fs::File::create(&small).unwrap());
+    writer.start_file("sound/voice/small.esp/type/line.fuz", zip::write::FileOptions::default()).unwrap();
+    std::io::Write::write_all(&mut writer, b"voice").unwrap();
+    writer.finish().unwrap();
+    svc.rt.block_on(api::import_archive(&game_id, small.to_str().unwrap())).unwrap();
+    let small = svc.rt.block_on(api::get_game(&game_id)).unwrap().unwrap().mods.pop().unwrap();
+    run(&mut svc, &mut view, format!("mods.install.{}", safe_id(&small.id)), None);
+    run(&mut svc, &mut view, format!("mods.remove.{}", safe_id(&small.id)), None);
     run(&mut svc, &mut view, format!("mods.remove.{}", safe_id(&mod_id)), None);
     assert!(slowest < Duration::from_secs(20), "{slowest:?}");
     assert!(archive.is_file());

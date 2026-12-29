@@ -30,8 +30,8 @@ pub(in crate::native) fn handle_action(
         return Ok(Some(json!({ "ok": true })));
     }
     if id == LAUNCH {
-        svc.rt.block_on(api::launch_game(game_id)).map_err(|e| rpc_err(&e))?;
-        return Ok(Some(json!({ "ok": true })));
+        let game_id = game_id.to_owned();
+        return deployment_job::start(svc, false, async move { api::launch_game(&game_id).await });
     }
     if id == STOP {
         svc.rt.block_on(api::stop_game(game_id)).map_err(|e| rpc_err(&e))?;
