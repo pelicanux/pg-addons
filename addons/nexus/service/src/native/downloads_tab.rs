@@ -154,8 +154,8 @@ fn card(t: &UiText, game: &GameView, download: &Download) -> Control {
     };
     let name = truncate_chars(&download.name, 160);
     let mut body = Vec::new();
-    if is_active_status(&download.status) {
-        body.push(progress(download));
+    if is_working(&download.status) {
+        body.push(progress(t, download));
     }
     if let Some(error) = &download.error {
         body.push(text(&truncate_chars(error, 280)));
@@ -173,19 +173,23 @@ fn card(t: &UiText, game: &GameView, download: &Download) -> Control {
     }
 }
 
-/// A queued file may already know its size, but nothing has arrived yet.
-fn progress(download: &Download) -> Control {
-    let (current, total) = if download.status == "downloading" {
-        (download.received, download.total.unwrap_or_default())
-    } else {
-        (0, 0)
-    };
-    let detail = match (download.status.as_str(), total) {
-        ("downloading", 0) => format_bytes(current),
-        ("downloading", _) => format!("{} / {}", format_bytes(current), format_bytes(total)),
-        _ => String::new(),
-    };
-    Control::Progress { label: String::new(), detail, current, total }
+/// Something is happening now, as opposed to waiting for its turn or for the person.
+fn is_working(status: &str) -> bool {
+    matches!(status, "preparing" | "downloading" | "verifying" | "importing" | "installing")
+}
+
+/// How much has arrived, and the percentage with the speed. Only a download has them.
+fn progress(t: &UiText, download: &Download) -> Control {
+    if download.status != "downloading" {
+        return Control::Progress { label: String::new(), detail: String::new(), current: 0, total: 0 };
+    }
+    let size = |bytes| format_bytes(bytes).replace('.', t.pick(",", "."));
+    let (current, total) = (download.received, download.total.unwrap_or_default());
+    let label = if total > 0 { format!("{} / {}", size(current), size(total)) } else { size(current) };
+    let percent = (total > 0).then(|| format!("{}%", current.min(total) * 100 / total));
+    let speed = download.speed.map(|speed| format!("{}/s", size(speed)));
+    let detail = percent.into_iter().chain(speed).collect::<Vec<_>>().join(" · ");
+    Control::Progress { label, detail, current, total }
 }
 
 fn card_actions(t: &UiText, game: &GameView, download: &Download) -> Vec<Control> {
@@ -279,5 +283,26 @@ pub(super) fn requirements_subpage(
         back_label: t.pick("Voltar", "Back").into(),
         fullscreen: false,
         sections,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn a_download_says_its_percentage_and_speed() {
+        let mut download = Download {
+            id: "a".into(), domain: "skyrimspecialedition".into(), mod_id: 1, file_id: 1, game_id: None, name: "sound.zip".into(),
+            status: "downloading".into(), received: 512 << 20, speed: Some(3 << 20), total: Some(2 << 30), error: None,
+            requirements: None, auto_install: false, mod_entry_id: None, collection: None,
+        };
+        let shown = |download: &Download| match progress(&UiText::from_lang("pt-BR"), download) {
+            Control::Progress { label, detail, .. } => (label, detail),
+            _ => unreachable!(),
+        };
+        assert_eq!(shown(&download), ("512,0 MB / 2,00 GB".into(), "25% · 3,0 MB/s".into()));
+        (download.total, download.speed) = (None, None);
+        assert_eq!(shown(&download), ("512,0 MB".into(), String::new()));
+        assert!(is_working("importing") && !is_working("queued") && !is_working("waiting"));
     }
 }

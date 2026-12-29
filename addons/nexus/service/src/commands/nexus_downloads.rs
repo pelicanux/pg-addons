@@ -20,6 +20,9 @@ pub struct Download {
     pub name: String,
     pub status: String,
     pub received: u64,
+    /// Bytes per second, once it is known.
+    #[serde(skip)]
+    pub speed: Option<u64>,
     pub total: Option<u64>,
     pub error: Option<String>,
     pub requirements: Option<super::nexus_catalog::Requirements>,
@@ -233,7 +236,7 @@ pub fn receive(app: &crate::tauri::AppHandle, value: &str) -> Result<(), String>
                         game_id: None,
                         name: "Nexus Mods".into(),
                         status: "error".into(),
-                        received: 0,
+                        received: 0, speed: None,
                         total: None,
                         error: Some(error.clone()),
                         requirements: None,
@@ -374,7 +377,7 @@ fn receive_inner(app: &crate::tauri::AppHandle, value: &str) -> Result<(), Strin
             game_id: game_id.clone(),
             name: format!("Mod {} · arquivo {}", request.mod_id, request.file_id),
             status: "waiting".into(),
-            received: 0,
+            received: 0, speed: None,
             total: None,
             error: None,
             requirements: None,
@@ -588,6 +591,8 @@ async fn transfer(
     });
     let mut received = 0u64;
     let mut reported = Instant::now();
+    let mut meter = super::nexus_speed::Meter::default();
+    meter.record(0, reported);
     while let Some(chunk) = responsive(
         async {
             response
@@ -605,8 +610,9 @@ async fn transfer(
             .write_all(&chunk)
             .map_err(|_| "Não foi possível salvar o arquivo. Verifique o espaço disponível.")?;
         if reported.elapsed() > Duration::from_millis(200) {
-            update(app, id, |info| info.received = received);
             reported = Instant::now();
+            let speed = meter.record(received, reported);
+            update(app, id, |info| (info.received, info.speed) = (received, speed));
         }
     }
     if received == 0
@@ -743,7 +749,7 @@ async fn prepare_download(
                     "authorizing"
                 }
                 .into(),
-                received: 0,
+                received: 0, speed: None,
                 total: None,
                 error: None,
                 requirements: Some(details.requirements),
@@ -886,7 +892,7 @@ pub(super) async fn queue_collection(app: &crate::tauri::AppHandle, game_id: &st
                     domain: domain.into(), mod_id: item.mod_id, file_id: item.file_id,
                     game_id: Some(game_id.into()),
                     name: if item.file_name.is_empty() { item.name.clone() } else { item.file_name.clone() },
-                    status: "queued".into(), received: 0, total: item.size, error: None, requirements: None,
+                    status: "queued".into(), received: 0, speed: None, total: item.size, error: None, requirements: None,
                     auto_install: true, mod_entry_id: None, collection: Some(collection.into()),
                 },
                 request: if account.is_premium { Some(nxm::parse(&format!("nxm://{domain}/mods/{}/files/{}", item.mod_id, item.file_id))?) } else { None },
@@ -1361,7 +1367,7 @@ mod browser_tests {
 
     fn download(status: &str) -> Download {
         Download { id: "test".into(), domain: "cyberpunk2077".into(), mod_id: 4197, file_id: 1,
-            game_id: Some("game".into()), name: "TweakXL".into(), status: status.into(), received: 0,
+            game_id: Some("game".into()), name: "TweakXL".into(), status: status.into(), received: 0, speed: None,
             total: None, error: None, requirements: None, auto_install: false, mod_entry_id: None, collection: None }
     }
 
