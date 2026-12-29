@@ -34,7 +34,7 @@
   ],
   "changes": [
     {
-      "version": "0.2.5",
+      "version": "0.2.6",
       "notes": {
         "pt-BR": [
           "Mods maiores que 2 GB podem ser baixados e instalados; o limite agora é o espaço livre no disco.",

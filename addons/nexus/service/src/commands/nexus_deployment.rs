@@ -671,11 +671,21 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     let mut next = Deployment { method: game.deploy_method, ..Default::default() };
     let managed: BTreeSet<PathBuf> = if old.method == super::nexus_deploy_methods::Method::Vfs { BTreeSet::new() } else { old.targets.values().map(PathBuf::from).collect() };
     let names = CaseIndex::default();
-    for entry in walkdir::WalkDir::new(&runtime) {
-        let entry = entry.map_err(|e| e.to_string())?;
-        if !entry.file_type().is_file() {
-            continue;
-        }
+    let entries = walkdir::WalkDir::new(&runtime).into_iter()
+        .filter(|entry| entry.as_ref().map_or(true, |entry| entry.file_type().is_file()))
+        .collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
+    let old_physical: BTreeSet<_> = if old.method == super::nexus_deploy_methods::Method::Vfs { BTreeSet::new() } else { old.files.keys().cloned().collect() };
+    // Copy can take long for big mods; links are near instant but reported the same way.
+    let phase = if game.deploy_method == super::nexus_deploy_methods::Method::Copy { "copy" } else { "link" };
+    // Reading the files to check them takes longer than placing them: each step counts.
+    let targets = {
+        let new = entries.iter().filter_map(|entry| entry.path().strip_prefix(&runtime).ok()).map(|path| path.to_string_lossy());
+        entries.len() + old_physical.len() - new.filter(|path| old_physical.contains(path.as_ref())).count()
+    };
+    let steps = entries.len() + 2 * targets;
+    let mut progress = super::nexus_progress::Reporter::new(phase, steps);
+    for (index, entry) in entries.iter().enumerate() {
+        progress.completed(index);
         let path = entry
             .path()
             .strip_prefix(&runtime)
@@ -692,13 +702,13 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     }
     // Files written by this deployment are managed too while the old spelling is removed.
     let managed: BTreeSet<PathBuf> = managed.into_iter().chain(next.targets.values().map(PathBuf::from)).collect();
-    let old_physical: BTreeSet<_> = if old.method == super::nexus_deploy_methods::Method::Vfs { BTreeSet::new() } else { old.files.keys().cloned().collect() };
     let all: BTreeSet<_> = old_physical.iter().chain(next.files.keys()).cloned().collect();
     let replacers = replacer_targets(game);
     // Originals replaced now, and replaced originals the game changed back
     // (update or file verification): the game's file becomes the new original.
     let (mut replace, mut refresh) = (BTreeSet::new(), BTreeSet::new());
-    for path in &all {
+    for (index, path) in all.iter().enumerate() {
+        progress.completed(entries.len() + index);
         let dest = destination_managed(&root, &module, path, &game.compat_data, &managed, &names)?;
         if fs::symlink_metadata(&dest).is_err() {
             continue;
@@ -735,12 +745,9 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
     };
     let stored_originals = originals(game)?;
     fs::create_dir_all(&tx.backup).map_err(|e| e.to_string())?;
-    // Copy can take long for big mods; links are near instant but reported the same way.
-    let phase = if game.deploy_method == super::nexus_deploy_methods::Method::Copy { "copy" } else { "link" };
-    let total = all.len();
-    let mut progress = super::nexus_progress::Reporter::new(phase, total);
+    let checked = entries.len() + all.len();
     for (index, path) in all.into_iter().enumerate() {
-        progress.completed(index);
+        progress.completed(checked + index);
         if game.deploy_method == super::nexus_deploy_methods::Method::Vfs && !old_physical.contains(&path) {continue;}
         let dest = destination_managed(&root, &module, &path, &game.compat_data, &managed, &names)?;
         // The game's own file is back and no mod replaces it any more: keep it.
@@ -780,7 +787,7 @@ pub(super) fn apply(game: &NexusGame) -> Result<Transaction, String> {
         }
         names.refresh(&dest);
     }
-    progress.completed(total);
+    progress.completed(steps);
     if game.deploy_method != super::nexus_deploy_methods::Method::Vfs {super::nexus_activation::timestamps(game, &module, &runtime)?;}
     super::nexus_gamebryo::backdate(&root, &module)?;
     let temporary = tx.backup.join("manifest.tmp");
@@ -1597,6 +1604,20 @@ mod launch_timing_tests {
 mod large_mod_tests {
     use super::*;
     use std::io::Write;
+    /// Applies with a count that only goes up and ends at its total, checks of the files included.
+    fn apply_reported(game: &NexusGame) {
+        let reports = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let kept = std::sync::Arc::clone(&reports);
+        let report = std::sync::Arc::new(move |progress: peligames_addon_kit::protocol::TransferProgress| {
+            kept.lock().unwrap().push((progress.downloaded, progress.total.unwrap()));
+        });
+        let work = super::super::nexus_progress::track(report, async { apply(game).unwrap().commit() });
+        tokio::runtime::Builder::new_current_thread().build().unwrap().block_on(work);
+        let reports = reports.lock().unwrap();
+        let (last, total) = *reports.last().unwrap();
+        assert_eq!(last, total);
+        assert!(reports.windows(2).all(|pair| pair[0].0 <= pair[1].0 && pair[1].1 == total));
+    }
     /// Voice packs: more files than the former limit, all in folders the game shares.
     /// `PELIGAMES_TEST_MOD_FILES` and `PELIGAMES_TEST_MOD_BYTES` (per file) time a larger pack.
     #[test]
@@ -1637,7 +1658,7 @@ mod large_mod_tests {
         game.mods[0].installed_files = Some(planned.files);
         game.profile = Some(build(&game).unwrap());
         step("extração");
-        apply(&game).unwrap().commit();
+        apply_reported(&game);
         step("aplicação");
         let voice = root.join("Data/sound/voice/skyrim.esm/type007/line_000007.fuz");
         assert_eq!(fs::metadata(&voice).unwrap().len(), content.len() as u64);
@@ -1645,7 +1666,7 @@ mod large_mod_tests {
         step("conferência");
         game.mods[0].enabled = false;
         game.profile = Some(build(&game).unwrap());
-        apply(&game).unwrap().commit();
+        apply_reported(&game);
         step("remoção");
         assert!(!root.join("Data/sound/voice").exists());
         fs::remove_dir_all(directory(&game).unwrap()).unwrap();
