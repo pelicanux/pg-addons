@@ -34,6 +34,17 @@
   ],
   "changes": [
     {
+      "version": "0.2.9",
+      "notes": {
+        "pt-BR": [
+          "Abrir com mods agora respeita as opções do jogo no PeliGames, como MangoHud e limite de FPS."
+        ],
+        "en": [
+          "Playing with mods now follows the options of the game in PeliGames, such as MangoHud and the FPS limit."
+        ]
+      }
+    },
+    {
       "version": "0.2.8",
       "notes": {
         "pt-BR": [

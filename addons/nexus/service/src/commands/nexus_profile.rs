@@ -321,6 +321,13 @@ fn spawn_with_session(game: &NexusGame, mut command: Command, new_session: bool)
     if game.platform != "native" {
         command.env("WINEDEBUG", "-all,err+all,warn+seh,trace+loaddll");
     }
+    command
+        .env_remove("LD_LIBRARY_PATH")
+        .env_remove("LD_PRELOAD")
+        .env_remove("APPIMAGE")
+        .env_remove("APPDIR")
+        .env("PROTON_LOG","0");
+    if new_session { command = super::nexus_game_settings::apply(game, command); }
     let context = super::nexus_reports::launch_context(game, &command);
     log.write_all(context.as_bytes()).map_err(|e|e.to_string())?;
     if new_session {
@@ -329,12 +336,6 @@ fn spawn_with_session(game: &NexusGame, mut command: Command, new_session: bool)
         fs::write(logs.join("session-started-ms.txt"), started.as_millis().to_string()).map_err(|e|e.to_string())?;
     }
     drop(log);
-    command
-        .env_remove("LD_LIBRARY_PATH")
-        .env_remove("LD_PRELOAD")
-        .env_remove("APPIMAGE")
-        .env_remove("APPDIR")
-        .env("PROTON_LOG","0");
     crate::core::bounded_logs::capture(&mut command,&current)?;
     #[cfg(unix)]
     {

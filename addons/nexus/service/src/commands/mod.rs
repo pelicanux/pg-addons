@@ -22,6 +22,7 @@ pub mod nexus_download_watch;
 pub mod nexus_downloads;
 pub mod nexus_durable;
 pub mod nexus_fomod;
+mod nexus_game_settings;
 pub mod nexus_gamebryo;
 pub mod nexus_launch_options;
 pub mod nexus_load_order;
