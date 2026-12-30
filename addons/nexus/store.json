@@ -34,6 +34,17 @@
   ],
   "changes": [
     {
+      "version": "0.2.10",
+      "notes": {
+        "pt-BR": [
+          "Valheim com mods não fica mais lento em sessões Wayland: jogos nativos abrem em X11, como na Steam."
+        ],
+        "en": [
+          "Valheim with mods is no longer slow in Wayland sessions: native games open in X11, as in Steam."
+        ]
+      }
+    },
+    {
       "version": "0.2.9",
       "notes": {
         "pt-BR": [
