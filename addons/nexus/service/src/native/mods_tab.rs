@@ -9,8 +9,8 @@ pub(super) use actions::{handle_action, resolve_mod_id};
 use peligames_addon_kit::native_ui::{ActionTile, Category, Control, ReorderItem, Section, StatusTone, SwitchStyle};
 
 pub(super) const ID: &str = "mods";
-const LAUNCH: &str = "mods.launch.primary";
-const STOP: &str = "mods.stop_game";
+pub(super) const LAUNCH: &str = "mods.launch.primary";
+pub(super) const STOP: &str = "mods.stop_game";
 
 pub(super) fn category(t: &UiText, state: &UiState, game: &GameView, warning: Option<Control>) -> Category {
     let mut controls: Vec<Control> = warning.into_iter().collect();

@@ -34,6 +34,17 @@
   ],
   "changes": [
     {
+      "version": "0.2.8",
+      "notes": {
+        "pt-BR": [
+          "Jogos com mods ligados ganham o botão Com mods na capa, na biblioteca e na tela cheia. Precisa da versão nova do PeliGames."
+        ],
+        "en": [
+          "Games with mods turned on have a With mods button on the cover, in the library and in full screen. It needs the new version of PeliGames."
+        ]
+      }
+    },
+    {
       "version": "0.2.7",
       "notes": {
         "pt-BR": [

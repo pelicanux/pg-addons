@@ -2,6 +2,7 @@
 mod busy;
 mod catalog_pages;
 mod copies;
+mod covers;
 mod download_queue;
 mod game_pages;
 mod log_page;

@@ -1480,6 +1480,18 @@ pub(super) fn log_game(game_id: &str) -> Result<NexusGame, String> {
     uuid::Uuid::parse_str(game_id).map_err(|_| "Identificador de jogo inválido.")?;
     log_game_at(&root()?.join("library.json"), game_id)
 }
+/// Every game of the last committed snapshot; none before the first mod.
+pub(super) fn committed() -> Result<Vec<NexusGame>, String> {
+    let bytes = match fs::read(root()?.join("library.json")) {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        read => read.map_err(|error| error.to_string())?,
+    };
+    let mut games = serde_json::from_slice::<Workspace>(&bytes).map_err(|error| format!("Biblioteca de mods inválida: {error}"))?.games;
+    for game in &mut games {
+        game.adapter = game.nexus_domain.clone();
+    }
+    Ok(games)
+}
 fn log_game_at(index: &Path, game_id: &str) -> Result<NexusGame, String> {
     let bytes = fs::read(index).map_err(|error| {
         if error.kind() == std::io::ErrorKind::NotFound {

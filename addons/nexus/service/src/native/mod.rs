@@ -4,6 +4,7 @@ mod backup;
 pub(crate) mod catalog;
 mod connection;
 mod controls;
+mod covers;
 mod deployment_job;
 pub(crate) mod dialogs;
 mod dispatch;
@@ -115,6 +116,7 @@ impl Service {
                 }
                 self.run_action(req)
             }
+            "native.covers" => covers::answer(params),
             "job.inspect" => {
                 let id = params
                     .pointer("/request/id")

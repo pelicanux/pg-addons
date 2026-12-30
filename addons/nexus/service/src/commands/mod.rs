@@ -11,6 +11,7 @@ pub mod nexus_browser;
 mod nexus_case_index;
 pub mod nexus_catalog;
 pub mod nexus_collections;
+pub(crate) mod nexus_covers;
 pub mod nexus_crash_logs;
 pub mod nexus_crimson;
 pub mod nexus_dependency_order;
