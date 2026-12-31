@@ -256,7 +256,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "nexus",
-        "version": "0.2.8",
+        "version": "0.2.9",
         "name": "Nexus Mods",
         "summary": "Install, order and turn mods on or off, from Nexus Mods or from your own files.",
         "author": "PeliGames contributors",
@@ -336,6 +336,17 @@
           }
         ],
         "changes": [
+          {
+            "version": "0.2.9",
+            "notes": {
+              "pt-BR": [
+                "Abrir com mods agora respeita as opções do jogo no PeliGames, como MangoHud e limite de FPS."
+              ],
+              "en": [
+                "Playing with mods now follows the options of the game in PeliGames, such as MangoHud and the FPS limit."
+              ]
+            }
+          },
           {
             "version": "0.2.8",
             "notes": {
@@ -423,9 +434,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.1/nexus-0.2.8-linux-x86_64.pg",
-          "sha256": "346045db888cd25801a0da1cc53a07136796704ca91e1d9a457150e0aab0566f",
-          "bytes": 9336566
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.2/nexus-0.2.9-linux-x86_64.pg",
+          "sha256": "e74b64dd892f7089d25bf331715c504072dc15b8e949e07b425b2a5db9bd6f89",
+          "bytes": 9344736
         }
       }
     },
