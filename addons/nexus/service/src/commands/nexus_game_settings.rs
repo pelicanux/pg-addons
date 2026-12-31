@@ -26,28 +26,8 @@ struct Profile {
     extra_args: Vec<String>,
 }
 
-/// The command that starts `game` as the launcher and Steam would.
+/// The command that starts `game` as the launcher would, or `command` as it is.
 pub(super) fn apply(game: &NexusGame, command: Command) -> Command {
-    let mut command = with_options(game, command);
-    if game.platform == "native" && std::env::var_os("DISPLAY").is_some() {
-        prefer_x11(&mut command);
-    }
-    command
-}
-
-/// Steam opens the native games in X11. Some of them, such as Valheim, choose Wayland when they
-/// can and get slow there. Whoever asks for a system in the options of the game keeps it.
-fn prefer_x11(command: &mut Command) {
-    const DRIVER: &str = "SDL_VIDEODRIVER";
-    const WAYLAND: &str = "WAYLAND_DISPLAY";
-    let chosen = command.get_envs().any(|(key, value)| value.is_some() && (key == DRIVER || key == WAYLAND))
-        || command.get_args().any(|word| word == "-force-wayland");
-    if !chosen {
-        command.env(DRIVER, "x11").env_remove(WAYLAND);
-    }
-}
-
-fn with_options(game: &NexusGame, command: Command) -> Command {
     let folder = game.game["directory"].as_str().map(Path::new);
     let found = dirs::data_dir()
         .zip(folder)
@@ -130,25 +110,6 @@ mod tests {
     fn value(command: &Command, name: &str) -> Option<Option<String>> {
         let found = command.get_envs().find(|(key, _)| *key == name)?;
         Some(found.1.map(|value| value.to_string_lossy().into_owned()))
-    }
-
-    #[test]
-    fn a_native_game_opens_in_x11_unless_the_options_choose() {
-        let mut command = Command::new("game");
-        prefer_x11(&mut command);
-        assert_eq!(value(&command, "SDL_VIDEODRIVER"), Some(Some("x11".into())));
-        assert_eq!(value(&command, "WAYLAND_DISPLAY"), Some(None));
-
-        let mut command = Command::new("game");
-        command.env("SDL_VIDEODRIVER", "wayland");
-        prefer_x11(&mut command);
-        assert_eq!(value(&command, "SDL_VIDEODRIVER"), Some(Some("wayland".into())));
-        assert_eq!(value(&command, "WAYLAND_DISPLAY"), None);
-
-        let mut command = Command::new("game");
-        command.arg("-force-wayland");
-        prefer_x11(&mut command);
-        assert_eq!(command.get_envs().count(), 0);
     }
 
     #[test]
