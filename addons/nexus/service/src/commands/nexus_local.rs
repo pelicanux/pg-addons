@@ -396,6 +396,8 @@ pub struct ContextSupport {
     pub detected_name: Option<String>,
     pub detected_domain: Option<String>,
     pub has_existing_mods: bool,
+    /// The game is a managed one, but the folder does not have all of it.
+    pub incomplete: Option<super::nexus_discovery::Incomplete>,
 }
 
 pub(crate) fn domain_targets(domain: &str) -> Vec<(String, Option<String>)> {
@@ -427,7 +429,12 @@ pub(crate) fn inspect_context_support(
     };
     let _lock = STORAGE.lock().map_err(|e| e.to_string())?;
     let data = load()?;
-    Ok(Some(inspect_context_support_with_data(dir, &data)))
+    let mut support = inspect_context_support_with_data(dir, &data);
+    if support.detected_domain.is_none() {
+        let name = ctx.game_name.as_deref().unwrap_or_default();
+        support.incomplete = super::nexus_discovery::incomplete(&support.directory, name);
+    }
+    Ok(Some(support))
 }
 
 fn inspect_context_support_with_data(dir: &Path, data: &Workspace) -> ContextSupport {
@@ -463,6 +470,7 @@ fn inspect_context_support_with_data(dir: &Path, data: &Workspace) -> ContextSup
         detected_name: definition.map(|d| d.name.clone()),
         detected_domain: definition.map(|d| d.domain.clone()),
         has_existing_mods: has_entry_mods || has_disk_mods,
+        incomplete: None,
     }
 }
 

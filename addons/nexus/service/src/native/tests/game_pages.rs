@@ -85,6 +85,10 @@ fn unsupported_game_only_says_so_and_writes_nothing() {
     assert_eq!(ids(&view), ["mods", "management"]);
     assert!(shown(&view, "mods").contains("Unsupported Sandbox ainda não tem suporte a mods"));
     assert!(shown(&view, "management").contains("conn.login.primary"));
+    let managed = json!({ "language": "pt-BR", "directory": game_dir, "native_game": false, "game_name": "Clair Obscur: Expedition 33" });
+    let incomplete = shown(&call_view(&mut svc, &host, &managed), "mods");
+    assert!(incomplete.contains("O jogo não está completo nesta pasta") && incomplete.contains("Shipping.exe"));
+    assert!(!incomplete.contains("ainda não tem suporte"));
     assert!(!serde_json::to_string(&view).unwrap().contains("\"enabled\":false"), "no dead ends");
     assert!(!comp.join("library.json").exists() || {
         let saved = fs::read_to_string(comp.join("library.json")).unwrap();

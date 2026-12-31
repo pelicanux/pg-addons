@@ -143,6 +143,28 @@ pub(super) fn resolve(source: &Path) -> Result<(PathBuf, Option<Definition>), St
     Ok((initial, None))
 }
 
+/// What a folder lacks to be the game that its name says.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Incomplete {
+    pub name: String,
+    pub file: String,
+}
+
+/// The managed game called `name` whose files are not all in `root`. Only for a folder that
+/// `resolve` did not identify: the name never decides which game it is, just what is said of it.
+pub(super) fn incomplete(root: &Path, name: &str) -> Option<Incomplete> {
+    let plain = |name: &str| name.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
+    let wanted = plain(name);
+    if wanted.is_empty() { return None; }
+    registry().definitions.into_iter().filter(|definition| definition.vortex_supported && plain(&definition.name) == wanted)
+        .find_map(|definition| {
+            let missing = std::iter::once(&definition.executable).chain(&definition.required)
+                .find(|relative| !locate(root, relative).is_some_and(|file| file.is_file()))?;
+            let file = missing.rsplit('/').next().unwrap_or(missing).to_owned();
+            Some(Incomplete { name: definition.name.clone(), file })
+        })
+}
+
 pub(crate) fn supported_domain(source: &Path) -> Option<(PathBuf, String)> {
     let Ok((root, Some(def))) = resolve(source) else {
         return None;
@@ -206,6 +228,20 @@ mod tests {
         let file = root.join(path);
         fs::create_dir_all(file.parent().unwrap()).unwrap();
         fs::write(file, bytes).unwrap();
+    }
+    #[test]
+    fn a_folder_without_the_game_tells_which_file_is_missing() {
+        let root = std::env::temp_dir().join(format!("incomplete-{}", uuid::Uuid::new_v4()));
+        put(&root, "Expedition33_Steam.exe", b"MZfixture");
+        let missing = incomplete(&root, "Clair Obscur™ Expedition 33").unwrap();
+        assert_eq!(missing.name, "Clair Obscur: Expedition 33");
+        assert!(missing.file.eq_ignore_ascii_case("SandFall-Win64-Shipping.exe"));
+        assert_eq!(incomplete(&root, "Expedition"), None, "part of a name is not a name");
+        assert_eq!(incomplete(&root, "™"), None);
+        put(&root, "Sandfall/Binaries/Win64/SandFall-Win64-Shipping.exe", b"MZfixture");
+        assert_eq!(incomplete(&root, "Clair Obscur: Expedition 33"), None);
+        assert_eq!(at(&root).unwrap().domain, "clairobscurexpedition33");
+        fs::remove_dir_all(root).unwrap();
     }
     #[test]
     fn crimson_recognizes_nested_executable_and_rejects_wrong_header_or_external_link() {

@@ -17,13 +17,26 @@ fn pages(t: &UiText, account: &api::AccountState, title: &str, reason: &str) -> 
     ]
 }
 
-/// A game without a mod module.
+/// A game without a mod module, or whose folder lacks the files that identify it.
 pub(super) fn game(
     t: &UiText,
     account: &api::AccountState,
     context: &ui::Context,
     support: &ContextSupport,
 ) -> Vec<ui::Category> {
+    if let Some(missing) = &support.incomplete {
+        return pages(
+            t,
+            account,
+            t.pick("O jogo não está completo nesta pasta", "The game is not complete in this folder"),
+            &t.pick(
+                "{name} tem suporte a mods, mas falta o arquivo {file}. Escolha o executável da pasta em que o jogo está instalado.",
+                "{name} has mod support, but the file {file} is missing. Choose the executable in the folder where the game is installed.",
+            )
+            .replace("{name}", &missing.name)
+            .replace("{file}", &missing.file),
+        );
+    }
     // The name the launcher shows, or the best one the folder offers.
     let name = context
         .game_name
