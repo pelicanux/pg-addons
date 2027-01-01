@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_api": 1,
   "id": "optiscaler",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "name": "OptiScaler",
   "summary": "Manage OptiScaler installations, official component channels and game configuration.",
   "author": "PeliGames contributors",

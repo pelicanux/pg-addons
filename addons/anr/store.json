@@ -45,6 +45,17 @@
   ],
   "changes": [
     {
+      "version": "0.2.2",
+      "notes": {
+        "pt-BR": [
+          "Aparece ao lado do nome do jogo, nos detalhes, quando está ligado nele."
+        ],
+        "en": [
+          "Shown beside the name of the game, in its details, while it is turned on there."
+        ]
+      }
+    },
+    {
       "version": "0.2.1",
       "notes": {
         "pt-BR": [

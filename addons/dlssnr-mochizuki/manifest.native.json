@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_api": 1,
   "id": "dlssnr-mochizuki",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "name": "DLSSNR \u00b7 Mochizuki",
   "summary": "Neural Rendering for Radeon GPUs through DLSSNR-AMD.",
   "author": "PeliGames contributors",

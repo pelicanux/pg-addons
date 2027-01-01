@@ -41,5 +41,17 @@
       "url": "https://github.com/optiscaler/OptiPatcher"
     }
   ],
-  "changes": []
+  "changes": [
+    {
+      "version": "0.2.3",
+      "notes": {
+        "pt-BR": [
+          "Aparece ao lado do nome do jogo, nos detalhes, quando está ligado nele."
+        ],
+        "en": [
+          "Shown beside the name of the game, in its details, while it is turned on there."
+        ]
+      }
+    }
+  ]
 }

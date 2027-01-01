@@ -43,6 +43,17 @@
   ],
   "changes": [
     {
+      "version": "0.1.11",
+      "notes": {
+        "pt-BR": [
+          "Ao lado do nome do jogo, só aparece quando está ligado nele."
+        ],
+        "en": [
+          "Shown beside the name of the game only while it is turned on there."
+        ]
+      }
+    },
+    {
       "version": "0.1.10",
       "notes": {
         "pt-BR": [

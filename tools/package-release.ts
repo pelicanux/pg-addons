@@ -3,12 +3,12 @@ import {mkdir,copyFile,cp,writeFile,readFile} from "node:fs/promises";
 import {peligames} from "./peligames";
 
 // Package only explicitly staged runtime files, never a developer's source tree.
-const [targetDir,outputDir,tag]=process.argv.slice(2);
-if(!targetDir||!outputDir||!tag||!/^[a-zA-Z0-9._-]+$/.test(tag))throw new Error("Usage: bun package-release.ts TARGET_DIR OUTPUT_DIR RELEASE_TAG");
+const [targetDir,outputDir,tag,...only]=process.argv.slice(2);
+if(!targetDir||!outputDir||!tag||!/^[a-zA-Z0-9._-]+$/.test(tag))throw new Error("Usage: bun package-release.ts TARGET_DIR OUTPUT_DIR RELEASE_TAG [ADDON...]");
 const root=resolve(import.meta.dir,"..");
 const output=resolve(outputDir);
 const kit=join(resolve(targetDir),"release/peligames-addon");
-const recipes=["optiscaler","anr","nexus","mangohud","dlssnr-mochizuki","gpu-screen-recorder","afmf","mako"];
+const recipes=["optiscaler","anr","nexus","mangohud","dlssnr-mochizuki","gpu-screen-recorder","afmf","mako"].filter(id=>!only.length||only.includes(id));
 const notices=join(root,"licenses/generated/Rust-Dependencies.txt");
 if(!await Bun.file(notices).exists())throw new Error("Generate the license notices first: bun tools/license-notices.ts");
 const entries=[];
