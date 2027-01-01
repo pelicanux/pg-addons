@@ -6,7 +6,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "optiscaler",
-        "version": "0.2.2",
+        "version": "0.2.3",
         "name": "OptiScaler",
         "summary": "Manage OptiScaler installations, official component channels and game configuration.",
         "author": "PeliGames contributors",
@@ -35,6 +35,11 @@
             "route": "game",
             "reset_category": "reset",
             "title": "Upscaling, frame generation and compatibility"
+          },
+          {
+            "target": "game-overview",
+            "route": "overview",
+            "title": "OptiScaler"
           }
         ],
         "dependencies": {},
@@ -89,13 +94,25 @@
             "url": "https://github.com/optiscaler/OptiPatcher"
           }
         ],
-        "changes": []
+        "changes": [
+          {
+            "version": "0.2.3",
+            "notes": {
+              "pt-BR": [
+                "Aparece ao lado do nome do jogo, nos detalhes, quando está ligado nele."
+              ],
+              "en": [
+                "Shown beside the name of the game, in its details, while it is turned on there."
+              ]
+            }
+          }
+        ]
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/optiscaler-0.2.2-linux-x86_64.pg",
-          "sha256": "a6a8b19f15d7c021168b0deccd5c7453e79358e8dd283386c74c627aaee66c89",
-          "bytes": 3822753
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.3/optiscaler-0.2.3-linux-x86_64.pg",
+          "sha256": "652784ef8ba907933a3ca3f45e8fc8303c9643e409d35e9a1c3ce65b412de7f3",
+          "bytes": 3823221
         }
       }
     },
@@ -104,7 +121,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "anr",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "name": "Apex Neural Rendering (ANR)",
         "summary": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
         "author": "PeliGames contributors",
@@ -137,6 +154,11 @@
               "en": "Frame generation by neural network, in place of DLSS frame generation.",
               "pt-BR": "Geração de quadros por rede neural, no lugar da geração de quadros DLSS."
             }
+          },
+          {
+            "target": "game-overview",
+            "route": "overview",
+            "title": "ANR"
           }
         ],
         "dependencies": {},
@@ -195,6 +217,17 @@
         ],
         "changes": [
           {
+            "version": "0.2.2",
+            "notes": {
+              "pt-BR": [
+                "Aparece ao lado do nome do jogo, nos detalhes, quando está ligado nele."
+              ],
+              "en": [
+                "Shown beside the name of the game, in its details, while it is turned on there."
+              ]
+            }
+          },
+          {
             "version": "0.2.1",
             "notes": {
               "pt-BR": [
@@ -245,9 +278,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/anr-0.2.1-linux-x86_64.pg",
-          "sha256": "de8de330b8ca17a021f7fffc6d5d2135f615575ed9c6a798ce08b1a37b6e0a15",
-          "bytes": 3786203
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.3/anr-0.2.2-linux-x86_64.pg",
+          "sha256": "7bb68ef47d42787a5613c84ca7b0951a90ac87d2aa3a7eebb62bf1de161623b0",
+          "bytes": 3789670
         }
       }
     },
@@ -256,7 +289,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "nexus",
-        "version": "0.2.9",
+        "version": "0.2.10",
         "name": "Nexus Mods",
         "summary": "Install, order and turn mods on or off, from Nexus Mods or from your own files.",
         "author": "PeliGames contributors",
@@ -336,6 +369,17 @@
           }
         ],
         "changes": [
+          {
+            "version": "0.2.10",
+            "notes": {
+              "pt-BR": [
+                "Quando a pasta não tem o jogo completo, o aviso diz qual arquivo falta, em vez de dizer que o jogo não é compatível."
+              ],
+              "en": [
+                "When the folder does not have the whole game, the notice says which file is missing, instead of saying that the game is not supported."
+              ]
+            }
+          },
           {
             "version": "0.2.9",
             "notes": {
@@ -434,9 +478,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.2/nexus-0.2.9-linux-x86_64.pg",
-          "sha256": "e74b64dd892f7089d25bf331715c504072dc15b8e949e07b425b2a5db9bd6f89",
-          "bytes": 9344736
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.3/nexus-0.2.10-linux-x86_64.pg",
+          "sha256": "b98ab9033f720729e935b917a9a6b005b6b7f495507305c138aa8a4154ba6b37",
+          "bytes": 9362192
         }
       }
     },
@@ -525,7 +569,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "dlssnr-mochizuki",
-        "version": "0.1.10",
+        "version": "0.1.11",
         "name": "DLSSNR · Mochizuki",
         "summary": "Neural Rendering for Radeon GPUs through DLSSNR-AMD.",
         "author": "PeliGames contributors",
@@ -620,6 +664,17 @@
         ],
         "changes": [
           {
+            "version": "0.1.11",
+            "notes": {
+              "pt-BR": [
+                "Ao lado do nome do jogo, só aparece quando está ligado nele."
+              ],
+              "en": [
+                "Shown beside the name of the game only while it is turned on there."
+              ]
+            }
+          },
+          {
             "version": "0.1.10",
             "notes": {
               "pt-BR": [
@@ -640,9 +695,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.0/dlssnr-mochizuki-0.1.10-linux-x86_64.pg",
-          "sha256": "feb6328d3dd5c3962e05cd2baaefa2d5eb5a72d5f851d45b069556a4e0c85dd9",
-          "bytes": 3764935
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.3/dlssnr-mochizuki-0.1.11-linux-x86_64.pg",
+          "sha256": "b0767265ca792af4de61adcac1971204716b843590d4a21cdeaa1cb5a67873ba",
+          "bytes": 3765116
         }
       }
     },
