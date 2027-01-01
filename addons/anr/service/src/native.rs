@@ -6,6 +6,7 @@ mod game_view;
 mod management;
 mod messages;
 mod options;
+mod overview;
 mod pages;
 mod record;
 mod reset;
@@ -73,6 +74,11 @@ pub(crate) fn view(
 ) -> Result<Value, RpcError> {
     let context = request.context;
     let t = Text::new(&context.language);
+    if context.overview {
+        let view = overview::view(t, open_game(&context).ok().as_ref());
+        ui::validate(&view).map_err(|e| error(e.to_string()))?;
+        return encode(&view);
+    }
     let (memory, once) = service.pages.show(&context);
     let in_game = has_game(&context);
     if !in_game {

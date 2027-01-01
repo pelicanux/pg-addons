@@ -36,6 +36,11 @@
         "en": "Frame generation by neural network, in place of DLSS frame generation.",
         "pt-BR": "Geração de quadros por rede neural, no lugar da geração de quadros DLSS."
       }
+    },
+    {
+      "target": "game-overview",
+      "route": "overview",
+      "title": "ANR"
     }
   ],
   "dependencies": {},

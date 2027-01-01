@@ -209,19 +209,13 @@ pub(super) fn overview(
     if !game.installed() {
         return Ok(None);
     }
-    let status = t.get(
-        if game
-            .inspection
-            .settings
-            .as_ref()
-            .is_some_and(|settings| settings.enabled)
-        {
-            "enabled"
-        } else {
-            "disabled"
-        },
-    );
-    Ok(Some(category(
+    let enabled = game
+        .inspection
+        .settings
+        .as_ref()
+        .is_some_and(|settings| settings.enabled);
+    let status = t.get(if enabled { "enabled" } else { "disabled" });
+    let mut overview = category(
         t,
         "overview",
         "installed",
@@ -231,7 +225,10 @@ pub(super) fn overview(
             TITLE.into(),
             format!("{} · {status}", game.inspection.installation.status),
         )],
-    )))
+    );
+    // The launcher shows it beside the name of the game only while it is on.
+    overview.enabled = enabled;
+    Ok(Some(overview))
 }
 
 pub(super) fn locked_categories(t: &Text) -> Vec<Category> {

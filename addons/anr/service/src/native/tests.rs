@@ -439,3 +439,18 @@ fn a_second_operation_waits_for_the_first() {
     }
     send.send(()).unwrap();
 }
+
+#[test]
+fn the_overview_tells_whether_anr_is_on_and_is_empty_without_it() {
+    let mut host = Host::new();
+    host.context.overview = true;
+    assert!(host.view().categories.is_empty());
+
+    let mut host = Host::installed();
+    host.context.overview = true;
+    for (value, text) in [(ON, "Ligado"), ("false", "Desligado")] {
+        host.act(game_view::ENABLED, Some(value)).unwrap();
+        assert_eq!(open_pages(&host.view()).len(), usize::from(value == ON));
+        assert!(host.page("overview").contains(text));
+    }
+}

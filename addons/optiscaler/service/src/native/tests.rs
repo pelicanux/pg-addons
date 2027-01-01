@@ -78,7 +78,8 @@ fn native_flow_gates_configuration_reads_ini_and_roundtrips_install_edit_remove(
             "compatibility",
             "latency",
             "management",
-            "usage"
+            "usage",
+            "reset"
         ]
     );
     assert!(view.categories[0].enabled);
@@ -157,4 +158,17 @@ fn native_game_cannot_mutate_windows_files() {
     let result=s.handle("native.action",json!({"host":{"component_directory":f.component},"request":{"context":{"language":"en","directory":f.game,"native_game":true},"action":{"id":"install","value":"dxgi.dll"}}}));
     assert!(result.is_err());
     assert!(!f.game.join("dxgi.dll").exists());
+}
+#[test]
+fn the_overview_has_a_line_only_while_optiscaler_is_in_the_game() {
+    let f = Fixture::new();
+    let mut s = Service::new().unwrap();
+    let overview = |s: &mut Service| -> View {
+        let context = json!({"language":"en","directory":f.game,"native_game":false,"overview":true});
+        let request = json!({"host":{"component_directory":f.component},"request":{"context":context}});
+        serde_json::from_value(s.handle("native.view", request).unwrap()).unwrap()
+    };
+    assert!(overview(&mut s).categories.is_empty());
+    f.call(&mut s, "native.action", "en", Some("install"), Some("winmm.dll")).unwrap();
+    assert!(overview(&mut s).categories[0].enabled);
 }

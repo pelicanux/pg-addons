@@ -31,6 +31,11 @@
       "target": "game-mods",
       "route": "game", "reset_category": "reset",
       "title": "Upscaling, frame generation and compatibility"
+    },
+    {
+      "target": "game-overview",
+      "route": "overview",
+      "title": "OptiScaler"
     }
   ],
   "dependencies": {},

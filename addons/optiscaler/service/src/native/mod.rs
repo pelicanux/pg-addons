@@ -1,6 +1,7 @@
 //! Native presentation of the original OptiScaler categories. Component logic stays in core.
 mod fields;
 mod management;
+mod overview;
 #[cfg(test)]
 mod tests;
 use super::*;
@@ -59,6 +60,11 @@ pub fn view(service: &Service, root: &Path, request: ui::Request) -> Result<Valu
             })
             .transpose()?
     };
+    if request.context.overview {
+        let view = overview::view(&t, game.as_ref());
+        ui::validate(&view).map_err(error)?;
+        return serde_json::to_value(view).map_err(|_| error("Cannot encode native view"));
+    }
     let game_scope = request.context.game_id.is_some() || request.context.directory.is_some();
     let mut categories = Vec::new();
     if game_scope {
