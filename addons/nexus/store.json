@@ -34,6 +34,17 @@
   ],
   "changes": [
     {
+      "version": "0.2.10",
+      "notes": {
+        "pt-BR": [
+          "Quando a pasta não tem o jogo completo, o aviso diz qual arquivo falta, em vez de dizer que o jogo não é compatível."
+        ],
+        "en": [
+          "When the folder does not have the whole game, the notice says which file is missing, instead of saying that the game is not supported."
+        ]
+      }
+    },
+    {
       "version": "0.2.9",
       "notes": {
         "pt-BR": [

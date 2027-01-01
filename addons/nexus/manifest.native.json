@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_api": 1,
   "id": "nexus",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "name": "Nexus Mods",
   "summary": "Install, order and turn mods on or off, from Nexus Mods or from your own files.",
   "author": "PeliGames contributors",
