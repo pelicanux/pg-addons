@@ -45,6 +45,17 @@
   ],
   "changes": [
     {
+      "version": "0.2.4",
+      "notes": {
+        "pt-BR": [
+          "É desligado no jogo quando você liga outra geração de quadros, como MAKO ou AFMF. Precisa do PeliGames 0.6.5."
+        ],
+        "en": [
+          "Turned off in the game when you turn on another frame generator, such as MAKO or AFMF. Needs PeliGames 0.6.5."
+        ]
+      }
+    },
+    {
       "version": "0.2.3",
       "notes": {
         "pt-BR": [

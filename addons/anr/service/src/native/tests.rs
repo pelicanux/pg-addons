@@ -54,9 +54,14 @@ impl Host {
             ui::validate(&view).unwrap();
             view
         };
-        let shown = read("pt-BR");
-        assert_eq!(ids(&shown), ids(&read("en")));
-        shown
+        // A job that ends between two reads changes the page: compare only what stood still.
+        loop {
+            let (shown, english, again) = (read("pt-BR"), read("en"), read("pt-BR"));
+            if ids(&shown) == ids(&again) {
+                assert_eq!(ids(&shown), ids(&english));
+                return shown;
+            }
+        }
     }
 
     fn act(&mut self, id: &str, value: Option<&str>) -> Result<Value, String> {
@@ -453,4 +458,9 @@ fn the_overview_tells_whether_anr_is_on_and_is_empty_without_it() {
         assert_eq!(open_pages(&host.view()).len(), usize::from(value == ON));
         assert!(host.page("overview").contains(text));
     }
+    // From there the launcher turns it off.
+    host.act(game_view::ENABLED, Some(ON)).unwrap();
+    assert!(offers(&host.page("overview"), game_view::ENABLED));
+    host.act(game_view::ENABLED, Some("off")).unwrap();
+    assert!(open_pages(&host.view()).is_empty());
 }

@@ -1,8 +1,9 @@
 //! One line in the overview of the game, only while ANR is in it.
 use super::{
     Text, View,
-    controls::{category, section},
+    controls::{category, section, switch},
     game::{ANR, Game},
+    game_view::ENABLED,
 };
 use peligames_addon_kit::native_ui::Control;
 
@@ -17,7 +18,10 @@ pub(super) fn view(t: Text, game: Option<&Game>) -> View {
             label: TITLE.into(),
             text: t.get(if on { "on" } else { "off" }).into(),
         };
-        let mut page = category("overview", TITLE, "settings", "", vec![section(vec![line])]);
+        // The launcher turns it off when another frame generator is chosen.
+        let power = switch(ENABLED, on, true);
+        let lines = vec![section(vec![line, power])];
+        let mut page = category("overview", TITLE, "settings", "", lines);
         page.enabled = on;
         page
     });
