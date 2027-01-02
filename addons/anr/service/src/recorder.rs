@@ -3,7 +3,10 @@
 use crate::{
     component::capture_files,
     failure::{Failure, Result},
-    game::{self, ANR, FG_PROVIDER, Game, NUKEMS, RECORDER, Setting, UPSCALER},
+    game::{
+        self, ANR, FG_PROVIDER, FORWARD, FORWARD_ANR, FORWARD_NVIDIA, Game, NUKEMS, OLDER_ANR,
+        RECORDER, UPSCALER,
+    },
     install::{copy, keeping},
 };
 use peligames_mod_config::{DirectoryLock, ini as optiscaler};
@@ -12,19 +15,16 @@ use std::{
     path::{Path, PathBuf},
 };
 
-pub const FORWARD: Setting = Setting::Recorder("forward");
-/// ANR, as nr-record finds it from its own folder.
-pub const FORWARD_ANR: &str = "..\\..\\Apex Neural Rendering FG\\dlssg\\nvngx_dlssg.dll";
-pub const FORWARD_NVIDIA: &str = "nvidia";
-
 fn backup(directory: &Path) -> PathBuf {
     directory.join("OptiScaler/nr_record_backup")
 }
 
 /// ANR where nr-record can reach it.
 fn beside_anr(directory: &Path) -> bool {
-    let [inside, _] = game::anr_folders(directory);
-    inside.join("dlssg/nvngx_dlssg.dll").is_file()
+    let [inside, _, older, _] = game::anr_folders(directory);
+    [inside, older]
+        .iter()
+        .any(|folder| folder.join("dlssg/nvngx_dlssg.dll").is_file())
 }
 
 pub fn install(root: &Path, directory: &Path) -> Result<()> {
@@ -45,7 +45,7 @@ pub fn install(root: &Path, directory: &Path) -> Result<()> {
     })?;
     if !kept {
         let forward = if beside_anr(directory) {
-            FORWARD_ANR
+            game::called(directory, FORWARD, FORWARD_ANR)?
         } else {
             FORWARD_NVIDIA
         };
@@ -64,10 +64,10 @@ pub fn remove(directory: &Path) -> Result<()> {
             .unwrap_or_default();
         let before = |section: &str, key: &str| {
             optiscaler::get(&original, section, key)
-                .filter(|value| ![RECORDER, ANR].contains(value))
+                .filter(|value| ![RECORDER, ANR, OLDER_ANR].contains(value))
         };
         let generator = if beside_anr(directory) {
-            ANR
+            game::called(directory, FG_PROVIDER, ANR)?
         } else {
             before("FrameGen", "FGNvngxReplacement").unwrap_or(NUKEMS)
         };

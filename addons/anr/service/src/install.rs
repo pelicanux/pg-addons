@@ -1,12 +1,12 @@
 //! Puts ANR in a game and takes it out, leaving the game's own files as they were.
 use crate::{
-    component::Package,
+    component::{Package, anr_files},
     failure::{Failure, Result},
     game::{
-        self, ANR, DISABLE_HUDLESS, FG_INPUT, FG_ON, FG_PROVIDER, Game, Installation, RECEIPT,
-        Setting,
+        self, AGILITY, ANR, DEFAULTS, DISABLE_HUDLESS, FG_INPUT, FG_ON, FG_PROVIDER, FORWARD,
+        FORWARD_ANR, Game, Installation, LARGEST, OLDER_ANR, RECEIPT, SMALLEST, Setting, UPSCALER,
     },
-    recorder,
+    ini, recorder,
 };
 use peligames_mod_config::{DirectoryLock, ini as optiscaler, write_atomic};
 use serde_json::{Map, Value, json};
@@ -17,10 +17,13 @@ use std::{fs, io, path::Path};
 pub const LOADERS: [&str; 3] = ["dxgi.dll", "winmm.dll", "version.dll"];
 
 /// What OptiScaler needs to hand the frames of the game to ANR.
-const ROUTE: [(Setting, &str); 3] = [
+const ROUTE: [(Setting, &str); 6] = [
     (FG_INPUT, FG_ON),
     (FG_PROVIDER, ANR),
     (DISABLE_HUDLESS, "false"),
+    (AGILITY, "false"),
+    (SMALLEST, "true"),
+    (LARGEST, "auto"),
 ];
 
 /// Whether the full package would take the place of an OptiScaler that is already there.
@@ -39,7 +42,7 @@ pub fn install(root: &Path, directory: &Path, target: &Installation) -> Result<O
         Installation::Full { loader } => {
             full(&package.join("full/game"), directory, loader).map(Some)
         }
-        Installation::Addon => addon(&package.join("addon").join(ANR), directory).map(|()| None),
+        Installation::Addon => addon(&anr_files(&package), directory).map(|()| None),
     }
 }
 
@@ -69,12 +72,15 @@ fn full(package: &Path, directory: &Path, loader: &str) -> Result<String> {
     if !ini.is_file() {
         fs::copy(package.join("OptiScaler.ini"), &ini)?;
     } else if first {
-        route(&ini)?;
+        route(&ini, &ROUTE)?;
     }
-    keeping(
-        &own.join("custom").join(ANR).join("dlssg/nr_fg.ini"),
-        || copy(&package.join("OptiScaler"), &own),
-    )?;
+    let custom = own.join("custom");
+    replace(&custom.join(ANR), || {
+        copy(&package.join("OptiScaler"), &own)
+    })?;
+    if leave_older(directory, &custom)? {
+        route(&ini, &ROUTE[3..])?;
+    }
     let library = loader.trim_end_matches(".dll");
     Ok(format!("WINEDLLOVERRIDES=\"{library}=n,b\" %command%"))
 }
@@ -85,30 +91,91 @@ fn addon(package: &Path, directory: &Path) -> Result<()> {
         return Err(Failure::MissingOptiScaler);
     }
     let _lock = DirectoryLock::acquire(directory)?;
-    let [inside, beside] = game::anr_folders(directory);
-    let target = if directory.join("OptiScaler").is_dir() {
+    let inside = directory.join("OptiScaler");
+    let custom = if inside.is_dir() {
         inside
     } else {
-        beside
-    };
-    let receipt = target.join(RECEIPT);
-    let first = !receipt.is_file();
-    if first {
-        let game = Game::read(directory);
-        let before: Map<_, _> = ROUTE
-            .iter()
-            .map(|(setting, routed)| {
-                // ANR may be there already, put by hand: it is not what to go back to.
-                let own = game.value(*setting);
-                let own = own.filter(|own| *setting != FG_PROVIDER || own != routed);
-                (setting.key().into(), own.unwrap_or_default().into())
-            })
-            .collect();
-        fs::create_dir_all(&target)?;
-        write_receipt(&receipt, &json!({"optiscaler_ini": ini, "before": before}))?;
+        directory.into()
     }
-    keeping(&target.join("dlssg/nr_fg.ini"), || copy(package, &target))?;
-    if first { route(&ini) } else { Ok(()) }
+    .join("custom");
+    let target = custom.join(ANR);
+    let receipt = target.join(RECEIPT);
+    let game = Game::read(directory);
+    let mut before = [receipt.clone(), custom.join(OLDER_ANR).join(RECEIPT)]
+        .iter()
+        .find_map(|receipt| read_before(receipt))
+        .unwrap_or_default();
+    // An earlier version changed less: what it did not write is still as it was.
+    let fresh = |setting: &Setting| !before.contains_key(setting.key());
+    let changes: Vec<_> = ROUTE.into_iter().filter(|(own, _)| fresh(own)).collect();
+    let kept: Vec<_> = changes.iter().map(|(setting, _)| *setting).collect();
+    let kept = kept.into_iter().chain(Some(UPSCALER).filter(fresh));
+    for setting in kept.collect::<Vec<_>>() {
+        // ANR may be there already, put by hand: it is not what to go back to.
+        let own = game.value(setting).filter(|own| *own != ANR);
+        before.insert(setting.key().into(), own.unwrap_or_default().into());
+    }
+    fs::create_dir_all(&target)?;
+    write_receipt(&receipt, &json!({"optiscaler_ini": ini, "before": before}))?;
+    replace(&target, || copy(package, &target))?;
+    leave_older(directory, &custom)?;
+    route(&ini, &changes)
+}
+
+/// Puts the new files of ANR in its `folder`, without the ones that it no longer has.
+fn replace(folder: &Path, copy: impl FnOnce() -> Result<()>) -> Result<()> {
+    keeping(&folder.join("dlssg/nr_fg.ini"), || {
+        keeping(&folder.join("dlss/anr_sr.ini"), || {
+            for part in ["dlss", "dlssg"] {
+                discard(&folder.join(part))?;
+            }
+            copy()
+        })
+        .map(drop)
+    })
+    .map(drop)
+}
+
+/// Takes the ANR that had another name out of `custom`, and its choices to the new one.
+/// Answers whether there was one.
+fn leave_older(directory: &Path, custom: &Path) -> Result<bool> {
+    let older = custom.join(OLDER_ANR);
+    if !older.is_dir() {
+        return Ok(false);
+    }
+    if let Ok(text) = fs::read_to_string(older.join("dlssg/nr_fg.ini")) {
+        let chosen = ini::parse(&text);
+        game::edit(&custom.join(ANR).join("dlssg/nr_fg.ini"), |text| {
+            DEFAULTS.iter().fold(text.to_owned(), |text, (key, _)| {
+                chosen
+                    .get(*key)
+                    .map_or(text.clone(), |value| ini::put(&text, key, value))
+            })
+        })?;
+    }
+    let game = Game::read(directory);
+    if game.value(FG_PROVIDER) == Some(ANR) {
+        route(&game::optiscaler_ini(directory), &[(FG_PROVIDER, ANR)])?;
+    }
+    if game.value(FORWARD) == Some(FORWARD_ANR) {
+        let profile = game::recorder_profile(directory);
+        game::edit(&profile, |text| FORWARD.put(text, FORWARD_ANR))?;
+    }
+    discard(&older)?;
+    Ok(true)
+}
+
+fn discard(folder: &Path) -> Result<()> {
+    match fs::remove_dir_all(folder) {
+        Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error.into()),
+        _ => Ok(()),
+    }
+}
+
+/// What the options of OptiScaler were, as the receipt says.
+fn read_before(receipt: &Path) -> Option<Map<String, Value>> {
+    let receipt: Value = serde_json::from_slice(&fs::read(receipt).ok()?).ok()?;
+    receipt["before"].as_object().cloned()
 }
 
 pub fn remove(directory: &Path) -> Result<()> {
@@ -149,24 +216,31 @@ fn remove_full(directory: &Path) -> Result<()> {
 /// Puts the options of OptiScaler back; the ones that were not written are taken out again.
 fn restore_route(directory: &Path, receipt: &Path) -> Result<()> {
     let ini = game::optiscaler_ini(directory);
-    let Ok(receipt) = fs::read(receipt) else {
+    let Some(before) = read_before(receipt).filter(|_| ini.is_file()) else {
         return Ok(());
     };
-    let receipt: Value = serde_json::from_slice(&receipt).unwrap_or_default();
-    let Some(before) = receipt["before"].as_object().filter(|_| ini.is_file()) else {
-        return Ok(());
-    };
+    // The person may have chosen ANR for this one too, or something else, which stays.
+    let upscaler = Game::read(directory).value(UPSCALER) == Some(ANR);
+    let upscaler = Some(UPSCALER).filter(|_| upscaler);
+    let settings = ROUTE.into_iter().map(|(setting, _)| setting);
     game::edit(&ini, |text| {
-        before.iter().fold(text.to_owned(), |text, (key, value)| {
-            let value = value.as_str().filter(|value| !value.is_empty());
-            optiscaler::put(&text, "FrameGen", key, value)
+        settings.chain(upscaler).fold(text.to_owned(), |text, own| {
+            let Setting::OptiScaler(section, key) = own else {
+                return text;
+            };
+            let value = match before.get(key).and_then(Value::as_str) {
+                // An earlier version did not touch it.
+                None if own != UPSCALER => return text,
+                value => value.filter(|value| !value.is_empty()),
+            };
+            optiscaler::put(&text, section, key, value)
         })
     })
 }
 
-fn route(ini: &Path) -> Result<()> {
+fn route(ini: &Path, changes: &[(Setting, &str)]) -> Result<()> {
     game::edit(ini, |text| {
-        ROUTE
+        changes
             .iter()
             .fold(text.to_owned(), |text, (setting, value)| {
                 setting.put(&text, value)
@@ -224,7 +298,7 @@ mod tests {
         game::RECORDER,
     };
 
-    const PROFILE: &str = "OptiScaler/custom/Apex Neural Rendering FG/dlssg/nr_fg.ini";
+    const PROFILE: &str = "OptiScaler/custom/Apex Neural Rendering/dlssg/nr_fg.ini";
 
     fn full(loader: &str) -> Installation {
         Installation::Full {
@@ -305,5 +379,85 @@ mod tests {
         remove(&files.game).unwrap();
         assert!(!files.has("dxgi.dll") && !files.has("OptiScaler.ini"));
         assert!(!files.has("OptiScaler"));
+    }
+
+    #[test]
+    fn updating_from_the_one_with_another_name_keeps_the_choices_and_the_way_back() {
+        for beside in [false, true] {
+            let files = Fixture::new();
+            files.anr();
+            let ini = OPTISCALER.replace("=Apex Neural Rendering", "=Apex Neural Rendering FG");
+            files.write("OptiScaler.ini", &ini);
+            let older = "OptiScaler/custom/Apex Neural Rendering FG";
+            files.write(&format!("{older}/dlssg/nvngx_dlssg.dll"), "older");
+            files.write(&format!("{older}/dlssg/nr_fg.ini"), "max_generated = 2\n");
+            let target = if beside {
+                files.write(
+                    &format!("{older}/nr_fg_install.json"),
+                    r#"{"before":{"FGInput":"upscaler","FGNvngxReplacement":"","DisableHudless":"true"}}"#,
+                );
+                Installation::Addon
+            } else {
+                files.write("dxgi.dll", "older");
+                files.write(
+                    "OptiScaler/nr_fg_install.json",
+                    r#"{"originals":{},"proxy":"dxgi.dll"}"#,
+                );
+                full("dxgi.dll")
+            };
+            let game = Game::read(&files.game);
+            assert_eq!(
+                (game.provider(), &game.installation),
+                (ANR, &Some(target.clone()))
+            );
+            // Until it is updated, what is chosen has to be what is there.
+            game::save(&files.game, FG_PROVIDER, RECORDER).unwrap();
+            game::save(&files.game, FG_PROVIDER, ANR).unwrap();
+            assert!(
+                files
+                    .read("OptiScaler.ini")
+                    .contains("FGNvngxReplacement = Apex Neural Rendering FG")
+            );
+            assert_eq!(
+                game::save(&files.game, UPSCALER, ANR),
+                Err(Failure::OlderAnr)
+            );
+
+            install(&files.root, &files.game, &target).unwrap();
+            let text = files.read("OptiScaler.ini");
+            assert!(
+                text.contains("FGNvngxReplacement = Apex Neural Rendering\n"),
+                "{text}"
+            );
+            assert!(!files.has(older));
+            let game = Game::read(&files.game);
+            assert_eq!(game.value(Setting::Anr("max_generated")), Some("2"));
+            assert_eq!(game.value(Setting::Anr("path")), Some("auto"));
+            assert_eq!(game.value(AGILITY), Some("false"));
+            game::save(&files.game, UPSCALER, ANR).unwrap();
+
+            remove(&files.game).unwrap();
+            let game = Game::read(&files.game);
+            assert_eq!(game.installation, None);
+            if beside {
+                assert_eq!(game.value(FG_INPUT), Some("upscaler"));
+                assert_eq!(game.value(UPSCALER), Some("dlss"));
+                assert_eq!((game.value(AGILITY), game.value(FG_PROVIDER)), (None, None));
+            }
+        }
+    }
+
+    #[test]
+    fn files_that_the_new_version_does_not_have_do_not_stay() {
+        let files = Fixture::new();
+        files.anr();
+        install(&files.root, &files.game, &full("dxgi.dll")).unwrap();
+        let kernel = "OptiScaler/custom/Apex Neural Rendering/dlssg/old.nrx";
+        let upscaling = "OptiScaler/custom/Apex Neural Rendering/dlss/anr_sr.ini";
+        files.write(kernel, "old");
+        files.write(upscaling, "sr = 0\n");
+        install(&files.root, &files.game, &full("dxgi.dll")).unwrap();
+        assert!(!files.has(kernel));
+        assert_eq!(files.read(upscaling), "sr = 0\n");
     }
 }

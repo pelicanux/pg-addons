@@ -3,9 +3,9 @@ use super::{
     Field, Kind,
     Label::{Name, Told},
 };
-use crate::{
-    game::{ANR, DISABLE_HUDLESS, FG_PROVIDER, NUKEMS, OVERLAY_MENU, RECORDER, Setting, UPSCALER},
-    recorder::{FORWARD, FORWARD_ANR, FORWARD_NVIDIA},
+use crate::game::{
+    ANR, DISABLE_HUDLESS, FG_PROVIDER, FORWARD, FORWARD_ANR, FORWARD_NVIDIA, NUKEMS, OVERLAY_MENU,
+    RECORDER, Setting, UPSCALER,
 };
 
 const BOOLEAN: Kind = Kind::Switch(["true", "false"]);
@@ -50,6 +50,7 @@ pub(in crate::native) static ADVANCED: [Field; 4] = [
             ("portable", Told("path_portable")),
             ("portable-linalg", Told("path_linalg")),
             ("portable-xmx", Name("Intel XMX (portable-xmx)")),
+            ("portable-xmx8", Name("Intel XMX 8 (portable-xmx8)")),
         ]),
     },
     Field {
@@ -137,6 +138,7 @@ pub(in crate::native) static OPTISCALER: [Field; 5] = [
         default: "auto",
         kind: Kind::List(&[
             ("auto", Told("auto")),
+            (ANR, Name("Apex Neural Rendering")),
             ("dlss", Name("DLSS")),
             ("ffx", Name("FSR")),
             ("xess", Name("XeSS")),

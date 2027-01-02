@@ -85,6 +85,8 @@ pub(crate) fn view(
         // Without a game, Manage is the page that is open.
         downloads::check_if_old(service, root);
     }
+    // Before the cards: what ends while they are made is shown by the next view.
+    let working = service.activity.running();
     let screen = Screen {
         t,
         root,
@@ -111,7 +113,7 @@ pub(crate) fn view(
         categories,
         notice: once.notice.map(|key| t.get(key).into()),
         select_category: once.category.map(Into::into),
-        refresh_ms: service.activity.running().then_some(REFRESH_MS),
+        refresh_ms: working.then_some(REFRESH_MS),
         ..Default::default()
     };
     ui::validate(&view).map_err(|e| error(e.to_string()))?;

@@ -164,6 +164,7 @@
   "phase_downloading": "Baixando...",
   "phase_extracting": "Extraindo...",
   "error_missing_anr": "Baixe o ANR em Gerenciar.",
+  "error_older_anr": "Este jogo ainda usa um ANR que só gera quadros. Atualize os arquivos dele primeiro.",
   "error_missing_recorder": "Baixe o gravador em Gerenciar.",
   "error_missing_viewer": "O comparador não veio no pacote baixado. Baixe o gravador de novo em Gerenciar.",
   "error_missing_optiscaler": "Este jogo não tem OptiScaler. Instale o ANR em Neste jogo.",

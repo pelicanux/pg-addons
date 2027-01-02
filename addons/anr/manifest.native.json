@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_api": 1,
   "id": "anr",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "name": "Apex Neural Rendering (ANR)",
   "summary": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
   "author": "PeliGames contributors",

@@ -45,23 +45,27 @@ pub struct GitHub;
 impl Origin for GitHub {
     fn releases(&self) -> Answer<Vec<Release>> {
         Box::pin(async {
-            let timeout = Duration::from_secs(20);
-            let list = get(RELEASES, LIST_LIMIT, timeout, Arc::new(|_| {})).await?;
+            let answer = get(RELEASES, LIST_LIMIT, Arc::new(|_| {}));
+            let list = tokio::time::timeout(Duration::from_secs(20), answer)
+                .await
+                .map_err(|error| Failure::Network(error.to_string()))??;
             serde_json::from_slice(&list).map_err(|e| Failure::Network(e.to_string()))
         })
     }
 
     fn file(&self, url: String, limit: u64, arrived: Arrived) -> Answer<Vec<u8>> {
-        Box::pin(async move { get(&url, limit, Duration::from_secs(180), arrived).await })
+        Box::pin(async move { get(&url, limit, arrived).await })
     }
 }
 
-async fn get(url: &str, limit: u64, timeout: Duration, arrived: Arrived) -> Result<Vec<u8>> {
+/// As long as it takes, while something arrives.
+async fn get(url: &str, limit: u64, arrived: Arrived) -> Result<Vec<u8>> {
     let network = |error: reqwest::Error| Failure::Network(error.to_string());
     let too_large = || Failure::Package("larger than the size limit".into());
     let client = reqwest::Client::builder()
         .user_agent("PeliGames")
-        .timeout(timeout)
+        .connect_timeout(Duration::from_secs(20))
+        .read_timeout(Duration::from_secs(60))
         .build()
         .map_err(network)?;
     let mut response = client

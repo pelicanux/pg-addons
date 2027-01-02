@@ -15,45 +15,32 @@ use std::{
     },
 };
 
-const MIB: u64 = 1024 * 1024;
+/// More than this is not one of the packages, which grow with each version.
+const MOST: u64 = 512 * 1024 * 1024;
 
 pub type Progress = Arc<dyn Fn(TransferProgress) + Send + Sync>;
 
-struct Archive {
-    url: String,
-    size: u64,
-    limit: u64,
-    /// Folder of a ZIP inside the package; the recorder is a single tar.gz.
-    folder: Option<&'static str>,
-}
-
 struct Offer {
     version: String,
-    archives: Vec<Archive>,
+    url: String,
+    size: u64,
 }
 
-/// Every release that has everything the package needs, newest first.
+/// Every release that has what the package needs, newest first.
 fn offers(package: Package, releases: &[Release]) -> impl Iterator<Item = Offer> {
-    let archive = |asset: &Asset, limit, folder| Archive {
+    let offer = |asset: &Asset, version: &str| Offer {
+        version: version.to_owned(),
         url: asset.browser_download_url.clone(),
         size: asset.size,
-        limit,
-        folder,
     };
     releases
         .iter()
         .filter(|release| !release.draft)
         .filter_map(move |release| match package {
+            // It has everything that the one without OptiScaler has.
             Package::Anr => {
-                let full = release.asset(|name| name.ends_with("-full.zip"))?;
-                let addon = release.asset(|name| name.ends_with("-addon.zip"))?;
-                Some(Offer {
-                    version: release.tag_name.clone(),
-                    archives: vec![
-                        archive(full, 64 * MIB, Some("full")),
-                        archive(addon, 32 * MIB, Some("addon")),
-                    ],
-                })
+                let asset = release.asset(|name| name.ends_with("-optiscaler-full.zip"))?;
+                Some(offer(asset, &release.tag_name))
             }
             Package::Recorder => {
                 let version = |name: &str| {
@@ -61,10 +48,7 @@ fn offers(package: Package, releases: &[Release]) -> impl Iterator<Item = Offer>
                     version.strip_suffix("-linux.tar.gz").map(str::to_owned)
                 };
                 let asset = release.asset(|name| version(name).is_some())?;
-                Some(Offer {
-                    version: version(&asset.name)?,
-                    archives: vec![archive(asset, 64 * MIB, None)],
-                })
+                Some(offer(asset, &version(&asset.name)?))
             }
         })
 }
@@ -103,7 +87,7 @@ pub enum Wanted {
 pub struct Fetched {
     package: Package,
     version: String,
-    archives: Vec<(Option<&'static str>, Vec<u8>)>,
+    archive: Vec<u8>,
 }
 
 /// Leaves nothing behind when it is dropped before the end.
@@ -124,41 +108,33 @@ pub async fn fetch(
         .or_else(|| offers(package, &releases).next())
         .ok_or(Failure::NoRelease)?;
 
-    let sizes = offer.archives.iter().map(|archive| archive.size);
-    let total = sizes.clone().all(|size| size > 0).then(|| sizes.sum());
-    let received = Arc::new(AtomicU64::new(0));
+    let total = Some(offer.size).filter(|size| *size > 0);
+    let received = AtomicU64::new(0);
     notify(progress, "downloading", 0, total);
-    let mut archives = Vec::new();
-    for archive in offer.archives {
-        let (received, progress) = (received.clone(), progress.clone());
-        let arrived = Arc::new(move |size| {
+    let arrived = {
+        let progress = progress.clone();
+        Arc::new(move |size| {
             let received = received.fetch_add(size, Ordering::Relaxed) + size;
             notify(&progress, "downloading", received, total);
-        });
-        let content = origin.file(archive.url, archive.limit, arrived).await?;
-        archives.push((archive.folder, content));
-    }
+        })
+    };
+    let archive = origin.file(offer.url, MOST, arrived).await?;
     Ok(Fetched {
         package,
         version: offer.version,
-        archives,
+        archive,
     })
 }
 
 impl Fetched {
     pub fn store(self, root: &Path, progress: &Progress) -> Result<()> {
         notify(progress, "extracting", 0, None);
-        store(root, self.package, &self.version, &self.archives)
+        store(root, self.package, &self.version, &self.archive)
     }
 }
 
 /// The stored package is replaced only by a complete one.
-fn store(
-    root: &Path,
-    package: Package,
-    version: &str,
-    archives: &[(Option<&str>, Vec<u8>)],
-) -> Result<()> {
+fn store(root: &Path, package: Package, version: &str, archive: &[u8]) -> Result<()> {
     let target = package.folder(root);
     let stage = target.with_extension("staging");
     let clear = || match fs::remove_dir_all(&stage) {
@@ -167,12 +143,13 @@ fn store(
     };
     clear()?;
     fs::create_dir_all(&stage)?;
-    let prepared = archives
-        .iter()
-        .try_for_each(|(folder, bytes)| match folder {
-            Some(folder) => unzip(bytes, &stage.join(folder)),
-            None => peligames_archive::unpack_tar_gz(bytes, &stage).map_err(Failure::Package),
-        })
+    let prepared = match package {
+        Package::Anr => unzip(archive, &stage.join("full")),
+        Package::Recorder => {
+            peligames_archive::unpack_tar_gz(archive, &stage).map_err(Failure::Package)
+        }
+    };
+    let prepared = prepared
         .and_then(|()| {
             if package.complete(&stage) {
                 Ok(fs::write(stage.join("version.txt"), version)?)
@@ -221,7 +198,7 @@ fn notify(progress: &Progress, phase: &'static str, downloaded: u64, total: Opti
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::fixture::{Fixture, zip};
+    use crate::fixture::{Fixture, PACKAGE, zip};
 
     fn releases(json: serde_json::Value) -> Vec<Release> {
         serde_json::from_value(json).unwrap()
@@ -236,15 +213,19 @@ mod tests {
     }
 
     #[test]
-    fn the_newest_release_with_every_file_is_offered() {
+    fn the_newest_release_with_the_package_is_offered() {
         let list = releases(serde_json::json!([
             release(
                 "draft",
                 true,
-                &["d-full.zip", "d-addon.zip", "nr-record-9-linux.tar.gz"]
+                &["d-optiscaler-full.zip", "nr-record-9-linux.tar.gz"]
             ),
-            release("partial", false, &["p-full.zip"]),
-            release("good", false, &["g-full.zip", "g-addon.zip"]),
+            release("partial", false, &["p-optiscaler-addon.zip"]),
+            release(
+                "good",
+                false,
+                &["g-standalone.zip", "g-optiscaler-full.zip"]
+            ),
             release(
                 "tools",
                 false,
@@ -253,7 +234,8 @@ mod tests {
         ]));
         let newest = |package, list| offers(package, list).next();
         let anr = newest(Package::Anr, &list).unwrap();
-        assert_eq!((anr.version.as_str(), anr.archives.len()), ("good", 2));
+        assert_eq!(anr.version, "good");
+        assert!(anr.url.ends_with("/g-optiscaler-full.zip"));
         assert_eq!(newest(Package::Recorder, &list).unwrap().version, "1.2");
         assert!(newest(Package::Anr, &list[..2]).is_none());
     }
@@ -262,20 +244,12 @@ mod tests {
     fn an_incomplete_package_does_not_replace_the_stored_one() {
         let files = Fixture::new();
         files.anr();
-        let full = zip(&["game/dxgi.dll"]);
-        let refused = store(
-            &files.root,
-            Package::Anr,
-            "2",
-            &[(Some("full"), full.clone())],
-        );
+        let refused = store(&files.root, Package::Anr, "2", &zip(&["game/dxgi.dll"]));
         assert!(matches!(refused, Err(Failure::Package(_))));
         assert_eq!(Package::Anr.version(&files.root).as_deref(), Some("FG-V.1"));
         assert!(Package::Anr.ready(&files.root));
 
-        let addon = zip(&["Apex Neural Rendering FG/dlssg/nvngx_dlssg.dll"]);
-        let archives = [(Some("full"), full), (Some("addon"), addon)];
-        store(&files.root, Package::Anr, "2", &archives).unwrap();
+        store(&files.root, Package::Anr, "2", &zip(&PACKAGE)).unwrap();
         assert_eq!(Package::Anr.version(&files.root).as_deref(), Some("2"));
         assert!(!files.root.join("anr-fg.staging").exists());
     }

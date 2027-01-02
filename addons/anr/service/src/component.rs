@@ -1,5 +1,8 @@
 //! What is downloaded, shared by every game: the ANR packages and the nr-record tools.
-use crate::failure::{Failure, Result};
+use crate::{
+    failure::{Failure, Result},
+    game::ANR,
+};
 use std::{
     env, fs, io,
     path::{Path, PathBuf},
@@ -38,9 +41,7 @@ impl Package {
         match self {
             Self::Anr => {
                 folder.join("full/game/dxgi.dll").is_file()
-                    && folder
-                        .join("addon/Apex Neural Rendering FG/dlssg/nvngx_dlssg.dll")
-                        .is_file()
+                    && anr_files(folder).join("dlssg/nvngx_dlssg.dll").is_file()
             }
             Self::Recorder => recorder_files(folder).is_some(),
         }
@@ -57,6 +58,11 @@ impl Package {
             _ => Ok(()),
         }
     }
+}
+
+/// ANR alone, out of its OptiScaler, in this folder of the package.
+pub(crate) fn anr_files(package: &Path) -> PathBuf {
+    package.join("full/game/OptiScaler/custom").join(ANR)
 }
 
 /// The archive may keep its files inside a folder named after the version.

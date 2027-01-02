@@ -1,7 +1,8 @@
 //! A component folder and a game folder shaped like the official packages, in a temporary place.
 use crate::{
+    component::anr_files,
     failure::Failure,
-    game::{ANR, RECORDER},
+    game::RECORDER,
     origin::{Answer, Arrived, Asset, Origin, Release},
 };
 use std::{
@@ -16,7 +17,7 @@ use std::{
 };
 use tokio::sync::Semaphore;
 
-pub const OPTISCALER: &str = "; comment\n[Upscalers]\nDx12Upscaler=dlss\n[FrameGen]\nFGInput=nvngxfg\nFGNvngxReplacement=Apex Neural Rendering FG\nDisableHudless=auto\n[Menu]\nOverlayMenu=auto\nScale=auto\nShortcutKey=auto\nShowFps=auto\n";
+pub const OPTISCALER: &str = "; comment\n[Upscalers]\nDx12Upscaler=dlss\n[FrameGen]\nFGInput=nvngxfg\nFGNvngxReplacement=Apex Neural Rendering\nDisableHudless=auto\n[Menu]\nOverlayMenu=auto\nScale=auto\nShortcutKey=auto\nShowFps=auto\n";
 const ANR_PROFILE: &str =
     "; ANR FG\npath = auto\nnits_per_unit = 80\nmax_generated = 5\nscene_cut = 1\n";
 const RECORDER_PROFILE: &str = "record_key = F6\ncapture_key = F9\ncapture_frames = 8\nforward =\n";
@@ -52,11 +53,11 @@ impl Fixture {
         put(&package.join("version.txt"), "FG-V.1");
         put(&package.join("full/game/dxgi.dll"), "optiscaler");
         put(&package.join("full/game/OptiScaler.ini"), OPTISCALER);
-        for folder in ["full/game/OptiScaler/custom", "addon"] {
-            let files = package.join(folder).join(ANR).join("dlssg");
-            put(&files.join("nvngx_dlssg.dll"), "anr");
-            put(&files.join("nr_fg.ini"), ANR_PROFILE);
-        }
+        let files = anr_files(&package);
+        put(&files.join("dlssg/nvngx_dlssg.dll"), "anr");
+        put(&files.join("dlssg/nr_fg.ini"), ANR_PROFILE);
+        put(&files.join("dlss/nvngx.dll"), "anr");
+        put(&files.join("dlss/anr_sr.ini"), "sr = 1\n");
     }
 
     /// The downloaded nr-record, inside a folder named after its version.
@@ -140,19 +141,17 @@ impl Source {
     }
 }
 
-fn package(url: &str) -> Vec<u8> {
-    zip(if url.ends_with("-full.zip") {
-        &["game/dxgi.dll"]
-    } else {
-        &["Apex Neural Rendering FG/dlssg/nvngx_dlssg.dll"]
-    })
-}
+/// What makes the package of ANR whole.
+pub const PACKAGE: [&str; 2] = [
+    "game/dxgi.dll",
+    "game/OptiScaler/custom/Apex Neural Rendering/dlssg/nvngx_dlssg.dll",
+];
 
 impl Origin for Source {
     fn releases(&self) -> Answer<Vec<Release>> {
         self.questions.fetch_add(1, Ordering::Relaxed);
         let asset = |name: String| Asset {
-            size: package(&name).len() as u64,
+            size: zip(&PACKAGE).len() as u64,
             browser_download_url: format!("https://example.com/{name}"),
             name,
         };
@@ -162,9 +161,7 @@ impl Origin for Source {
             .map(|version| Release {
                 draft: false,
                 tag_name: version.clone(),
-                assets: ["full", "addon"]
-                    .map(|kind| asset(format!("{version}-{kind}.zip")))
-                    .into(),
+                assets: vec![asset(format!("{version}-optiscaler-full.zip"))],
             })
             .collect();
         let silent = self.silent.load(Ordering::Relaxed);
@@ -179,10 +176,10 @@ impl Origin for Source {
         })
     }
 
-    fn file(&self, url: String, _: u64, arrived: Arrived) -> Answer<Vec<u8>> {
+    fn file(&self, _: String, _: u64, arrived: Arrived) -> Answer<Vec<u8>> {
         let deliveries = self.deliveries.clone();
         Box::pin(async move {
-            let content = package(&url);
+            let content = zip(&PACKAGE);
             let half = content.len() as u64 / 2;
             arrived(half);
             deliveries.acquire().await.unwrap().forget();

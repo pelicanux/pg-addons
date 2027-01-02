@@ -54,6 +54,7 @@ const KNOWN: [(&str, &str); 6] = [
 pub(super) fn explain(t: Text, failure: &Failure) -> String {
     let key = match failure {
         Failure::MissingAnr => "error_missing_anr",
+        Failure::OlderAnr => "error_older_anr",
         Failure::MissingRecorder => "error_missing_recorder",
         Failure::MissingViewer => "error_missing_viewer",
         Failure::MissingOptiScaler => "error_missing_optiscaler",

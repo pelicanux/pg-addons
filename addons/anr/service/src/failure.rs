@@ -5,6 +5,8 @@ use std::io;
 pub enum Failure {
     /// ANR has to be downloaded first.
     MissingAnr,
+    /// The game has a version of ANR that only generates frames.
+    OlderAnr,
     /// nr-record has to be downloaded first.
     MissingRecorder,
     /// The downloaded nr-record has no comparison program.

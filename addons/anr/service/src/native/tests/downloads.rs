@@ -125,14 +125,13 @@ fn an_origin_that_does_not_answer_is_said_and_the_last_version_stays() {
 }
 
 #[test]
-fn a_download_tells_one_progress_for_its_two_files() {
+fn a_download_tells_how_much_arrived() {
     let mut host = Host::hub();
     host.source.publish(&["FG-V.2"]);
-    host.source.deliver(1);
     let half = |status: &Value| {
         let progress = &status["progress"];
         let number = |name: &str| progress[name].as_u64().unwrap_or(0);
-        progress["phase"] == "Baixando..." && number("downloaded") * 10 > number("total") * 6
+        progress["phase"] == "Baixando..." && number("downloaded") * 10 > number("total") * 4
     };
     let status = host.start(DOWNLOAD, half);
     let id = status["id"].as_u64().unwrap();
@@ -150,7 +149,7 @@ fn a_download_tells_one_progress_for_its_two_files() {
 fn a_repair_brings_the_same_version_and_keeps_the_games() {
     let mut host = Host::installed();
     host.source.publish(&["FG-V.2", "FG-V.1"]);
-    host.source.deliver(2);
+    host.source.deliver(1);
     let stored = host.files.root.join("anr-fg/full/game/dxgi.dll");
     let game = host.files.read("dxgi.dll");
     host.start(REPAIR, done);
@@ -175,7 +174,7 @@ fn a_failure_stays_on_the_card_until_the_next_try() {
     assert!(page.contains(&reason) && offers(&page, game_view::DOWNLOAD));
 
     host.source.publish(&["FG-V.1"]);
-    host.source.deliver(2);
+    host.source.deliver(1);
     host.start(game_view::DOWNLOAD, done);
     assert!(host.card().contains("Em dia"));
     assert!(offers(&host.page("game"), game_view::INSTALL));
@@ -187,8 +186,6 @@ fn a_download_that_is_stopped_changes_nothing() {
     host.source.publish(&["FG-V.2"]);
     host.files.anr();
     let before = host.card();
-    // One of the two files arrived whole, and the other in part.
-    host.source.deliver(1);
     let cancel = |status: &Value| status["progress"]["downloaded"].as_u64() > Some(0);
     for button in [DOWNLOAD, REPAIR] {
         let status = host.start(button, cancel);
@@ -214,7 +211,7 @@ fn a_download_that_is_stopped_changes_nothing() {
 
     // Without a job there is nothing to stop, and the next download works.
     host.act("management.anr.cancel", None).unwrap();
-    host.source.deliver(2);
+    host.source.deliver(1);
     host.start(DOWNLOAD, done);
     assert!(host.card().contains("Pronto"));
     assert_eq!(host.version().as_deref(), Some("FG-V.2"));

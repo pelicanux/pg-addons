@@ -25,7 +25,7 @@ options are saved as they change and apply the next time the game opens.
 - **Options** has the highest multiplier the game can choose (2× to 6×) and the
   protection of scene cuts. **Advanced** has the processing path, the HDR10 brightness
   and the generator used by OptiScaler. **OptiScaler** has the key and size of its menu,
-  the FPS counter and the DirectX 12 upscaler.
+  the FPS counter and the DirectX 12 upscaler, which can be ANR too.
 - **Record and compare** installs nr-record in the game, sets its keys and opens the
   comparison program.
 - **How to use** also provides the PeliRun command for another launcher.
@@ -47,6 +47,9 @@ uninstalling puts the options of that OptiScaler back.
 OptiScaler (`dxgi.dll`, `winmm.dll` or `version.dll`). Use `winmm.dll` in Vulkan games that
 do not load `dxgi.dll`. Installing the full package over an existing OptiScaler asks for
 confirmation, because uninstalling it later deletes the whole `OptiScaler` folder.
+
+A game with the earlier ANR (`FG-V.B20` and before, which only generated frames) keeps working.
+Its files are updated in **Files in the game**, and the settings stay.
 
 Keep the menu of OptiScaler on: without it, OptiScaler turns frame generation off.
 

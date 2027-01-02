@@ -221,7 +221,7 @@ fn a_game_with_optiscaler_receives_only_anr_unless_the_person_chooses() {
     host.act(game_view::REMOVE, None).unwrap();
     assert_eq!(
         host.files.read("OptiScaler.ini"),
-        "[Menu]\nScale=1.5\n[FrameGen]\n"
+        "[Menu]\nScale=1.5\n[FrameGen]\n[FSR]\n[DRS]\n"
     );
 }
 
@@ -327,7 +327,7 @@ fn values_written_by_other_programs_stay_visible() {
     let page = host.page("settings");
     assert!(page.contains("\"value\":\"fsr22\"") && page.contains("\"value\":\"1.5\",\"choices\""));
     host.files.write(
-        "OptiScaler/custom/Apex Neural Rendering FG/dlssg/nr_fg.ini",
+        "OptiScaler/custom/Apex Neural Rendering/dlssg/nr_fg.ini",
         "max_generated = 7\n",
     );
     assert!(host.page("settings").contains("\"value\":\"7\""));
@@ -410,7 +410,7 @@ fn known_failures_say_what_to_do() {
     assert!(told(lock).starts_with("Outro programa"));
 
     let mut host = Host::installed();
-    let profile = "OptiScaler/custom/Apex Neural Rendering FG/dlssg/nr_fg.ini";
+    let profile = "OptiScaler/custom/Apex Neural Rendering/dlssg/nr_fg.ini";
     fs::remove_file(host.files.game.join(profile)).unwrap();
     let error = host.act(reset::RESTORE, None).unwrap_err();
     assert!(error.starts_with("Não foi possível mudar os arquivos."));

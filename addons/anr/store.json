@@ -45,6 +45,21 @@
   ],
   "changes": [
     {
+      "version": "0.2.3",
+      "notes": {
+        "pt-BR": [
+          "Funciona com o ANR 0.2, que também faz upscaling e ray reconstruction.",
+          "O ANR pode ser escolhido como upscaler em OptiScaler.",
+          "Jogos com o ANR anterior são atualizados sem perder os ajustes."
+        ],
+        "en": [
+          "Works with ANR 0.2, which also does upscaling and ray reconstruction.",
+          "ANR can be chosen as the upscaler in OptiScaler.",
+          "Games with the previous ANR are updated without losing their settings."
+        ]
+      }
+    },
+    {
       "version": "0.2.2",
       "notes": {
         "pt-BR": [

@@ -164,6 +164,7 @@
   "phase_downloading": "Downloading...",
   "phase_extracting": "Extracting...",
   "error_missing_anr": "Download ANR in Manage.",
+  "error_older_anr": "This game still has an ANR that only generates frames. Update its files first.",
   "error_missing_recorder": "Download the recorder in Manage.",
   "error_missing_viewer": "The comparison program is not in the downloaded package. Download the recorder again in Manage.",
   "error_missing_optiscaler": "This game does not have OptiScaler. Install ANR in This game.",
