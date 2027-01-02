@@ -121,7 +121,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "anr",
-        "version": "0.2.2",
+        "version": "0.2.3",
         "name": "Apex Neural Rendering (ANR)",
         "summary": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
         "author": "PeliGames contributors",
@@ -217,6 +217,21 @@
         ],
         "changes": [
           {
+            "version": "0.2.3",
+            "notes": {
+              "pt-BR": [
+                "Funciona com o ANR 0.2, que também faz upscaling e ray reconstruction.",
+                "O ANR pode ser escolhido como upscaler em OptiScaler.",
+                "Jogos com o ANR anterior são atualizados sem perder os ajustes."
+              ],
+              "en": [
+                "Works with ANR 0.2, which also does upscaling and ray reconstruction.",
+                "ANR can be chosen as the upscaler in OptiScaler.",
+                "Games with the previous ANR are updated without losing their settings."
+              ]
+            }
+          },
+          {
             "version": "0.2.2",
             "notes": {
               "pt-BR": [
@@ -278,9 +293,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.3/anr-0.2.2-linux-x86_64.pg",
-          "sha256": "7bb68ef47d42787a5613c84ca7b0951a90ac87d2aa3a7eebb62bf1de161623b0",
-          "bytes": 3789670
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.4/anr-0.2.3-linux-x86_64.pg",
+          "sha256": "3fbc0588afcca625becb28a0ccdab10ee2d216925c3cf370cc268b779956e394",
+          "bytes": 3788952
         }
       }
     },
