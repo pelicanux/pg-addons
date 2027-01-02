@@ -121,7 +121,7 @@
         "schema_version": 1,
         "host_api": 1,
         "id": "anr",
-        "version": "0.2.3",
+        "version": "0.2.4",
         "name": "Apex Neural Rendering (ANR)",
         "summary": "Neural frame generation for Windows games, with OptiScaler included and an optional recorder.",
         "author": "PeliGames contributors",
@@ -217,6 +217,17 @@
         ],
         "changes": [
           {
+            "version": "0.2.4",
+            "notes": {
+              "pt-BR": [
+                "É desligado no jogo quando você liga outra geração de quadros, como MAKO ou AFMF. Precisa do PeliGames 0.6.5."
+              ],
+              "en": [
+                "Turned off in the game when you turn on another frame generator, such as MAKO or AFMF. Needs PeliGames 0.6.5."
+              ]
+            }
+          },
+          {
             "version": "0.2.3",
             "notes": {
               "pt-BR": [
@@ -293,9 +304,9 @@
       },
       "artifacts": {
         "linux-x86_64": {
-          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.4/anr-0.2.3-linux-x86_64.pg",
-          "sha256": "3fbc0588afcca625becb28a0ccdab10ee2d216925c3cf370cc268b779956e394",
-          "bytes": 3788952
+          "url": "https://github.com/pelicanux/pg-addons/releases/download/v0.2.5/anr-0.2.4-linux-x86_64.pg",
+          "sha256": "2b19b04d1275c7e551f6c2235ef84499f9c5011653eb164f371f9fa2c442ae71",
+          "bytes": 3788494
         }
       }
     },
